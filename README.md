@@ -26,6 +26,10 @@ This book may be freely copied and shared in any form and for any purpose, uncha
 
 Полный текст лицензии — в файле [LICENSE](LICENSE). Она относится к книге; у шрифтов сайта своя лицензия, см. [fonts/](fonts/README.md).
 
+## Статистика · Statistics
+
+Посещения считает GoatCounter, без cookies и без личных данных: сколько раз открыли страницы, что скачали и до какой главы дочитали на сайте.
+
 ## Контакт · Contact
 
 Связь с автором и разрешения на перевод · Contact and translation permissions: arthur1984@gmail.com · [Instagram @arthurgoldman](https://www.instagram.com/arthurgoldman/)
