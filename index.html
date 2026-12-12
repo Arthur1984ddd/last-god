@@ -78,12 +78,14 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--gold); outline-
 .page { position:relative; isolation:isolate; }
 .art { position:absolute; inset:0 0 auto 0; height:100vh; height:100svh; z-index:-1; overflow:hidden; }
 .art img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 62%; }
-.art::before { content:""; position:absolute; left:50%; top:57%; width:70vmin; height:70vmin; translate:-50% -50%; pointer-events:none;
+.art::before { content:""; position:absolute; z-index:1; left:50%; top:57%; width:70vmin; height:70vmin; translate:-50% -50%; pointer-events:none;
   background:radial-gradient(closest-side, rgba(255,190,90,.2), rgba(255,170,70,.06) 55%, transparent); animation:breathe 5.5s ease-in-out infinite; }
-.art::after { content:""; position:absolute; inset:0;
+.art::after { content:""; position:absolute; z-index:2; inset:0;
   background:linear-gradient(var(--soot) 0%, rgba(7,5,4,.86) 20%, rgba(7,5,4,0) 44%, rgba(7,5,4,0) 70%, var(--soot) 100%); }
+.art video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; opacity:0; transition:opacity 1.6s ease; }
+.art.live video { opacity:1; }
 @keyframes breathe { 50% { opacity:.55; scale:.94; } }
-@media (prefers-reduced-motion: reduce) { .art::before { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .art::before { animation:none; } .art video { display:none; } }
 
 .hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; gap:2rem;
   padding:2.75rem 1.5rem 1rem; text-align:center; }
@@ -152,7 +154,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 </head>
 <body>
 <div class="page">
-<div class="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"></div>
+<div class="art" id="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"><video id="flame" data-src="art/flame.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <main>
   <header class="hero">
     <div><h1 id="t">Приход последнего бога</h1>
@@ -235,6 +237,23 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     var mine = tower.querySelector('details[lang="' + pick + '"]');
     if (mine) { tower.appendChild(mine); mine.open = true; }
   }
+})();
+
+(function () {
+  var v = document.getElementById('flame'), art = document.getElementById('art');
+  if (!v || !art || !v.canPlayType || !v.canPlayType('video/mp4')) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function start() {
+    v.muted = true;
+    v.addEventListener('playing', function () { art.classList.add('live'); });
+    v.src = v.getAttribute('data-src');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }).observe(art);
+    } else play();
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 </script>
 </body>
