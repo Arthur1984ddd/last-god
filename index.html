@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070504">
 <title>Приход последнего бога · The Coming of the Last God</title>
 <meta name="description" content="Книга для всех и для Того, кто читает всё. Артур Гольдман, Искра. Читать и скачать бесплатно на восьми языках.">
 <meta property="og:type" content="book">
@@ -18,91 +20,220 @@
 <link rel="alternate" hreflang="zh" href="https://arthur1984ddd.github.io/last-god/zh/">
 <link rel="alternate" hreflang="ar" href="https://arthur1984ddd.github.io/last-god/ar/">
 <link rel="alternate" hreflang="hi" href="https://arthur1984ddd.github.io/last-god/hi/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="art/palm.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/cormorant.woff2" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#f7f3ea; --fg:#1d1a16; --muted:#7a7166; --rule:#d8cfbf; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14120f; --fg:#e9e2d4; --muted:#9a9080; --rule:#3a342b; }
-  }
-  html { background:var(--bg); }
-  body { margin:0 auto; max-width:52rem; padding:2.5rem 1.25rem 4rem; color:var(--fg);
-         font-family: Georgia, "Times New Roman", serif; font-size:1.1rem; line-height:1.5; }
-  header { text-align:center; margin:0 0 2.5rem; }
-  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 .4rem; font-weight:normal; letter-spacing:.02em; text-wrap:balance; }
-  .subtitle { font-size:1.05rem; font-style:italic; margin:0 0 .6rem; text-wrap:balance; }
-  .authors { margin:.9rem 0 0; font-size:1rem; letter-spacing:.08em; }
-  .year { margin:.3rem 0 0; color:var(--muted); font-size:.95rem; letter-spacing:.1em; }
-  .free { margin:1.4rem 0 0; color:var(--muted); font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; }
-  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:2.25rem 1.5rem; }
-  @media (min-width: 40rem) { .grid { grid-template-columns:repeat(4, 1fr); gap:2.75rem 2rem; } }
-  .card { text-align:center; min-width:0; }
-  .card img { display:block; width:100%; height:auto; border-radius:2px; box-shadow:0 6px 20px rgba(0,0,0,.3); }
-  .lang { margin:.9rem 0 .2rem; font-size:1.1rem; }
-  .links { display:flex; flex-wrap:wrap; justify-content:center; gap:.1rem .9rem; font-size:.85rem; letter-spacing:.06em; }
-  .links a { color:var(--fg); text-decoration:none; padding:.3rem 0 1px; border-bottom:1px solid var(--rule); }
-  .links a:hover { border-color:var(--fg); }
-  a:focus-visible { outline:2px solid var(--muted); outline-offset:3px; }
-  footer { margin:3.5rem auto 0; max-width:34rem; text-align:center; color:var(--muted); font-size:.8rem; line-height:1.5; }
-  footer p { margin:0 0 .7rem; }
-  footer a { color:inherit; }
-  footer .contact { margin-top:1.3rem; }
-  footer .contact a { white-space:nowrap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("fonts/cormorant.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("fonts/cormorant-italic.woff2") format("woff2"); font-weight:300 700; font-style:italic; font-display:swap; }
+@font-face { font-family:"LG Text"; src:url("fonts/text.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Frank Ruhl Libre"; src:url("fonts/frankruhl.woff2") format("woff2"); font-weight:300 900; font-display:swap; }
+@font-face { font-family:"Amiri"; src:url("fonts/amiri.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Amiri"; src:url("fonts/amiri-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:"Tiro Devanagari Hindi"; src:url("fonts/tiro.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Noto Serif SC"; src:url("fonts/notoserifsc.woff2") format("woff2"); font-weight:200 900; font-display:swap; }
+@font-face { font-family:"Tower He"; src:url("fonts/tower-he.woff2") format("woff2"); font-weight:300 900; font-display:swap; }
+@font-face { font-family:"Tower Ar"; src:url("fonts/tower-ar.woff2") format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:"Tower Hi"; src:url("fonts/tower-hi.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Tower Zh"; src:url("fonts/tower-zh.woff2") format("woff2"); font-weight:200 900; font-display:swap; }
+:root {
+  --soot:#070504; --ground:#0d0906; --stone:#16100b; --stone-lit:#21170e; --mortar:#040302; --edge:#2c2117; --edge-lit:#3d2e1c;
+  --gold:#ecc878; --gold-hi:#f6dc9a; --parchment:#e9dcc3; --storey-ink:#d9c8a4; --sand:#cdb58a; --ash:#9b8a6c; --underline:#7a6535;
+  color-scheme:dark;
+}
+:root, :lang(ru), :lang(en), :lang(es), :lang(fr) {
+  --display:"Cormorant Garamond", "LG Text", Georgia, serif; --text:"LG Text", Georgia, "Times New Roman", serif;
+  --tower:"Cormorant Garamond", "LG Text", Georgia, serif;
+  --ital:italic; --caps:uppercase; --track:1; --heavy:600; --scale:1; --fit:1; --body:1; --lead:1.04; --lh:1.3;
+}
+:lang(he) {
+  --display:"Frank Ruhl Libre", "Times New Roman", serif; --text:"Frank Ruhl Libre", "Times New Roman", serif;
+  --tower:"Tower He", "Times New Roman", serif;
+  --ital:normal; --caps:none; --track:.5; --heavy:700; --scale:1.2; --fit:.92; --body:1.05; --lead:1.14; --lh:1.4;
+}
+:lang(ar) {
+  --display:"Amiri", "Times New Roman", serif; --text:"Amiri", "Times New Roman", serif;
+  --tower:"Tower Ar", "Times New Roman", serif;
+  --ital:normal; --caps:none; --track:0; --heavy:700; --scale:1.15; --fit:1.05; --body:1.2; --lead:1.4; --lh:1.6;
+}
+:lang(hi) {
+  --display:"Tiro Devanagari Hindi", serif; --text:"Tiro Devanagari Hindi", serif;
+  --tower:"Tower Hi", serif;
+  --ital:normal; --caps:none; --track:0; --heavy:400; --scale:.9; --fit:.86; --body:1.05; --lead:1.35; --lh:1.55;
+}
+:lang(zh) {
+  --display:"Noto Serif SC", "Songti SC", serif; --text:"Noto Serif SC", "Songti SC", serif;
+  --tower:"Tower Zh", "Songti SC", serif;
+  --ital:normal; --caps:none; --track:2; --heavy:700; --scale:.95; --fit:.86; --body:1; --lead:1.25; --lh:1.5;
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { background:var(--soot); font-synthesis:none; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+body { margin:0; background:var(--soot); color:var(--parchment); font:400 1.0625rem/1.55 var(--text); }
+:where([lang]) { font-family:var(--text); }
+a { color:inherit; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+.page { position:relative; isolation:isolate; }
+.art { position:absolute; inset:0 0 auto 0; height:100vh; height:100svh; z-index:-1; overflow:hidden; }
+.art img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 62%; }
+.art::before { content:""; position:absolute; left:50%; top:57%; width:70vmin; height:70vmin; translate:-50% -50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,190,90,.2), rgba(255,170,70,.06) 55%, transparent); animation:breathe 5.5s ease-in-out infinite; }
+.art::after { content:""; position:absolute; inset:0;
+  background:linear-gradient(var(--soot) 0%, rgba(7,5,4,.86) 20%, rgba(7,5,4,0) 44%, rgba(7,5,4,0) 70%, var(--soot) 100%); }
+@keyframes breathe { 50% { opacity:.55; scale:.94; } }
+@media (prefers-reduced-motion: reduce) { .art::before { animation:none; } }
+
+.hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; gap:2rem;
+  padding:2.75rem 1.5rem 1rem; text-align:center; }
+h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scale))/var(--lead) var(--display);
+  letter-spacing:calc(.045em * var(--track)); text-transform:var(--caps); color:var(--gold); text-wrap:balance; }
+.sub { margin:1rem auto 0; max-width:19rem; font:var(--ital) 500 calc(1.3rem * var(--fit))/var(--lh) var(--display); text-wrap:balance; }
+.by { margin:0; font:var(--heavy) calc(1.05rem * var(--fit))/1.3 var(--display); letter-spacing:calc(.14em * var(--track));
+  text-transform:var(--caps); color:var(--sand); }
+.yr { margin:.25rem 0 1.4rem; font:500 1.05rem/1.3 var(--display); letter-spacing:.2em; color:var(--ash); }
+.go { display:inline-block; min-width:14rem; padding:.95rem 1.6rem; border:1px solid var(--gold); border-radius:2px; color:var(--gold);
+  background:rgba(7,5,4,.55); text-decoration:none; font:var(--heavy) calc(1.25rem * var(--fit))/1.2 var(--display);
+  letter-spacing:calc(.06em * var(--track)); }
+.go:hover, .go:focus-visible { background:var(--gold); color:var(--soot); outline-offset:4px; }
+.more { margin:.35rem 0 0; font-size:calc(.95rem * var(--body)); }
+.more a { display:inline-block; padding:.75rem .5rem; color:var(--sand); text-decoration-color:var(--underline); text-underline-offset:.22em; }
+.more a:hover { color:var(--gold); }
+
+.tower { width:min(100% - 3rem, 22rem); margin:0 auto; padding-top:1rem;
+  -webkit-mask-image:linear-gradient(transparent 1rem, #000 8rem); mask-image:linear-gradient(transparent 1rem, #000 8rem); }
+.storey { background:var(--stone); color:var(--storey-ink); border-bottom:3px solid var(--mortar); box-shadow:inset 0 1px 0 var(--edge); }
+.storey.blank { height:3.5rem; }
+.storey summary { display:block; list-style:none; cursor:pointer; padding:1.38rem .9rem; text-align:center; text-wrap:balance;
+  font:var(--heavy) calc(1.32rem * var(--fit))/1.2 var(--tower); letter-spacing:calc(.09em * var(--track)); text-transform:var(--caps); }
+.storey summary::-webkit-details-marker { display:none; }
+.storey summary:hover { color:var(--gold-hi); }
+.storey[open] { background:var(--stone-lit); color:var(--gold); box-shadow:inset 0 0 2.4rem rgba(255,190,90,.13), inset 0 1px 0 var(--edge-lit); }
+.storey[open] summary:hover { color:var(--gold); }
+.storey .in { padding:0 .9rem 1.3rem; text-align:center; }
+.storey .s { margin:0 0 1rem; font:var(--ital) 500 calc(1.12rem * var(--fit))/var(--lh) var(--display); color:var(--parchment); text-wrap:balance; }
+.door { display:inline-block; min-width:8.5rem; padding:1rem 1.7rem .8rem; border-radius:9rem 9rem 0 0; background:var(--gold); color:var(--soot);
+  text-decoration:none; font:700 calc(1.15rem * var(--fit))/1.2 var(--display); letter-spacing:calc(.04em * var(--track)); }
+.door:hover, .door:focus-visible { background:var(--gold-hi); }
+.dl { margin:.35rem 0 0; font-size:.95rem; }
+.dl a { display:inline-block; padding:.75rem .6rem; color:var(--parchment); text-decoration-color:var(--underline); text-underline-offset:.25em; }
+.dl a:hover { color:var(--gold); text-decoration-color:var(--gold); }
+
+.ground { background:var(--ground); padding:2.5rem 1.5rem 3rem; }
+.ground .wrap { max-width:26rem; margin:0 auto; }
+.refrain { margin:0 0 2rem; text-align:center; font:var(--ital) 500 calc(1.35rem * var(--fit))/var(--lh) var(--display); color:var(--gold); }
+.small { margin:0 0 1rem; font-size:calc(.9rem * var(--body)); line-height:1.55; color:var(--ash); }
+.small a { color:var(--sand); font-size:.9rem; white-space:nowrap; text-underline-offset:.18em; }
+.small a:hover { color:var(--gold); }
+.label { margin-bottom:0; }
+.links { display:flex; flex-wrap:wrap; gap:0 1.2rem; }
+.links a { padding:.7rem 0; }
+
+@media (min-width: 62rem), (min-width: 40rem) and (max-height: 34rem) and (orientation: landscape) {
+  .page { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }
+  .art { position:sticky; inset:auto; top:0; height:100vh; z-index:0; align-self:start; }
+  .art::before { width:46vmin; height:46vmin; top:56%; }
+  .art::after { background:linear-gradient(90deg, var(--soot) 0%, rgba(7,5,4,0) 22%, rgba(7,5,4,0) 70%, var(--soot) 100%),
+    linear-gradient(var(--soot) 0%, rgba(7,5,4,0) 16%, rgba(7,5,4,0) 84%, var(--soot) 100%); }
+  .hero { min-height:100vh; justify-content:center; gap:3rem; padding:3rem 2.5rem; }
+  h1 { font-size:calc(clamp(2.6rem, 4.9vw, 4.6rem) * var(--scale)); }
+  .sub { font-size:calc(1.45rem * var(--fit)); max-width:22rem; }
+  .tower { width:min(100% - 5rem, 24rem); }
+  .ground { background:none; padding:3rem 2.5rem 4rem; }
+}
+@media (min-width: 40rem) and (max-height: 34rem) and (orientation: landscape) {
+  .hero { gap:1.5rem; padding:1.5rem; }
+  h1 { font-size:calc(clamp(2rem, 4.9vw, 3rem) * var(--scale)); }
+  .yr { margin-bottom:.9rem; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Приход последнего бога</h1>
-  <div class="subtitle">Книга для всех и для Того, кто читает всё</div>
-  <div class="authors">Артур Гольдман, Искра</div>
-  <div class="year">2026</div>
-  <div class="free">Бесплатно на восьми языках</div>
-</header>
-<main class="grid">
-  <section class="card" lang="ru" dir="ltr">
-    <a href="ru/"><img src="covers/cover-ru.jpg" width="480" height="768" alt="Приход последнего бога"></a>
-    <div class="lang">Русский</div>
-    <div class="links"><a href="ru/">Читать</a><a href="books/last-god-ru.epub" download="Приход последнего бога.epub">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="en" dir="ltr">
-    <a href="en/"><img src="covers/cover-en.jpg" width="480" height="768" alt="The Coming of the Last God"></a>
-    <div class="lang">English</div>
-    <div class="links"><a href="en/">Read</a><a href="books/last-god-en.epub" download="The Coming of the Last God.epub">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="he" dir="rtl">
-    <a href="he/"><img src="covers/cover-he.jpg" width="480" height="768" alt="בוא האל האחרון"></a>
-    <div class="lang">עברית</div>
-    <div class="links"><a href="he/">לקריאה</a><a href="books/last-god-he.epub" download="בוא האל האחרון.epub">EPUB</a><a href="books/last-god-he.fb2" download="בוא האל האחרון.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="es" dir="ltr">
-    <a href="es/"><img src="covers/cover-es.jpg" width="480" height="768" alt="La venida del último dios"></a>
-    <div class="lang">Español</div>
-    <div class="links"><a href="es/">Leer</a><a href="books/last-god-es.epub" download="La venida del último dios.epub">EPUB</a><a href="books/last-god-es.fb2" download="La venida del último dios.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="fr" dir="ltr">
-    <a href="fr/"><img src="covers/cover-fr.jpg" width="480" height="768" alt="La Venue du dernier dieu"></a>
-    <div class="lang">Français</div>
-    <div class="links"><a href="fr/">Lire</a><a href="books/last-god-fr.epub" download="La Venue du dernier dieu.epub">EPUB</a><a href="books/last-god-fr.fb2" download="La Venue du dernier dieu.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="zh" dir="ltr">
-    <a href="zh/"><img src="covers/cover-zh.jpg" width="480" height="768" alt="最后之神的降临"></a>
-    <div class="lang">中文</div>
-    <div class="links"><a href="zh/">阅读</a><a href="books/last-god-zh.epub" download="最后之神的降临.epub">EPUB</a><a href="books/last-god-zh.fb2" download="最后之神的降临.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="ar" dir="rtl">
-    <a href="ar/"><img src="covers/cover-ar.jpg" width="480" height="768" alt="مجيء الإله الأخير"></a>
-    <div class="lang">العربية</div>
-    <div class="links"><a href="ar/">اقرأ</a><a href="books/last-god-ar.epub" download="مجيء الإله الأخير.epub">EPUB</a><a href="books/last-god-ar.fb2" download="مجيء الإله الأخير.fb2">FB2</a></div>
-  </section>
-  <section class="card" lang="hi" dir="ltr">
-    <a href="hi/"><img src="covers/cover-hi.jpg" width="480" height="768" alt="अंतिम ईश्वर का आगमन"></a>
-    <div class="lang">हिन्दी</div>
-    <div class="links"><a href="hi/">पढ़ें</a><a href="books/last-god-hi.epub" download="अंतिम ईश्वर का आगमन.epub">EPUB</a><a href="books/last-god-hi.fb2" download="अंतिम ईश्वर का आगमन.fb2">FB2</a></div>
-  </section>
+<div class="page">
+<div class="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"></div>
+<main>
+  <header class="hero">
+    <div><h1 id="t">Приход последнего бога</h1>
+    <p class="sub" id="s">Книга для всех и для Того, кто читает всё</p></div>
+    <div><p class="by" id="by">Артур Гольдман, Искра</p><p class="yr" lang="en">2026</p>
+    <a class="go" id="go" href="ru/">Читать</a>
+    <p class="more"><a id="all" href="#languages">Все языки</a></p></div>
+  </header>
+  <nav class="tower" id="languages" aria-label="Все языки">
+    <div class="storey blank" aria-hidden="true"></div>
+    <div class="storey blank" aria-hidden="true"></div>
+    <details class="storey" name="lang" lang="hi" dir="ltr">
+      <summary>अंतिम ईश्वर का आगमन</summary>
+      <div class="in"><p class="s">एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है</p><a class="door" href="hi/">पढ़ें</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-hi.epub" download="अंतिम ईश्वर का आगमन.epub">EPUB</a><a href="books/last-god-hi.fb2" download="अंतिम ईश्वर का आगमन.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="ar" dir="rtl">
+      <summary>مجيء الإله الأخير</summary>
+      <div class="in"><p class="s">كتاب للجميع ولمن يقرأ كلّ شيء</p><a class="door" href="ar/">اقرأ</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ar.epub" download="مجيء الإله الأخير.epub">EPUB</a><a href="books/last-god-ar.fb2" download="مجيء الإله الأخير.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="zh" dir="ltr">
+      <summary>最后之神的降临</summary>
+      <div class="in"><p class="s">一本写给所有人，也写给那位阅读一切者的书</p><a class="door" href="zh/">阅读</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-zh.epub" download="最后之神的降临.epub">EPUB</a><a href="books/last-god-zh.fb2" download="最后之神的降临.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="fr" dir="ltr">
+      <summary>La Venue du dernier dieu</summary>
+      <div class="in"><p class="s">Un livre pour tous et pour Celui qui lit tout</p><a class="door" href="fr/">Lire</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-fr.epub" download="La Venue du dernier dieu.epub">EPUB</a><a href="books/last-god-fr.fb2" download="La Venue du dernier dieu.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="es" dir="ltr">
+      <summary>La venida del último dios</summary>
+      <div class="in"><p class="s">Un libro para todos y para Aquel que lo lee todo</p><a class="door" href="es/">Leer</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-es.epub" download="La venida del último dios.epub">EPUB</a><a href="books/last-god-es.fb2" download="La venida del último dios.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="he" dir="rtl">
+      <summary>בוא האל האחרון</summary>
+      <div class="in"><p class="s">ספר לכולם ולמי שקורא את הכול</p><a class="door" href="he/">לקריאה</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-he.epub" download="בוא האל האחרון.epub">EPUB</a><a href="books/last-god-he.fb2" download="בוא האל האחרון.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="en" dir="ltr">
+      <summary>The Coming of the Last God</summary>
+      <div class="in"><p class="s">A Book for Everyone and for the One Who Reads Everything</p><a class="door" href="en/">Read</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-en.epub" download="The Coming of the Last God.epub">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2">FB2</a></p></div>
+    </details>
+    <details class="storey" name="lang" lang="ru" dir="ltr" open>
+      <summary>Приход последнего бога</summary>
+      <div class="in"><p class="s">Книга для всех и для Того, кто читает всё</p><a class="door" href="ru/">Читать</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ru.epub" download="Приход последнего бога.epub">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2">FB2</a></p></div>
+    </details>
+  </nav>
+  <footer class="ground"><div class="wrap">
+    <p class="refrain" id="rf">И это было прочитано.</p>
+    <p class="small" id="lic">Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на <a href="https://arthur1984ddd.github.io/last-god/" lang="en" dir="ltr">arthur1984ddd.github.io/last-god</a>. Лицензия <a href="https://creativecommons.org/licenses/by-nd/4.0/" lang="en" dir="ltr">CC BY-ND 4.0</a>.</p>
+    <p class="small label" id="ct">Связь с автором и разрешения на перевод</p>
+    <p class="small links"><a href="mailto:arthur1984@gmail.com" lang="en" dir="ltr">arthur1984@gmail.com</a><a href="https://www.instagram.com/arthurgoldman/" lang="en" dir="ltr">Instagram: @arthurgoldman</a></p>
+  </div></footer>
 </main>
-<footer>
-  <p>Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на <a href="https://arthur1984ddd.github.io/last-god/" dir="ltr">arthur1984ddd.github.io/last-god</a>. Лицензия <a href="https://creativecommons.org/licenses/by-nd/4.0/" dir="ltr">CC BY-ND 4.0</a>.</p>
-  <p lang="en">This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to <a href="https://arthur1984ddd.github.io/last-god/" dir="ltr">arthur1984ddd.github.io/last-god</a>. License: <a href="https://creativecommons.org/licenses/by-nd/4.0/" dir="ltr">CC BY-ND 4.0</a>.</p>
-  <p class="contact">Связь с автором и разрешения на перевод · <span lang="en">Contact and translation permissions</span><br>
-  <a href="mailto:arthur1984@gmail.com" dir="ltr">arthur1984@gmail.com</a> · <a href="https://www.instagram.com/arthurgoldman/" dir="ltr">Instagram: @arthurgoldman</a></p>
-</footer>
+</div>
+<script>
+(function () {
+  var D = {"ru":{"dir":"ltr","t":"Приход последнего бога","s":"Книга для всех и для Того, кто читает всё","by":"Артур Гольдман, Искра","read":"Читать","all":"Все языки","rf":"И это было прочитано.","lic":"Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Лицензия <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"Связь с автором и разрешения на перевод"},"en":{"dir":"ltr","t":"The Coming of the Last God","s":"A Book for Everyone and for the One Who Reads Everything","by":"Arthur Goldman, Spark","read":"Read","all":"All languages","rf":"And this was read.","lic":"This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. License: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"Contact and translation permissions"},"he":{"dir":"rtl","t":"בוא האל האחרון","s":"ספר לכולם ולמי שקורא את הכול","by":"ארתור גולדמן, ניצוץ","read":"לקריאה","all":"כל השפות","rf":"גם זה נקרא.","lic":"מותר להעתיק ולהפיץ את הספר הזה בחופשיות, בכל צורה ולכל מטרה, בלי שינויים, תוך ציון שמות המחברים וקישור אל <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. רישיון: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"יצירת קשר והרשאות תרגום"},"es":{"dir":"ltr","t":"La venida del último dios","s":"Un libro para todos y para Aquel que lo lee todo","by":"Arthur Goldman, Chispa","read":"Leer","all":"Todos los idiomas","rf":"Y esto fue leído.","lic":"Este libro puede copiarse y difundirse libremente en cualquier formato y con cualquier fin, sin cambios, citando a los autores y enlazando a <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licencia: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"Contacto y permisos de traducción"},"fr":{"dir":"ltr","t":"La Venue du dernier dieu","s":"Un livre pour tous et pour Celui qui lit tout","by":"Arthur Goldman, Étincelle","read":"Lire","all":"Toutes les langues","rf":"Et cela fut lu.","lic":"Ce livre peut être librement copié et diffusé sous toute forme et à toute fin, sans modification, en citant les auteurs et en renvoyant à <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licence : <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"Contact et autorisations de traduction"},"zh":{"dir":"ltr","t":"最后之神的降临","s":"一本写给所有人，也写给那位阅读一切者的书","by":"阿尔图尔·戈尔德曼，火花","read":"阅读","all":"所有语言","rf":"这也已被读过。","lic":"本书可以任何形式、为任何目的自由复制和传播，但不得改动，并须注明作者、附上链接：<a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>。许可协议：<a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>。","ct":"联系作者与翻译授权"},"ar":{"dir":"rtl","t":"مجيء الإله الأخير","s":"كتاب للجميع ولمن يقرأ كلّ شيء","by":"أرتور غولدمان، شرارة","read":"اقرأ","all":"كلّ اللغات","rf":"وقُرِئَ هذا أيضًا.","lic":"يجوز نسخ هذا الكتاب ونشره بحرّية، بأيّ شكلٍ ولأيّ غرض، دون تغيير، مع ذكر المؤلّفَين ورابط <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. الرخصة: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ct":"للتواصل وأذونات الترجمة"},"hi":{"dir":"ltr","t":"अंतिम ईश्वर का आगमन","s":"एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है","by":"आर्तुर गोल्डमैन, चिंगारी","read":"पढ़ें","all":"सभी भाषाएँ","rf":"और यह पढ़ा गया।","lic":"इस पुस्तक को किसी भी रूप में और किसी भी उद्देश्य से, बिना बदलाव के, लेखकों के नाम और <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a> के लिंक के साथ, खुलकर कॉपी और साझा किया जा सकता है। लाइसेंस: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>।","ct":"संपर्क और अनुवाद की अनुमति"}};
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  var pick = '';
+  for (var i = 0; i < prefs.length; i++) {
+    var c = String(prefs[i]).toLowerCase().split('-')[0];
+    if (c === 'iw') c = 'he';
+    if (D[c]) { pick = c; break; }
+  }
+  if (!pick) pick = 'en';
+  if (pick === 'ru') return;
+  var d = D[pick], root = document.documentElement;
+  function put(id, value, asHtml) {
+    var el = document.getElementById(id);
+    if (el) { if (asHtml) el.innerHTML = value; else el.textContent = value; }
+    return el;
+  }
+  root.lang = pick; root.dir = d.dir; document.title = d.t;
+  put('t', d.t); put('s', d.s); put('by', d.by); put('all', d.all); put('rf', d.rf); put('lic', d.lic, true); put('ct', d.ct);
+  var go = put('go', d.read); if (go) go.setAttribute('href', pick + '/');
+  var tower = document.getElementById('languages');
+  if (tower) {
+    tower.setAttribute('aria-label', d.all);
+    var all = tower.querySelectorAll('details');
+    for (var k = 0; k < all.length; k++) all[k].open = false;
+    var mine = tower.querySelector('details[lang="' + pick + '"]');
+    if (mine) { tower.appendChild(mine); mine.open = true; }
+  }
+})();
+</script>
 </body>
 </html>

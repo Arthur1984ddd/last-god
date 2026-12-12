@@ -24,7 +24,7 @@
 
 This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/). License: [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
 
-Полный текст лицензии — в файле [LICENSE](LICENSE).
+Полный текст лицензии — в файле [LICENSE](LICENSE). Она относится к книге; у шрифтов сайта своя лицензия, см. [fonts/](fonts/README.md).
 
 ## Контакт · Contact
 
