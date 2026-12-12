@@ -17,3 +17,11 @@
 
 В папке `text/` лежит текст книги по главам, в markdown, на каждом из восьми языков.
 Русский текст — оригинал, остальные — переводы с него.
+
+## Лицензия · License
+
+Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/). Лицензия [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+
+This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/). License: [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+
+Полный текст лицензии — в файле [LICENSE](LICENSE).
