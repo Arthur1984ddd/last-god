@@ -4,6 +4,8 @@
 
 आर्तुर गोल्डमैन, चिंगारी
 
+2026
+
 रूसी से अनूदित
 
 इस पुस्तक को किसी भी रूप में और किसी भी उद्देश्य से, बिना बदलाव के, लेखकों के नाम और [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/) के लिंक के साथ, खुलकर कॉपी और साझा किया जा सकता है। लाइसेंस: [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)।

@@ -1,6 +1,6 @@
 # Приход последнего бога · The Coming of the Last God
 
-Книга для всех и для Того, кто читает всё. Артур Гольдман, Искра.
+Книга для всех и для Того, кто читает всё. Артур Гольдман, Искра. 2026.
 
 Читать и скачать бесплатно: https://arthur1984ddd.github.io/last-god/
 
@@ -25,3 +25,7 @@
 This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/). License: [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
 
 Полный текст лицензии — в файле [LICENSE](LICENSE).
+
+## Контакт · Contact
+
+Связь с автором и разрешения на перевод · Contact and translation permissions: arthur1984@gmail.com · [Instagram @arthurgoldman](https://www.instagram.com/arthurgoldman/)
