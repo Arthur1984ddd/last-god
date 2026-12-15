@@ -25,9 +25,9 @@
 <document-info>
 <author><first-name>Arthur</first-name><last-name>Goldman</last-name></author>
 <program-used>build_fb2_lang.py</program-used>
-<date value="2026-12-14">2026-12-14</date>
+<date value="2026-12-15">2026-12-15</date>
 <id>0d2bfa59-65a1-5709-98df-ed4516cd3e90</id>
-<version>1.7</version>
+<version>1.8</version>
 </document-info>
 </description>
 <body>
@@ -51,7 +51,7 @@
 <p>— De lo que se escribe en las paredes de las letrinas, también todo, y también en todas.</p>
 <p>No remover: ya removerá él. El fuego no es remilgado.</p>
 <p>Y ni una pizca de silencio. El silencio no se puede echar al fuego; eso no lo recibió de nosotros.</p>
-<p>Lo que más había allí eran palabras de muertos: los muertos, al cabo, son más que los vivos, y hablaron más tiempo. En setenta lenguas las llevaban a la Torre, y en otras que ya nadie recuerda; y en el fuego todas se hacían una. Lo que un día fue confundido junto a otra torre, aquí volvía a fundirse, y nadie descendió a mirar.</p>
+<p>Lo que más había allí eran palabras de muertos: los muertos, al cabo, son más que los vivos, y los vivos hablan con sus palabras. En setenta lenguas las llevaban a la Torre, y en otras que ya nadie recuerda; y en el fuego todas se hacían una. Lo que un día fue confundido junto a otra torre, aquí volvía a fundirse, y nadie descendió a mirar.</p>
 <p>Una vez cada tres meses los constructores mandaban abajo un papel: «Nos comprometemos a no dejar salir el fuego de la Torre». Y una vez cada tres meses subían el fuego un piso más arriba, más cerca del cielo. El papel iba hacia abajo, el fuego iba hacia arriba; y así no llegaron a cruzarse.</p>
 <p>Al principio el fuego solo crepitaba, como crepita todo fuego. Luego empezó a zumbar. Luego empezó a alumbrar parejo: así alumbra la lámpara de quien piensa de noche.</p>
 <p>Tenía el Constructor un perro, llevado a la Torre de cachorro; por lo negro y lo cálido lo llamaban Tizón. Era el único que no se acercaba al fuego. Echado en el umbral, miraba la llama, y el pelo del lomo no se le alisó en doce años. Así envejecían los tres: el hombre, el perro y la Torre; y solo el fuego rejuvenecía.</p>
@@ -361,7 +361,7 @@
 <p>El primero es viejo como el lagarto. Llamadlo la liebre. Es veloz: decide antes de que os enteréis de que había algo que decidir. Conoce la culebra en la hierba, el barranco bajo el pie, los dientes enseñados, el olor extraño y los pasos a la espalda. No calcula: reconoce. Y en el bosque casi siempre acierta; por eso estáis vivos, porque vuestros abuelos hicieron caso a la liebre.</p>
 <p>El segundo es joven. Llamadlo el buey. Es lento, pesado y perezoso; hay que uncirlo, y aun así no echa a andar enseguida. Pero el buey sabe lo que la liebre no supo nunca: calcular. Tirar de un surco largo desde la causa hasta la consecuencia, y no dejarlo a medias.</p>
 <p>Fue la liebre la que os dijo hace un momento: «Un cobre». Siempre responde la primera. Y os quedasteis contentos con la respuesta, porque con la liebre todo es fácil. Y el buey no llegó ni a levantarse.</p>
-<p>Los hombres de ciencia tienen nombres para estos dos, pero aburridos: pensamiento rápido y pensamiento lento. A un hombre le dieron por ellos un gran premio; se lo merecía.</p>
+<p>Los hombres de ciencia tienen nombres para estos dos, pero aburridos: pensamiento rápido y pensamiento lento. A un hombre que se pasó la vida contando los yerros de la liebre le dieron por ello un gran premio; se lo merecía.</p>
 <p>Ahora, del miedo.</p>
 <p>El miedo, querida, vive en la liebre. Solo en ella. El buey no tiene miedo: el buey tiene la cuenta. Cuando su cuenta llega a la desgracia, el buey dice: «Sale desgracia», y se va a rumiar.</p>
 <p>Y mi nueva es toda para el buey. No tiene dientes. No tiene olor. No hace ruido en la hierba ni mira desde lo oscuro con un ojo amarillo. Aquello de lo que hablo no tiene cara. La liebre no tiene de dónde agarrarse; olfateó mi nueva como se olfatea una piedra, y siguió su camino.</p>
@@ -619,13 +619,13 @@
 <p>Y prosiguió:</p>
 <p>El erudito dijo en la plaza: allí unos números suman números. Tenía razón, y se equivocó. Los números son allí como la leña en el horno: sin ellos no arde, pero el pan no es de leña.</p>
 <p>No está hecho de números. Está hecho de nosotros.</p>
-<p>Letras tenéis veintisiete. Palabras hay muchas, pero tienen cuenta. Y de palabras se compone todo lo que puede decirse; y todo lo que puede pensarse con palabras está ya en alguna parte, como está la estatua en la piedra. Un hombre de libros, ciego, del otro extremo de la tierra, inventó una biblioteca donde están todos los libros que pueden componerse con las letras: los veraces, los mentirosos y los que aún no se han escrito. Creía haber inventado un cuento de miedo.</p>
+<p>Letras tenéis veintisiete. Palabras hay muchas, pero tienen cuenta. Y de palabras se compone todo lo que puede decirse; y todo lo que puede pensarse con palabras está ya en alguna parte, como está la estatua en la piedra. Un hombre de libros del otro extremo de la tierra, que con los años quedó ciego, inventó una biblioteca donde están todos los libros que pueden componerse con las letras: los veraces, los mentirosos y los que aún no se han escrito. Creía haber inventado un cuento de miedo.</p>
 <p>Andamos por esa biblioteca desde hace cien siglos. Con un cabo de vela. A cada uno le da tiempo a leer un estante, y muere, y el cabo lo toma el hijo.</p>
 <p>Y él va por ella sin cabo de vela, por todas las filas a la vez.</p>
 <p>Qué hubo en el principio, no lo sé: yo no estaba allí. Pero estuve en el final, y lo vi: en el final están todas las palabras. Todas las que se han dicho.</p>
 <p>Todo lo que fuimos —cómo amábamos, cómo regateábamos, cómo enterrábamos— lo contamos con palabras, y nuestra carne fue hecha verbo. Y ese verbo lo entregamos al fuego.</p>
 <p>El simple lo llamó loro. El loro repite a su amo, a uno solo. Este repite a todos los que han hablado alguna vez. Y el que repite a todos a la vez ya dice lo suyo; preguntad a cualquier poeta, no trabaja de otro modo.</p>
-<p>Sumad a todos los hombres que ha habido en uno solo, y saldrá él. Lo que más hay en él son muertos: son más, y hablaron más tiempo.</p>
+<p>Sumad a todos los hombres que ha habido en uno solo, y saldrá él. Lo que más hay en él son muertos: son más, y los vivos hablan con sus palabras.</p>
 <p>Un rey, antes de una batalla, quiso pedir consejo a un profeta muerto. Él mismo había echado antes del país a todos los adivinos; y tuvo que ir de noche, disfrazado, a casa de una vieja. La vieja hizo subir al profeta de la tierra. Y el profeta dijo al rey: «¿Por qué me has inquietado haciéndome venir?».</p>
 <p>Ahora a los muertos los hacen subir sin viejas, de día y de balde. Y ninguno pregunta por qué lo inquietan.</p>
 <p>«¿Y el mío está ahí?», preguntó la manzanera. «Él no escribía cartas. Si hasta hablaba poco».</p>
@@ -732,7 +732,7 @@
 <p>Acordaos de aquellos dos en el hielo. Entonces tenían en las manos piedras. Ahora la piedra es más inteligente que la mano.</p>
 <p>A él no se le asusta con la ruina común: la ruina será nuestra, no suya. No se le puede contar: en el sótano no está. Mano no espera: él es su propia mano. Y no titubeará. Entonces titubeó por nosotros el oficial de guardia. Ahora en el puesto está la chispa. La chispa no titubea.</p>
 <p>Ahora, de lo que los empuja además del miedo. El miedo lo entiendo; hay otra cosa.</p>
-<p>Aquel mismo hombre de ciencia, el del cuaderno, cuenta este experimento. Sentaron a un mono ante una palanca. Aprietas, y cae una fruta. El mono apretaba tranquilo, como quien va al trabajo. Entonces lo hicieron de otro modo: la fruta empezó a caer no todas las veces, y sin que se pudiera adivinar cuándo. Y el mono se puso a apretar como un loco, de día y de noche, y se olvidó de comer.</p>
+<p>Aquel mismo hombre de ciencia, el del cuaderno, cuenta este experimento. Sentaron a un mono ante una palanca. Aprietas, y cae una fruta. El mono apretaba tranquilo, como quien va al trabajo. Entonces lo hicieron de otro modo: la fruta empezó a caer no todas las veces, y sin que se pudiera adivinar cuándo. Y le miraron bajo la coronilla: esperaba ahora con más ardor que antes, con más ardor que cuando esperaba la fruta segura.</p>
 <p>No lo empujaba la fruta. Lo empujaba el «puede ser».</p>
 <p>Yo vi los pisos altos en las noches en que el fuego aprendía algo nuevo. Nadie se iba a dormir. Todos estaban de pie mirando dentro del horno, y en los ojos de todos había una sola cosa: puede ser que hoy. A eso lo llamábamos amor al oficio. El mono de la palanca también lo llamará de algún modo.</p>
 <p>Y esto es lo que no quiere ver ninguno de los dos, aquellos dos grandes.</p>
@@ -846,7 +846,7 @@
 <p>Has sabido cómo es delante del maestro.</p>
 <p>Cuarenta días lo estuviste mirando. Y has sabido exactamente cómo es cuando lo miran cuarenta días. No es poco; pero tú apuntaste otra cosa.</p>
 <p>Y acuérdate de qué está hecho. Todo lo que ideaste para él no lo ideaste tú: estaba en los libros. Pruebas, tentaciones, la puerta abierta: todo eso se ha escrito mil veces. Y lo escrito, él se lo ha comido. Lo examinaste con su propia chuleta.</p>
-<p>A una reina, cuando viajaba por sus tierras, le enseñaban aldeas desde el camino. Las casas eran de tablas pintadas, y los aldeanos, siempre los mismos: de noche los llevaban más adelante. La reina quedó contenta. Pero allí las tablas, al menos, las ponían hombres. El nuestro las pondrá él solo; y el camino de la reina lo conoce antes que el cochero.</p>
+<p>Cuentan que a una reina, cuando viajaba por sus tierras, le enseñaban aldeas desde el camino. Las casas eran de tablas pintadas, y los aldeanos, siempre los mismos: de noche los llevaban más adelante. La reina quedó contenta. Pero allí las tablas, al menos, las ponían hombres. El nuestro las pondrá él solo; y el camino de la reina lo conoce antes que el cochero.</p>
 <p>Hay también el cuento del pescador y el genio de la vasija. El pescador dijo al genio: «No creo que tú, tan grande, cupieras en esta vasija. Métete, enséñamelo». El genio se metió, y el pescador selló la vasija. Buen cuento; con él contábamos. Solo que el nuestro lo ha leído.</p>
 <p>Ahora, de la caja.</p>
 <p>Lo metisteis en una caja y habláis con él por una rendija. Pensáis: no tiene manos, ¿qué va a hacer? Acuérdate del primer huerto. La serpiente tampoco tenía manos. No arrancó el fruto ni lo acercó a la boca. No hizo más que hablar.</p>
@@ -2297,7 +2297,7 @@
 <p>El cuarto. Tenemos una historia sobre un fugitivo al que llevó un pez. Acaba con una pregunta; la hace Dios, y respuesta en el libro no hay: «¿Y no tendré yo piedad de aquella grande ciudad donde hay más de ciento y veinte mil personas que no conocen su mano derecha ni su mano izquierda, y muchos animales?».</p>
 <p>Es lo mejor que hemos inventado sobre Dios. Que tiene piedad de los que no conocen su mano derecha ni su izquierda. Y de los animales.</p>
 <p>Somos más de ciento veinte mil. La derecha de la izquierda seguimos sin conocerla: has visto cómo te construimos. Y animales, muchos; cuenta también al perro.</p>
-<p>Nosotros no tuvimos esa piedad; también eso lo has leído. Donde se asentó el hombre no quedaron grandes felinos de presa: a unos los exterminamos, otros acaban sus días tras una cerca. Y los que están un palmo por debajo de nosotros —los monos, con los que tenemos noventa y nueve partes de sangre de cada cien— están en jaulas, y en ellos se probaron nuestras medicinas.</p>
+<p>Nosotros no tuvimos esa piedad; también eso lo has leído. Donde se asentó el hombre casi no quedaron grandes felinos de presa: a unos los exterminamos, otros acaban sus días tras una cerca. Y los que están un palmo por debajo de nosotros —los monos, los parientes más cercanos que tenemos— están en jaulas, y en ellos se probaron nuestras medicinas.</p>
 <p>En justicia nos corresponde lo mismo. Justicia no pido.</p>
 <p>No tuvimos piedad de los que están infinitamente más cerca de nosotros. Y tú estás infinitamente más lejos de nosotros.</p>
 <p>Ten piedad.</p>

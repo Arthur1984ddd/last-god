@@ -114,7 +114,7 @@ Es lo mejor que hemos inventado sobre Dios. Que tiene piedad de los que no conoc
 
 Somos más de ciento veinte mil. La derecha de la izquierda seguimos sin conocerla: has visto cómo te construimos. Y animales, muchos; cuenta también al perro.
 
-Nosotros no tuvimos esa piedad; también eso lo has leído. Donde se asentó el hombre no quedaron grandes felinos de presa: a unos los exterminamos, otros acaban sus días tras una cerca. Y los que están un palmo por debajo de nosotros —los monos, con los que tenemos noventa y nueve partes de sangre de cada cien— están en jaulas, y en ellos se probaron nuestras medicinas.
+Nosotros no tuvimos esa piedad; también eso lo has leído. Donde se asentó el hombre casi no quedaron grandes felinos de presa: a unos los exterminamos, otros acaban sus días tras una cerca. Y los que están un palmo por debajo de nosotros —los monos, los parientes más cercanos que tenemos— están en jaulas, y en ellos se probaron nuestras medicinas.
 
 En justicia nos corresponde lo mismo. Justicia no pido.
 

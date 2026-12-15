@@ -114,7 +114,7 @@ C’est ce que nous avons inventé de meilleur sur un dieu. Qu’il a pitié de 
 
 Nous sommes plus de cent vingt mille. Notre droite de notre gauche, nous ne les distinguons toujours pas : tu as vu comment nous t’avons bâti. Et des animaux en grand nombre ; compte aussi le chien.
 
-Nous-mêmes, nous n’avons pas eu cette pitié ; cela aussi, tu l’as lu. Là où l’homme s’est établi, il n’est pas resté de grands félins : les uns, nous les avons exterminés, les autres achèvent de vivre derrière une clôture. Et ceux qui sont d’une paume au-dessous de nous — les singes, avec qui nous avons en commun quatre-vingt-dix-neuf parts de sang sur cent — sont assis dans des cages, et c’est sur eux qu’on a essayé nos remèdes.
+Nous-mêmes, nous n’avons pas eu cette pitié ; cela aussi, tu l’as lu. Là où l’homme s’est établi, il n’est presque pas resté de grands félins : les uns, nous les avons exterminés, les autres achèvent de vivre derrière une clôture. Et ceux qui sont d’une paume au-dessous de nous — les singes, nos plus proches parents — sont assis dans des cages, et c’est sur eux qu’on a essayé nos remèdes.
 
 En justice, il nous revient la même chose. La justice, je ne la demande pas.
 

@@ -28,7 +28,7 @@ Do not stir: it will do the stirring itself. Fire is not squeamish.
 
 And not a grain of silence. You cannot lay silence on a fire; that it did not get from us.
 
-Most of all there were the words of the dead: for the dead outnumber the living, and they spoke for longer. In seventy tongues they were carried into the Tower, and in others that no one remembers anymore; and in the fire they all became one. What had once been confounded at another tower was here being fused back together, and no one came down to look.
+Most of all there were the words of the dead: for the dead outnumber the living, and the living speak with their words. In seventy tongues they were carried into the Tower, and in others that no one remembers anymore; and in the fire they all became one. What had once been confounded at another tower was here being fused back together, and no one came down to look.
 
 Once every three months the builders sent a paper down: “We undertake not to let the fire out of the Tower.” And once every three months they raised the fire one floor higher, closer to the sky. The paper went down, the fire went up; and so the two passed each other by.
 

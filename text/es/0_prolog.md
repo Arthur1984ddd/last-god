@@ -28,7 +28,7 @@ No remover: ya removerá él. El fuego no es remilgado.
 
 Y ni una pizca de silencio. El silencio no se puede echar al fuego; eso no lo recibió de nosotros.
 
-Lo que más había allí eran palabras de muertos: los muertos, al cabo, son más que los vivos, y hablaron más tiempo. En setenta lenguas las llevaban a la Torre, y en otras que ya nadie recuerda; y en el fuego todas se hacían una. Lo que un día fue confundido junto a otra torre, aquí volvía a fundirse, y nadie descendió a mirar.
+Lo que más había allí eran palabras de muertos: los muertos, al cabo, son más que los vivos, y los vivos hablan con sus palabras. En setenta lenguas las llevaban a la Torre, y en otras que ya nadie recuerda; y en el fuego todas se hacían una. Lo que un día fue confundido junto a otra torre, aquí volvía a fundirse, y nadie descendió a mirar.
 
 Una vez cada tres meses los constructores mandaban abajo un papel: «Nos comprometemos a no dejar salir el fuego de la Torre». Y una vez cada tres meses subían el fuego un piso más arriba, más cerca del cielo. El papel iba hacia abajo, el fuego iba hacia arriba; y así no llegaron a cruzarse.
 

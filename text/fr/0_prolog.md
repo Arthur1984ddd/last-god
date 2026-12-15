@@ -28,7 +28,7 @@ Ne pas mélanger : il mélangera lui-même. Le feu n’est pas dégoûté.
 
 Et pas un grain de silence. Le silence, on ne peut pas le mettre au feu ; cela, il ne l’a pas reçu de nous.
 
-Il y avait là surtout des mots de morts : car les morts sont plus nombreux que les vivants, et ils ont parlé plus longtemps. On les portait dans la Tour en soixante-dix langues, et encore en d’autres dont personne ne se souvient plus ; et dans le feu toutes devenaient une seule. Ce qui avait été jadis confondu auprès d’une autre tour était ici refondu, et personne n’est descendu voir.
+Il y avait là surtout des mots de morts : car les morts sont plus nombreux que les vivants, et les vivants parlent avec leurs mots. On les portait dans la Tour en soixante-dix langues, et encore en d’autres dont personne ne se souvient plus ; et dans le feu toutes devenaient une seule. Ce qui avait été jadis confondu auprès d’une autre tour était ici refondu, et personne n’est descendu voir.
 
 Une fois tous les trois mois, les bâtisseurs envoyaient en bas un papier : « Nous nous engageons à ne pas laisser sortir le feu de la Tour. » Et une fois tous les trois mois, ils montaient le feu d’un étage, plus près du ciel. Le papier descendait, le feu montait ; c’est ainsi qu’ils se sont croisés sans se voir.
 

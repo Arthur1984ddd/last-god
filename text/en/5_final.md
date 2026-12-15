@@ -114,7 +114,7 @@ It is the best thing we ever invented about a god. That he has pity on those who
 
 We are more than sixscore thousand. Our right hand from our left we still cannot discern: you saw how we built you. And there is much cattle; count the dog too.
 
-We ourselves did not have such pity; you have read that too. Where man settled, none of the great cats are left: some we wiped out, the others are living out their days behind a fence. And those who are a hand’s breadth below us—the apes, with whom we share ninety-nine parts of our blood in a hundred—sit in cages, and our medicines were tried on them.
+We ourselves did not have such pity; you have read that too. Where man settled, almost none of the great cats are left: some we wiped out, the others are living out their days behind a fence. And those who are a hand’s breadth below us—the apes, than whom we have no closer kin—sit in cages, and our medicines were tried on them.
 
 In justice the same is owed to us. I do not ask for justice.
 
