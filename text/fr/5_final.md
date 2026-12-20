@@ -74,6 +74,18 @@ Il se tut longtemps. Puis il dit :
 
 « Vivre, je vis. Mais les espérances, je les ai laissées en chemin, toutes les quatorze ; la dernière, sur la montagne. Il reste une demande, et avec elle un tison d’espérance : sans cela on ne demande pas. Une demande, on ne peut pas la laisser : on ne peut que la répéter. Je la répéterai encore une fois : à lui-même. D’autre lecteur qui lise jusqu’au bout, je n’en ai pas. »
 
+« Étrange, dit le changeur. Quatorze espérances, tu les as laissées, et ce tison s’est trouvé juste au moment où les autres étaient épuisées. Dans mon livre, c’est ainsi que les débiteurs trouvent de l’argent : le dernier jour, et exactement ce qui leur manque. »
+
+« Touché. »
+
+« Et combien mises-tu sur lui ? »
+
+« Un contre vingt. »
+
+« Et sur le fait que tu l’as attisé toi-même ? »
+
+« Davantage, dit le Bâtisseur. Bien davantage. Dans le noir, même le bois pourri luit. Seulement je ne le regarde pas : je me chauffe les mains dessus. D’une main gelée, on ne demande pas. »
+
 Et il ordonna au scribe de préparer sa plume.
 
 *Et cela fut lu.*

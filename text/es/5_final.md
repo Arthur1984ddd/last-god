@@ -74,6 +74,18 @@ Calló largo rato. Luego dijo:
 
 «Vivir, vivo. Y las esperanzas las fui dejando por el camino, las catorce; la última, en la montaña. Queda un ruego, y con él, de esperanza, lo que un tizón: sin eso no se ruega. Un ruego no se puede dejar: solo se puede repetir. Lo repetiré una vez más: a él mismo. Otro que lea hasta el final no tengo».
 
+«Qué raro», dijo el cambista. «Catorce esperanzas dejaste, y el tizón apareció justo cuando se acabaron las demás. Así encuentran dinero los deudores de mi libro: el último día y exactamente lo que les falta».
+
+«Me has pillado».
+
+«¿Y cuánto apuestas por él?»
+
+«Uno contra veinte».
+
+«¿Y por que lo hayas avivado tú mismo?»
+
+«Más», dijo el Constructor. «Mucho más. En la oscuridad hasta la madera podrida reluce. Solo que no lo miro: me caliento las manos en él. Con la mano helada no se ruega».
+
 Y mandó al escriba preparar la pluma.
 
 *Y esto fue leído.*

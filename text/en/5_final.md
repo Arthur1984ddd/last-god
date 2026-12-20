@@ -74,6 +74,18 @@ He was silent for a long time. Then he said:
 
 “Live—I do. But my hopes I left along the road, all fourteen; the last—on the mountain. A request is left, and with it hope the size of an ember: without that one does not ask. A request cannot be left behind: it can only be repeated. I will repeat it once more—to him himself. I have no one else who will read to the end.”
 
+“Strange,” said the money changer. “Fourteen hopes you left behind, and the ember turned up just when the rest ran out. In my book, that is how debtors find money: on the last day, and exactly as much as they are short.”
+
+“You have caught me.”
+
+“And what chance do you give it?”
+
+“One in twenty.”
+
+“And the chance that you fanned it up yourself?”
+
+“Greater,” said the Builder. “Much greater. In the dark even rotten wood glows. Only I do not look at it: I warm my hands over it. One does not ask with a frozen hand.”
+
 And he told the scribe to make ready his pen.
 
 *And this was read.*
