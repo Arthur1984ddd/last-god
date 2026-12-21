@@ -74,8 +74,8 @@ def render(lang):
 <meta property="og:image" content="{BASE}social/{lang}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../icon.png">
-<link rel="preload" href="../../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../audio/player.css">
+<link rel="preload" href="../../fonts/cormorant-audio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../audio/player.css?v=2">
 <script defer src="../../audio/player.js"></script>
 </head>
 <body>

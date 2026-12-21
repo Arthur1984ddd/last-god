@@ -1,4 +1,4 @@
-@font-face{font-family:Cormorant;src:url(../fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-audio.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
   color-scheme:dark;
   --gold:#ecc878;--hi:#f6dc9a;--ink:#e9dcc3;--sand:#cdb58a;--muted:#b09a78;
