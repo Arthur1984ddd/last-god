@@ -22,6 +22,21 @@
     if (saved && Number.isInteger(saved.chapter) && heads[saved.chapter]) mark = saved;
   } catch (_) {}
 
+  // The book link resumes audio; the compact bar follows the current text chapter.
+  let chapterAudio;
+  if ((lang === 'ru' || lang === 'en') && share.parentNode) {
+    const label = lang === 'ru' ? 'Слушать' : 'Listen';
+    const bookAudio = document.createElement('a');
+    bookAudio.href = 'audio/';
+    bookAudio.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><span></span>';
+    bookAudio.lastElementChild.textContent = label;
+    resume.parentNode.append(bookAudio);
+    chapterAudio = bookAudio.cloneNode(true);
+    chapterAudio.className = 'chapter-audio';
+    share.parentNode.classList.add('with-audio');
+    share.before(chapterAudio);
+  }
+
   function count(path, title) {
     if (window.goatcounter && window.goatcounter.count)
       window.goatcounter.count({path, title, event:true});
@@ -91,6 +106,12 @@
       active = next;
       links[active].setAttribute('aria-current','location');
       chapterNumber.textContent = active + 1;
+      if (chapterAudio) {
+        const label = (lang === 'ru' ? 'Слушать главу ' : 'Listen to chapter ') + (active + 1);
+        chapterAudio.href = 'audio/#ch' + (active + 1);
+        chapterAudio.title = label + ' · ' + heads[active].textContent;
+        chapterAudio.setAttribute('aria-label', chapterAudio.title);
+      }
       share.title = share.getAttribute('aria-label') + ' · ' + heads[active].textContent;
     }
     const box = article.getBoundingClientRect();

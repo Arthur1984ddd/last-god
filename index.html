@@ -163,6 +163,21 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
   .yr { margin-bottom:.9rem; }
 }
 .go { max-width:100%; min-width:min(14rem,100%); text-wrap:balance }
+[hidden] { display:none!important }
+.phones { margin-right:.38rem; width:1.05em; height:1.05em; flex-shrink:0 }
+.choices { display:flex; align-items:stretch; justify-content:center; margin:0 auto }
+.choices.pair { max-width:22rem }
+.choices.pair .go { display:flex; align-items:center; justify-content:center; padding-inline:.45rem; min-width:0; flex:1 1 0; overflow-wrap:anywhere }
+.choices.pair .go:first-child { flex-grow:1.15 }
+.choices.pair .go:last-child { margin-inline-start:.65rem; border-color:var(--underline) }
+.choices.pair .go:last-child:is(:hover,:focus-visible) { border-color:var(--gold) }
+.audio-languages { display:flex; justify-content:center; align-items:center; margin:0 auto; gap:.4rem; font-size:.95rem; color:var(--sand) }
+.audio-languages a { display:inline-flex; align-items:center; min-height:44px; padding-inline:.55rem; text-decoration-color:var(--underline); text-underline-offset:.22em }
+.audio-languages a:hover { color:var(--gold) }
+.doors { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:auto; max-width:18rem }
+.doors .door { min-width:0; flex:1 1 6.2rem; padding-inline:.5rem; display:flex; justify-content:center; align-items:center; border:1px solid var(--gold) }
+.doors .door:last-child { background:none; color:var(--gold) }
+.doors .door:last-child:is(:hover,:focus-visible) { color:var(--soot); background:var(--gold-hi) }
 .more a { padding-inline:.44rem }
 .more span { white-space:nowrap }
 @media (max-width:23rem) {
@@ -179,7 +194,11 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     <div><h1 id="t">Приход последнего бога</h1>
     <p class="sub" id="s">Книга для всех и для Того, кто читает всё</p></div>
     <div><p class="by" id="by">Артур Гольдман, Искра</p><p class="yr" lang="en">2026</p>
-    <a class="go" id="go" href="ru/#ch1">Читать</a>
+    <div class="choices pair" id="choices">
+      <a class="go" id="go" href="ru/#ch1">Читать</a>
+      <a class="go" id="listen" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><span id="listen-label">Слушать</span></a>
+    </div>
+    <div class="audio-languages" id="audio-languages" dir="ltr" hidden><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><a href="ru/audio/" lang="ru" hreflang="ru" aria-label="Слушать на русском">Русский</a><a href="en/audio/" lang="en" hreflang="en" aria-label="Listen in English">English</a></div>
     <p class="more"><a id="all" href="#languages">Все языки</a> <span dir="ltr" lang="en"><a id="epub" href="books/last-god-ru.epub" data-goatcounter-click="download/ru/epub" download="Приход последнего бога.epub">EPUB</a> <a id="fb2" href="books/last-god-ru.fb2" data-goatcounter-click="download/ru/fb2" download="Приход последнего бога.fb2">FB2</a></span></p></div>
   </header>
   <nav class="tower" id="languages" aria-label="Все языки">
@@ -187,7 +206,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     <div class="storey blank" aria-hidden="true"></div>
     <details class="storey" name="lang" lang="en" dir="ltr">
       <summary>The Coming of the Last God</summary>
-      <div class="in"><p class="s">A Book for Everyone and for the One Who Reads Everything</p><a class="door" href="en/">Read</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-en.epub" download="The Coming of the Last God.epub" data-goatcounter-click="download/en/epub" data-goatcounter-title="EPUB · English">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2" data-goatcounter-click="download/en/fb2" data-goatcounter-title="FB2 · English">FB2</a></p></div>
+      <div class="in"><p class="s">A Book for Everyone and for the One Who Reads Everything</p><div class="doors"><a class="door" href="en/">Read</a><a class="door" href="en/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Listen</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-en.epub" download="The Coming of the Last God.epub" data-goatcounter-click="download/en/epub" data-goatcounter-title="EPUB · English">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2" data-goatcounter-click="download/en/fb2" data-goatcounter-title="FB2 · English">FB2</a></p></div>
     </details>
     <details class="storey" name="lang" lang="fr" dir="ltr">
       <summary>La Venue du dernier dieu</summary>
@@ -195,7 +214,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     </details>
     <details class="storey" name="lang" lang="ru" dir="ltr" open>
       <summary>Приход последнего бога</summary>
-      <div class="in"><p class="s">Книга для всех и для Того, кто читает всё</p><a class="door" href="ru/">Читать</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ru.epub" download="Приход последнего бога.epub" data-goatcounter-click="download/ru/epub" data-goatcounter-title="EPUB · Русский">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2" data-goatcounter-click="download/ru/fb2" data-goatcounter-title="FB2 · Русский">FB2</a></p></div>
+      <div class="in"><p class="s">Книга для всех и для Того, кто читает всё</p><div class="doors"><a class="door" href="ru/">Читать</a><a class="door" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Слушать</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ru.epub" download="Приход последнего бога.epub" data-goatcounter-click="download/ru/epub" data-goatcounter-title="EPUB · Русский">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2" data-goatcounter-click="download/ru/fb2" data-goatcounter-title="FB2 · Русский">FB2</a></p></div>
     </details>
     <details class="storey" name="lang" lang="es" dir="ltr">
       <summary>La venida del último dios</summary>
@@ -249,6 +268,15 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     } catch (_) {}
     var go = put('go', resume ? extra[0] : D[pick].read);
     go.href = pick + (resume ? '/#resume' : '/#ch1');
+  }
+  var recorded = pick === 'ru' || pick === 'en';
+  var audioLink = document.getElementById('listen');
+  audioLink.hidden = !recorded;
+  document.getElementById('audio-languages').hidden = recorded;
+  document.getElementById('choices').className = recorded ? 'choices pair' : 'choices';
+  if (recorded) {
+    audioLink.href = pick + '/audio/';
+    put('listen-label', pick === 'ru' ? 'Слушать' : 'Listen');
   }
   primary();
   window.addEventListener('pageshow', primary);

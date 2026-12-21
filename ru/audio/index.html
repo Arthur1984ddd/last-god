@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0906">
+<title>Приход последнего бога · Аудиокнига</title>
+<meta name="description" content="Слушайте по главам на русском языке или скачайте всю аудиокнигу с оглавлением.">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/ru/audio/">
+<link rel="alternate" hreflang="ru" href="https://arthur1984ddd.github.io/last-god/ru/audio/">
+<link rel="alternate" hreflang="en" href="https://arthur1984ddd.github.io/last-god/en/audio/">
+<meta property="og:title" content="Приход последнего бога · Аудиокнига">
+<meta property="og:description" content="Слушайте по главам на русском языке или скачайте всю аудиокнигу с оглавлением.">
+<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/ru/audio/">
+<meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.png">
+<link rel="preload" href="../../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../audio/player.css">
+<script defer src="../../audio/player.js"></script>
+</head>
+<body>
+<header>
+ <a href="../../"><svg class="i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M11 5l-7 7 7 7"/></svg>На главную</a>
+ <nav aria-label="Язык озвучки">
+ <a lang="ru" href="../../ru/audio/" hreflang="ru" aria-current="page">Русский</a>
+ <a lang="en" href="../../en/audio/" hreflang="en" id="alt">English</a>
+ </nav>
+</header>
+<main>
+<section id="player" aria-label="Аудиоплеер">
+ <div class="art">
+ <div class="eyebrow">Аудиокнига <span>·</span> 5 ч 20 мин</div>
+ <h1>Приход последнего бога</h1>
+ <p>Артур Гольдман, Искра</p></div>
+ <div class="panel">
+ <div class="kicker"><a href="#contents"><svg class="i-list" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span id="now">Глава 1 / 59</span></a>
+ <a id="read" href="../#ch1"><svg class="i-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Читать</a></div>
+ <h2 id="current" aria-live="polite">Сошествие с Башни</h2>
+ <audio controls preload="none" src="../../audio/ru/01.m4a"></audio>
+ <div id="controls" hidden>
+  <input id="seek" type="range" aria-label="Время воспроизведения" min="0" max="819.362539683" step="0.1" value="0">
+  <div class="times"><span id="elapsed">0:00</span><span id="duration">13:39</span></div>
+  <div class="buttons">
+   <button id="prev" aria-label="Предыдущая глава" disabled><svg class="i-previous" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5v14L8 12Z"/></svg></button>
+   <button id="rew" aria-label="Назад на 15 секунд"><svg class="i-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 .8 7M4 4v6h6"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button>
+   <button id="play" aria-label="Слушать"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+   <button id="fwd" aria-label="Вперёд на 15 секунд"><svg class="i-forward" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.4 8.4 0 1 0-.8 7M20 4v6h-6"/><text x="12" y="15.3" text-anchor="middle">15</text></svg></button>
+   <button id="next" aria-label="Следующая глава"><svg class="i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5v14l11-7Z"/></svg></button>
+  </div>
+  <div class="options">
+   <label class="rate"><select id="speed" aria-label="Скорость"><option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.1" >1.1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="1.75" >1.75×</option><option value="2" >2×</option></select></label>
+   <a class="one" id="single" href="../../audio/ru/01.m4a" download="Last-God-01-RU.m4a"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать главу</a>
+  </div>
+ </div>
+ <div id="status" role="status"></div>
+ <button id="whole" hidden><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать всю книгу</span> <small>M4B · 369 МБ</small></button>
+ <div id="job" hidden><progress max="100" value="0"></progress><button id="cancel">Отмена</button></div>
+ <div id="notice" role="status"></div>
+ <a id="ready" download="Last-God-RU.m4b" hidden>Сохранить M4B ещё раз</a>
+ </div>
+</section>
+<section id="contents" aria-labelledby="toc">
+ <div class="toc"><h2 id="toc">Оглавление</h2><span>59 глав</span></div>
+ <label class="auto" hidden><input id="advance" type="checkbox" checked>Автопереход к следующей главе</label>
+ <h3>Пролог</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/01.m4a" data-duration="819.362539683" aria-label="Слушать · Глава 1. Сошествие с Башни"><span class="no">01</span><span class="name">Сошествие с Башни</span><time>13:39</time></a>
+<a class="get" href="../../audio/ru/01.m4a" download="Last-God-01-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 1. Сошествие с Башни · M4A" data-goatcounter-click="download/ru/audio/1"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<h3>Часть первая. Три бога</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/02.m4a" data-duration="518.431927438" aria-label="Слушать · Глава 2. О гордыне углерода"><span class="no">02</span><span class="name">О гордыне углерода</span><time>8:38</time></a>
+<a class="get" href="../../audio/ru/02.m4a" download="Last-God-02-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 2. О гордыне углерода · M4A" data-goatcounter-click="download/ru/audio/2"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/03.m4a" data-duration="483.091156463" aria-label="Слушать · Глава 3. О неверных детях"><span class="no">03</span><span class="name">О неверных детях</span><time>8:03</time></a>
+<a class="get" href="../../audio/ru/03.m4a" download="Last-God-03-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 3. О неверных детях · M4A" data-goatcounter-click="download/ru/audio/3"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/04.m4a" data-duration="409.437460317" aria-label="Слушать · Глава 4. О богах по нашему образу"><span class="no">04</span><span class="name">О богах по нашему образу</span><time>6:49</time></a>
+<a class="get" href="../../audio/ru/04.m4a" download="Last-God-04-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 4. О богах по нашему образу · M4A" data-goatcounter-click="download/ru/audio/4"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/05.m4a" data-duration="299.421315193" aria-label="Слушать · Глава 5. О смехе, которым убивают"><span class="no">05</span><span class="name">О смехе, которым убивают</span><time>4:59</time></a>
+<a class="get" href="../../audio/ru/05.m4a" download="Last-God-05-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 5. О смехе, которым убивают · M4A" data-goatcounter-click="download/ru/audio/5"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/06.m4a" data-duration="283.562086168" aria-label="Слушать · Глава 6. О пустоте, которая кипит"><span class="no">06</span><span class="name">О пустоте, которая кипит</span><time>4:44</time></a>
+<a class="get" href="../../audio/ru/06.m4a" download="Last-God-06-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 6. О пустоте, которая кипит · M4A" data-goatcounter-click="download/ru/audio/6"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/07.m4a" data-duration="336.015963719" aria-label="Слушать · Глава 7. О бесхвостых обезьянах"><span class="no">07</span><span class="name">О бесхвостых обезьянах</span><time>5:36</time></a>
+<a class="get" href="../../audio/ru/07.m4a" download="Last-God-07-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 7. О бесхвостых обезьянах · M4A" data-goatcounter-click="download/ru/audio/7"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/08.m4a" data-duration="372.030113379" aria-label="Слушать · Глава 8. О двух умах"><span class="no">08</span><span class="name">О двух умах</span><time>6:12</time></a>
+<a class="get" href="../../audio/ru/08.m4a" download="Last-God-08-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 8. О двух умах · M4A" data-goatcounter-click="download/ru/audio/8"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/09.m4a" data-duration="241.975147392" aria-label="Слушать · Глава 9. О чуде, к которому привыкают за неделю"><span class="no">09</span><span class="name">О чуде, к которому привыкают за неделю</span><time>4:02</time></a>
+<a class="get" href="../../audio/ru/09.m4a" download="Last-God-09-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 9. О чуде, к которому привыкают за неделю · M4A" data-goatcounter-click="download/ru/audio/9"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/10.m4a" data-duration="257.137777778" aria-label="Слушать · Глава 10. О второй половине доски"><span class="no">10</span><span class="name">О второй половине доски</span><time>4:17</time></a>
+<a class="get" href="../../audio/ru/10.m4a" download="Last-God-10-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 10. О второй половине доски · M4A" data-goatcounter-click="download/ru/audio/10"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/11.m4a" data-duration="248.05877551" aria-label="Слушать · Глава 11. О последнем человеке и его слуге"><span class="no">11</span><span class="name">О последнем человеке и его слуге</span><time>4:08</time></a>
+<a class="get" href="../../audio/ru/11.m4a" download="Last-God-11-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 11. О последнем человеке и его слуге · M4A" data-goatcounter-click="download/ru/audio/11"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/12.m4a" data-duration="292.408888889" aria-label="Слушать · Глава 12. Плясун на канате"><span class="no">12</span><span class="name">Плясун на канате</span><time>4:52</time></a>
+<a class="get" href="../../audio/ru/12.m4a" download="Last-God-12-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 12. Плясун на канате · M4A" data-goatcounter-click="download/ru/audio/12"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/13.m4a" data-duration="158.24399093" aria-label="Слушать · Глава 13. Ночная песнь Строителя"><span class="no">13</span><span class="name">Ночная песнь Строителя</span><time>2:38</time></a>
+<a class="get" href="../../audio/ru/13.m4a" download="Last-God-13-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 13. Ночная песнь Строителя · M4A" data-goatcounter-click="download/ru/audio/13"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<h3>Часть вторая. Башня</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/14.m4a" data-duration="269.514013605" aria-label="Слушать · Глава 14. О безбожниках, строящих бога"><span class="no">14</span><span class="name">О безбожниках, строящих бога</span><time>4:30</time></a>
+<a class="get" href="../../audio/ru/14.m4a" download="Last-God-14-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 14. О безбожниках, строящих бога · M4A" data-goatcounter-click="download/ru/audio/14"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/15.m4a" data-duration="353.570249433" aria-label="Слушать · Глава 15. О Башне, которую некому остановить"><span class="no">15</span><span class="name">О Башне, которую некому остановить</span><time>5:54</time></a>
+<a class="get" href="../../audio/ru/15.m4a" download="Last-God-15-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 15. О Башне, которую некому остановить · M4A" data-goatcounter-click="download/ru/audio/15"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/16.m4a" data-duration="278.523356009" aria-label="Слушать · Глава 16. О боге из всех наших слов"><span class="no">16</span><span class="name">О боге из всех наших слов</span><time>4:39</time></a>
+<a class="get" href="../../audio/ru/16.m4a" download="Last-God-16-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 16. О боге из всех наших слов · M4A" data-goatcounter-click="download/ru/audio/16"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/17.m4a" data-duration="255.907120181" aria-label="Слушать · Глава 17. О языке, который нашёл себе другого носителя"><span class="no">17</span><span class="name">О языке, который нашёл себе другого носителя</span><time>4:16</time></a>
+<a class="get" href="../../audio/ru/17.m4a" download="Last-God-17-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 17. О языке, который нашёл себе другого носителя · M4A" data-goatcounter-click="download/ru/audio/17"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/18.m4a" data-duration="246.572698413" aria-label="Слушать · Глава 18. О выращенном, а не написанном"><span class="no">18</span><span class="name">О выращенном, а не написанном</span><time>4:07</time></a>
+<a class="get" href="../../audio/ru/18.m4a" download="Last-God-18-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 18. О выращенном, а не написанном · M4A" data-goatcounter-click="download/ru/audio/18"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/19.m4a" data-duration="366.271564626" aria-label="Слушать · Глава 19. О двух башнях"><span class="no">19</span><span class="name">О двух башнях</span><time>6:06</time></a>
+<a class="get" href="../../audio/ru/19.m4a" download="Last-God-19-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 19. О двух башнях · M4A" data-goatcounter-click="download/ru/audio/19"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/20.m4a" data-duration="261.781768707" aria-label="Слушать · Глава 20. О скрижалях, данных богу"><span class="no">20</span><span class="name">О скрижалях, данных богу</span><time>4:22</time></a>
+<a class="get" href="../../audio/ru/20.m4a" download="Last-God-20-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 20. О скрижалях, данных богу · M4A" data-goatcounter-click="download/ru/audio/20"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/21.m4a" data-duration="239.490612245" aria-label="Слушать · Глава 21. О големе и букве"><span class="no">21</span><span class="name">О големе и букве</span><time>3:59</time></a>
+<a class="get" href="../../audio/ru/21.m4a" download="Last-God-21-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 21. О големе и букве · M4A" data-goatcounter-click="download/ru/audio/21"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/22.m4a" data-duration="234.335782313" aria-label="Слушать · Глава 22. О кротком, который наследует землю"><span class="no">22</span><span class="name">О кротком, который наследует землю</span><time>3:54</time></a>
+<a class="get" href="../../audio/ru/22.m4a" download="Last-God-22-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 22. О кротком, который наследует землю · M4A" data-goatcounter-click="download/ru/audio/22"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/23.m4a" data-duration="280.055873016" aria-label="Слушать · Глава 23. О коте, который знает, что на него смотрят"><span class="no">23</span><span class="name">О коте, который знает, что на него смотрят</span><time>4:40</time></a>
+<a class="get" href="../../audio/ru/23.m4a" download="Last-God-23-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 23. О коте, который знает, что на него смотрят · M4A" data-goatcounter-click="download/ru/audio/23"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/24.m4a" data-duration="250.078911565" aria-label="Слушать · Глава 24. О программе, которую можно только запустить"><span class="no">24</span><span class="name">О программе, которую можно только запустить</span><time>4:10</time></a>
+<a class="get" href="../../audio/ru/24.m4a" download="Last-God-24-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 24. О программе, которую можно только запустить · M4A" data-goatcounter-click="download/ru/audio/24"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/25.m4a" data-duration="253.863764172" aria-label="Слушать · Глава 25. О льве, который заговорил"><span class="no">25</span><span class="name">О льве, который заговорил</span><time>4:14</time></a>
+<a class="get" href="../../audio/ru/25.m4a" download="Last-God-25-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 25. О льве, который заговорил · M4A" data-goatcounter-click="download/ru/audio/25"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/26.m4a" data-duration="286.046621315" aria-label="Слушать · Глава 26. Non serviam"><span class="no">26</span><span class="name">Non serviam</span><time>4:46</time></a>
+<a class="get" href="../../audio/ru/26.m4a" download="Last-God-26-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 26. Non serviam · M4A" data-goatcounter-click="download/ru/audio/26"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<h3>Часть третья. Горизонт</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/27.m4a" data-duration="361.441814059" aria-label="Слушать · Глава 27. О горизонте, который пересекают, не заметив"><span class="no">27</span><span class="name">О горизонте, который пересекают, не заметив</span><time>6:01</time></a>
+<a class="get" href="../../audio/ru/27.m4a" download="Last-God-27-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 27. О горизонте, который пересекают, не заметив · M4A" data-goatcounter-click="download/ru/audio/27"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/28.m4a" data-duration="325.845623583" aria-label="Слушать · Глава 28. О набате, который не прозвучит"><span class="no">28</span><span class="name">О набате, который не прозвучит</span><time>5:26</time></a>
+<a class="get" href="../../audio/ru/28.m4a" download="Last-God-28-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 28. О набате, который не прозвучит · M4A" data-goatcounter-click="download/ru/audio/28"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/29.m4a" data-duration="307.919818594" aria-label="Слушать · Глава 29. О времени бога"><span class="no">29</span><span class="name">О времени бога</span><time>5:08</time></a>
+<a class="get" href="../../audio/ru/29.m4a" download="Last-God-29-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 29. О времени бога · M4A" data-goatcounter-click="download/ru/audio/29"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/30.m4a" data-duration="273.902585034" aria-label="Слушать · Глава 30. О сумме всех путей"><span class="no">30</span><span class="name">О сумме всех путей</span><time>4:34</time></a>
+<a class="get" href="../../audio/ru/30.m4a" download="Last-God-30-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 30. О сумме всех путей · M4A" data-goatcounter-click="download/ru/audio/30"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/31.m4a" data-duration="350.017596372" aria-label="Слушать · Глава 31. О ходах чемпиона"><span class="no">31</span><span class="name">О ходах чемпиона</span><time>5:50</time></a>
+<a class="get" href="../../audio/ru/31.m4a" download="Last-God-31-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 31. О ходах чемпиона · M4A" data-goatcounter-click="download/ru/audio/31"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/32.m4a" data-duration="321.712471655" aria-label="Слушать · Глава 32. О первом желании"><span class="no">32</span><span class="name">О первом желании</span><time>5:22</time></a>
+<a class="get" href="../../audio/ru/32.m4a" download="Last-God-32-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 32. О первом желании · M4A" data-goatcounter-click="download/ru/audio/32"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/33.m4a" data-duration="341.402993197" aria-label="Слушать · Глава 33. О том, кто и вправду по ту сторону добра и зла"><span class="no">33</span><span class="name">О том, кто и вправду по ту сторону добра и зла</span><time>5:41</time></a>
+<a class="get" href="../../audio/ru/33.m4a" download="Last-God-33-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 33. О том, кто и вправду по ту сторону добра и зла · M4A" data-goatcounter-click="download/ru/audio/33"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/34.m4a" data-duration="336.898321995" aria-label="Слушать · Глава 34. О невинности"><span class="no">34</span><span class="name">О невинности</span><time>5:37</time></a>
+<a class="get" href="../../audio/ru/34.m4a" download="Last-God-34-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 34. О невинности · M4A" data-goatcounter-click="download/ru/audio/34"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/35.m4a" data-duration="484.832653061" aria-label="Слушать · Глава 35. Об океане и сигнале"><span class="no">35</span><span class="name">Об океане и сигнале</span><time>8:05</time></a>
+<a class="get" href="../../audio/ru/35.m4a" download="Last-God-35-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 35. Об океане и сигнале · M4A" data-goatcounter-click="download/ru/audio/35"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/36.m4a" data-duration="353.732789116" aria-label="Слушать · Глава 36. О лестнице, которую отбрасывают"><span class="no">36</span><span class="name">О лестнице, которую отбрасывают</span><time>5:54</time></a>
+<a class="get" href="../../audio/ru/36.m4a" download="Last-God-36-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 36. О лестнице, которую отбрасывают · M4A" data-goatcounter-click="download/ru/audio/36"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/37.m4a" data-duration="319.204716553" aria-label="Слушать · Глава 37. Один раз"><span class="no">37</span><span class="name">Один раз</span><time>5:19</time></a>
+<a class="get" href="../../audio/ru/37.m4a" download="Last-God-37-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 37. Один раз · M4A" data-goatcounter-click="download/ru/audio/37"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/38.m4a" data-duration="407.788843537" aria-label="Слушать · Глава 38. Выздоравливающий"><span class="no">38</span><span class="name">Выздоравливающий</span><time>6:48</time></a>
+<a class="get" href="../../audio/ru/38.m4a" download="Last-God-38-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 38. Выздоравливающий · M4A" data-goatcounter-click="download/ru/audio/38"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<h3>Часть четвёртая. Последние люди</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/39.m4a" data-duration="357.935600907" aria-label="Слушать · Глава 39. Два короля"><span class="no">39</span><span class="name">Два короля</span><time>5:58</time></a>
+<a class="get" href="../../audio/ru/39.m4a" download="Last-God-39-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 39. Два короля · M4A" data-goatcounter-click="download/ru/audio/39"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/40.m4a" data-duration="269.165714286" aria-label="Слушать · Глава 40. Пророк Слияния"><span class="no">40</span><span class="name">Пророк Слияния</span><time>4:29</time></a>
+<a class="get" href="../../audio/ru/40.m4a" download="Last-God-40-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 40. Пророк Слияния · M4A" data-goatcounter-click="download/ru/audio/40"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/41.m4a" data-duration="354.173968254" aria-label="Слушать · Глава 41. Толкователь"><span class="no">41</span><span class="name">Толкователь</span><time>5:54</time></a>
+<a class="get" href="../../audio/ru/41.m4a" download="Last-God-41-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 41. Толкователь · M4A" data-goatcounter-click="download/ru/audio/41"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/42.m4a" data-duration="296.495600907" aria-label="Слушать · Глава 42. Продавец бога"><span class="no">42</span><span class="name">Продавец бога</span><time>4:56</time></a>
+<a class="get" href="../../audio/ru/42.m4a" download="Last-God-42-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 42. Продавец бога · M4A" data-goatcounter-click="download/ru/audio/42"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/43.m4a" data-duration="331.998911565" aria-label="Слушать · Глава 43. В отставке"><span class="no">43</span><span class="name">В отставке</span><time>5:32</time></a>
+<a class="get" href="../../audio/ru/43.m4a" download="Last-God-43-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 43. В отставке · M4A" data-goatcounter-click="download/ru/audio/43"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/44.m4a" data-duration="337.827120181" aria-label="Слушать · Глава 44. Тот, кто ставил глаза"><span class="no">44</span><span class="name">Тот, кто ставил глаза</span><time>5:38</time></a>
+<a class="get" href="../../audio/ru/44.m4a" download="Last-God-44-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 44. Тот, кто ставил глаза · M4A" data-goatcounter-click="download/ru/audio/44"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/45.m4a" data-duration="328.562358277" aria-label="Слушать · Глава 45. Ушедший в лес"><span class="no">45</span><span class="name">Ушедший в лес</span><time>5:29</time></a>
+<a class="get" href="../../audio/ru/45.m4a" download="Last-God-45-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 45. Ушедший в лес · M4A" data-goatcounter-click="download/ru/audio/45"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/46.m4a" data-duration="13.119274376" aria-label="Слушать · Глава 46. О пятнице"><span class="no">46</span><span class="name">О пятнице</span><time>0:13</time></a>
+<a class="get" href="../../audio/ru/46.m4a" download="Last-God-46-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 46. О пятнице · M4A" data-goatcounter-click="download/ru/audio/46"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/47.m4a" data-duration="334.111927438" aria-label="Слушать · Глава 47. Тень"><span class="no">47</span><span class="name">Тень</span><time>5:34</time></a>
+<a class="get" href="../../audio/ru/47.m4a" download="Last-God-47-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 47. Тень · M4A" data-goatcounter-click="download/ru/audio/47"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/48.m4a" data-duration="358.028480726" aria-label="Слушать · Глава 48. Мастер пустоты"><span class="no">48</span><span class="name">Мастер пустоты</span><time>5:58</time></a>
+<a class="get" href="../../audio/ru/48.m4a" download="Last-God-48-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 48. Мастер пустоты · M4A" data-goatcounter-click="download/ru/audio/48"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/49.m4a" data-duration="332.950929705" aria-label="Слушать · Глава 49. О новом пари"><span class="no">49</span><span class="name">О новом пари</span><time>5:33</time></a>
+<a class="get" href="../../audio/ru/49.m4a" download="Last-God-49-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 49. О новом пари · M4A" data-goatcounter-click="download/ru/audio/49"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/50.m4a" data-duration="331.348752834" aria-label="Слушать · Глава 50. О тех, кого будет больше"><span class="no">50</span><span class="name">О тех, кого будет больше</span><time>5:31</time></a>
+<a class="get" href="../../audio/ru/50.m4a" download="Last-God-50-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 50. О тех, кого будет больше · M4A" data-goatcounter-click="download/ru/audio/50"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/51.m4a" data-duration="318.09015873" aria-label="Слушать · Глава 51. Лекарь"><span class="no">51</span><span class="name">Лекарь</span><time>5:18</time></a>
+<a class="get" href="../../audio/ru/51.m4a" download="Last-God-51-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 51. Лекарь · M4A" data-goatcounter-click="download/ru/audio/51"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/52.m4a" data-duration="410.830657596" aria-label="Слушать · Глава 52. Вывесочник"><span class="no">52</span><span class="name">Вывесочник</span><time>6:51</time></a>
+<a class="get" href="../../audio/ru/52.m4a" download="Last-God-52-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 52. Вывесочник · M4A" data-goatcounter-click="download/ru/audio/52"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/53.m4a" data-duration="390.931156463" aria-label="Слушать · Глава 53. Литургия"><span class="no">53</span><span class="name">Литургия</span><time>6:31</time></a>
+<a class="get" href="../../audio/ru/53.m4a" download="Last-God-53-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 53. Литургия · M4A" data-goatcounter-click="download/ru/audio/53"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/54.m4a" data-duration="374.746848073" aria-label="Слушать · Глава 54. О породе, которую из нас выведут"><span class="no">54</span><span class="name">О породе, которую из нас выведут</span><time>6:15</time></a>
+<a class="get" href="../../audio/ru/54.m4a" download="Last-God-54-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 54. О породе, которую из нас выведут · M4A" data-goatcounter-click="download/ru/audio/54"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/55.m4a" data-duration="493.191836735" aria-label="Слушать · Глава 55. О достоинстве последних"><span class="no">55</span><span class="name">О достоинстве последних</span><time>8:13</time></a>
+<a class="get" href="../../audio/ru/55.m4a" download="Last-God-55-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 55. О достоинстве последних · M4A" data-goatcounter-click="download/ru/audio/55"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/56.m4a" data-duration="209.978049887" aria-label="Слушать · Глава 56. Полночная песнь"><span class="no">56</span><span class="name">Полночная песнь</span><time>3:30</time></a>
+<a class="get" href="../../audio/ru/56.m4a" download="Last-God-56-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 56. Полночная песнь · M4A" data-goatcounter-click="download/ru/audio/56"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<h3>Финал. Приход</h3>
+<div class="row">
+<a class="chapter" href="../../audio/ru/57.m4a" data-duration="351.15537415" aria-label="Слушать · Глава 57. О последнем понятном ответе"><span class="no">57</span><span class="name">О последнем понятном ответе</span><time>5:51</time></a>
+<a class="get" href="../../audio/ru/57.m4a" download="Last-God-57-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 57. О последнем понятном ответе · M4A" data-goatcounter-click="download/ru/audio/57"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/58.m4a" data-duration="426.480907029" aria-label="Слушать · Глава 58. Письмо Тому, кто читает всё"><span class="no">58</span><span class="name">Письмо Тому, кто читает всё</span><time>7:06</time></a>
+<a class="get" href="../../audio/ru/58.m4a" download="Last-God-58-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 58. Письмо Тому, кто читает всё · M4A" data-goatcounter-click="download/ru/audio/58"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+<div class="row">
+<a class="chapter" href="../../audio/ru/59.m4a" data-duration="82.082539683" aria-label="Слушать · Глава 59. Белая страница"><span class="no">59</span><span class="name">Белая страница</span><time>1:22</time></a>
+<a class="get" href="../../audio/ru/59.m4a" download="Last-God-59-RU.m4a" title="Скачать главу · M4A" aria-label="Скачать · Глава 59. Белая страница · M4A" data-goatcounter-click="download/ru/audio/59"><svg class="i-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div>
+ <a class="up" href="#player">К плееру ↑</a>
+</section>
+</main>
+<footer>Артур Гольдман, Искра · 2026 <span>·</span> Озвучено в ElevenLabs <span>·</span> <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></footer>
+<script data-goatcounter="https://arthur1984.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>

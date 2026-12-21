@@ -18,6 +18,16 @@
 В папке `text/` лежит текст книги по главам, в markdown, на каждом из восьми языков.
 Русский текст — оригинал, остальные — переводы с него.
 
+## Аудиокниги · Audiobooks
+
+[Слушать по-русски](https://arthur1984ddd.github.io/last-god/ru/audio/) · [Listen in English](https://arthur1984ddd.github.io/last-god/en/audio/)
+
+В каждой версии 59 глав. Главы можно скачать по отдельности в M4A или сохранить книгу целиком в M4B с обложкой и оглавлением. Место прослушивания хранится в браузере отдельно для каждого языка. Ссылка [на главу 12](https://arthur1984ddd.github.io/last-god/ru/audio/#ch12) открывает плеер на нужной главе.
+
+Each edition has 59 chapters. Download individual M4A files or save the complete M4B with its cover and chapter markers. Listening progress is saved locally for each language. [Link to chapter 12](https://arthur1984ddd.github.io/last-god/en/audio/#ch12).
+
+Озвучено в ElevenLabs. После изменения названий в оглавлении запустите `python3 tools/audio.py`. Файлы в `audio/ru` и `audio/en` связаны с манифестом каждой версии. Смена аудио требует пересборки соответствующих данных для M4B.
+
 ## Лицензия · License
 
 Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на [arthur1984ddd.github.io/last-god](https://arthur1984ddd.github.io/last-god/). Лицензия [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).

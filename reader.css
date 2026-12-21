@@ -87,6 +87,17 @@ header .links { font-size:.82rem; margin-bottom:1.6rem }
   .row a:first-child { min-width:44px }
   .sitenav { gap:0 .8rem; font-size:.8rem }
 }
+.row.with-audio { display:flex; justify-content:space-between; gap:.35rem }
+.row.with-audio .chapter-audio { min-width:44px; justify-content:center; color:var(--accent) }
+.row.with-audio .chapter-audio:hover { color:var(--ink) }
+.actions a[href="audio/"]:hover { text-decoration:underline }
+@media (max-width:36rem) {
+  .with-audio button span { display:none }
+  .with-audio button { min-width:44px; justify-content:flex-end }
+}
+@media (max-width:25rem) {
+  .with-audio .chapter-audio span { display:none }
+}
 h2.part { font-size:.98rem; line-height:1.55; letter-spacing:var(--spacing); text-transform:uppercase; color:var(--accent); margin:5rem 0 1rem; border-top:1px solid var(--line); padding-top:3.75rem }
 h2.part:first-child { margin-top:0; border:0; padding-top:2.75rem }
 h3.chapter { font-size:clamp(1.65rem,4.9vw,2rem); margin:4.7rem 0 1.7rem; line-height:1.2; scroll-margin-top:5.25rem }
