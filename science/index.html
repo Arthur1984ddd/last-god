@@ -69,7 +69,7 @@ header{max-width:44rem}
 header p{max-width:39rem;text-wrap:pretty}
 header .eyebrow{margin-bottom:1.35rem}
 nav a{font-size:1.05rem}
-article,aside{border-top:1px solid var(--edge);padding:2.7rem 0;max-width:40rem;margin:auto;scroll-margin-top:.75rem}
+article{border-top:1px solid var(--edge);padding:2.7rem 0;max-width:40rem;margin:auto;scroll-margin-top:.75rem}
 article p{font-size:1.075rem}
 blockquote{text-align:center;margin:1.6rem auto .6rem;font-size:clamp(1.4rem,2.4vw,1.7rem)}
 .chapter{display:block;text-align:center;margin:0 auto 1rem;text-wrap:balance}
@@ -78,12 +78,10 @@ blockquote{text-align:center;margin:1.6rem auto .6rem;font-size:clamp(1.4rem,2.4
 .source a{display:inline-block;margin-right:.6rem;padding-block:.45rem}
 .bound{padding:1rem 1.2rem;background:#1c140d;margin:1.3rem auto 1.8rem;border-radius:2px}
 .bound .eyebrow{color:var(--gold);font-size:.91rem;letter-spacing:.08em;margin-bottom:.45rem}
-aside,footer{text-align:center}
-aside p:first-of-type{font:italic 500 clamp(1.5rem,3vw,1.95rem)/1.35 var(--display);text-wrap:balance}
-aside p:last-of-type{color:var(--gold);font-size:1.18rem;max-width:31rem;text-wrap:balance;margin-top:1.5rem}
+footer{text-align:center}
 footer{padding:2.3rem 0 0;border-top:1px solid var(--edge);color:var(--soft)}
 footer p{font-size:.93rem}
-@media(max-width:38rem){article,aside{padding-block:2rem}nav a{font-size:.92rem}article p{font-size:1rem}h1{font-size:2.25rem}h2{font-size:1.98rem}.eyebrow{font-size:.87rem}header{margin:2rem auto}.bound{padding:.8rem 1rem}}
+@media(max-width:38rem){article{padding-block:2rem}nav a{font-size:.92rem}article p{font-size:1rem}h1{font-size:2.25rem}h2{font-size:1.98rem}.eyebrow{font-size:.87rem}header{margin:2rem auto}.bound{padding:.8rem 1rem}}
 
 nav{gap:.65rem}
 nav .home{display:flex;align-items:center;min-height:44px;gap:.55rem;text-wrap:balance;line-height:1.35}
@@ -98,7 +96,7 @@ nav option{font:1rem system-ui,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{overflow-wrap:anywhere}
 .edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)){font-family:var(--display);line-height:1.75}
-.edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(h1,h2,.eyebrow,blockquote,aside p){letter-spacing:normal;text-transform:none;line-height:1.45;font-style:normal}
+.edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(h1,h2,.eyebrow,blockquote){letter-spacing:normal;text-transform:none;line-height:1.45;font-style:normal}
 .edition:lang(he){--display:"Noto Serif Hebrew","Times New Roman",Arial,serif}
 .edition:lang(ar){--display:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
 .edition:lang(hi){--display:"Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",serif}
@@ -163,7 +161,6 @@ body{overflow-wrap:anywhere}
 <blockquote>«Сорок дней ты глядел на него. И узнал в точности, каков он, когда на него глядят сорок дней».</blockquote>
 <a class="chapter" href="../../ru/23/">Глава 23 · О коте, который знает, что на него смотрят <span aria-hidden="true">→</span></a>
 </article>
-<aside><span class="eyebrow">Моя гипотеза</span><p>Я опасаюсь, что мы пытаемся создать свой вечный двигатель — систему, которая превосходит нас в понимании мира, но навсегда остаётся под нашим контролем.</p><p>Я провожу эту аналогию с одной оговоркой. Теорема исключает существование универсального алгоритма такой проверки. Ни одна из трёх работ не доказывает, что законы физики делают контроль над сверхразумом невозможным.</p><p>Что мы готовы поставить на то, что сможем остановить его потом?</p></aside>
 </main>
 <footer>
 <div class="row"><a class="action" href="../../ru/#ch1">Читать с начала</a><a href="../../ru/audio/">Слушать</a></div>

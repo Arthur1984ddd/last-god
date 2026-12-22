@@ -58,7 +58,7 @@ header{max-width:44rem}
 header p{max-width:39rem;text-wrap:pretty}
 header .eyebrow{margin-bottom:1.35rem}
 nav a{font-size:1.05rem}
-article,aside{border-top:1px solid var(--edge);padding:2.7rem 0;max-width:40rem;margin:auto;scroll-margin-top:.75rem}
+article{border-top:1px solid var(--edge);padding:2.7rem 0;max-width:40rem;margin:auto;scroll-margin-top:.75rem}
 article p{font-size:1.075rem}
 blockquote{text-align:center;margin:1.6rem auto .6rem;font-size:clamp(1.4rem,2.4vw,1.7rem)}
 .chapter{display:block;text-align:center;margin:0 auto 1rem;text-wrap:balance}
@@ -67,12 +67,10 @@ blockquote{text-align:center;margin:1.6rem auto .6rem;font-size:clamp(1.4rem,2.4
 .source a{display:inline-block;margin-right:.6rem;padding-block:.45rem}
 .bound{padding:1rem 1.2rem;background:#1c140d;margin:1.3rem auto 1.8rem;border-radius:2px}
 .bound .eyebrow{color:var(--gold);font-size:.91rem;letter-spacing:.08em;margin-bottom:.45rem}
-aside,footer{text-align:center}
-aside p:first-of-type{font:italic 500 clamp(1.5rem,3vw,1.95rem)/1.35 var(--display);text-wrap:balance}
-aside p:last-of-type{color:var(--gold);font-size:1.18rem;max-width:31rem;text-wrap:balance;margin-top:1.5rem}
+footer{text-align:center}
 footer{padding:2.3rem 0 0;border-top:1px solid var(--edge);color:var(--soft)}
 footer p{font-size:.93rem}
-@media(max-width:38rem){article,aside{padding-block:2rem}nav a{font-size:.92rem}article p{font-size:1rem}h1{font-size:2.25rem}h2{font-size:1.98rem}.eyebrow{font-size:.87rem}header{margin:2rem auto}.bound{padding:.8rem 1rem}}
+@media(max-width:38rem){article{padding-block:2rem}nav a{font-size:.92rem}article p{font-size:1rem}h1{font-size:2.25rem}h2{font-size:1.98rem}.eyebrow{font-size:.87rem}header{margin:2rem auto}.bound{padding:.8rem 1rem}}
 
 nav{gap:.65rem}
 nav .home{display:flex;align-items:center;min-height:44px;gap:.55rem;text-wrap:balance;line-height:1.35}
@@ -87,7 +85,7 @@ nav option{font:1rem system-ui,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{overflow-wrap:anywhere}
 .edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)){font-family:var(--display);line-height:1.75}
-.edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(h1,h2,.eyebrow,blockquote,aside p){letter-spacing:normal;text-transform:none;line-height:1.45;font-style:normal}
+.edition:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(h1,h2,.eyebrow,blockquote){letter-spacing:normal;text-transform:none;line-height:1.45;font-style:normal}
 .edition:lang(he){--display:"Noto Serif Hebrew","Times New Roman",Arial,serif}
 .edition:lang(ar){--display:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
 .edition:lang(hi){--display:"Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",serif}
@@ -152,7 +150,6 @@ body{overflow-wrap:anywhere}
 <blockquote>« Quarante jours tu l’as regardé. Et tu as appris exactement ce qu’il est quand on le regarde quarante jours. »</blockquote>
 <a class="chapter" href="../../fr/23/">Chapitre 23 · Du chat qui sait qu’on le regarde <span aria-hidden="true">→</span></a>
 </article>
-<aside><span class="eyebrow">Mon hypothèse</span><p>Je crains que nous ne cherchions à construire notre propre machine à mouvement perpétuel, un système qui comprendrait le monde mieux que nous tout en restant à jamais sous notre contrôle.</p><p>Je fais cette comparaison avec une réserve. Le théorème exclut l’existence d’un algorithme universel de vérification du type décrit ici. Aucune de ces trois études ne démontre que les lois de la physique rendent impossible le contrôle d’une superintelligence.</p><p>Que sommes-nous prêts à parier sur notre capacité à l’arrêter plus tard ?</p></aside>
 </main>
 <footer>
 <div class="row"><a class="action" href="../../fr/#ch1">Lire depuis le début</a></div>
