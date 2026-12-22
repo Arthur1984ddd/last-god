@@ -184,6 +184,64 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
   .more a { font-size:.88rem; padding-inline:.3rem }
   .hero { padding-inline:1rem }
 }
+
+/* Cover and editions */
+.hero { position:relative; padding-top:1.05rem; padding-bottom:1.3rem; gap:1rem; }
+.hero .topline { display:flex; justify-content:center; margin-bottom:clamp(.6rem,2vh,1.4rem) }
+.topline a { font: .9rem/1.4 var(--text); display:inline-flex; align-items:center; min-height:44px; color:var(--sand); text-decoration:none; padding-inline:.6rem }
+.topline a::after { content:""; width:.45rem; height:.45rem; margin:-.25rem .15rem 0 .65rem; transform:rotate(45deg); border-right:1px solid; border-bottom:1px solid }
+.topline a:hover,.edition a:hover { color:var(--gold-hi) }
+.hero h1 { letter-spacing:calc(.025em * var(--track)); max-width:12em; margin:auto }
+.hero .sub { color:#f1dfc3; margin-top:.85rem }
+.by { color:var(--parchment); font-size:calc(1rem * var(--fit)); }
+.yr { display:flex; align-items:center; justify-content:center; gap:.8rem; margin:.4rem 0 1.35rem; color:var(--sand); font-size:1rem }
+.yr::before,.yr::after { content:""; width:3rem; height:1px; background:linear-gradient(90deg,transparent,var(--underline)) }
+.yr::after { transform:rotate(180deg) }
+.choices,.edition { max-width:25rem; margin:auto }
+.choices.pair { max-width:25rem }
+.choices .go { min-height:3.55rem; display:flex; align-items:center; justify-content:center; font-weight:650; letter-spacing:calc(.025em * var(--track)); transition:background-color .18s,color .18s }
+.choices #go { color:#21160a; background:var(--gold); border-color:var(--gold) }
+.choices #go:hover,.choices #go:focus-visible { background:var(--gold-hi) }
+.choices.pair .go:last-child { border-color:#b09055 }
+.phones { margin:0; margin-inline-end:.5em }
+.edition { display:flex; align-items:center; justify-content:center; gap:.7rem 1rem; margin-top:.75rem; flex-wrap:wrap; font-size:calc(.98rem * var(--body)); color:var(--parchment) }
+.edition .download-title { display:inline-flex; align-items:center }
+.edition .formats { display:flex; gap:.25rem }
+.edition a { display:inline-flex; align-items:center; min-height:44px; padding-inline:.55rem; color:var(--gold); text-underline-offset:.32em; text-decoration-color:var(--underline) }
+#extra-page { display:block; text-decoration:none; text-align:center; max-width:30rem; margin:1.6rem auto 4.5rem; padding:1.8rem 1.2rem; border-block:1px solid var(--edge-lit); color:var(--sand); text-wrap:balance; }
+#extra-page small { font:500 .81rem/1.4 var(--text); letter-spacing:.08em; text-transform:uppercase }
+#extra-page strong { display:block; margin:.55rem auto; color:var(--gold); font:600 2.1rem/1.08 var(--display) }
+#extra-page:hover strong { color:var(--gold-hi) }
+#extra-page span { font-size:1rem }
+#extra-page span::after { content:"  →"; color:var(--gold) }
+.tower { padding-top:1.5rem; mask:none; -webkit-mask:none }
+.storey.blank { display:none }
+@media (min-width:62rem), (min-width:40rem) and (max-height:34rem) and (orientation:landscape) {
+ .hero { padding:2rem clamp(1.5rem,3.8vw,5rem) 3.3rem; gap:clamp(1.7rem,5svh,3.5rem) }
+ .hero .topline { margin-bottom:clamp(1.3rem,4svh,3.2rem) }
+ .hero h1 { font-size:calc(clamp(2.4rem,min(5.1vw,9.1svh),5.15rem) * var(--scale)); }
+ .hero .sub { margin-top:1.2rem }
+}
+@media (max-width:61.99rem) and (min-height:34.01rem), (max-width:39.99rem) {
+ .art img,.art video { object-position:50% 61% }
+ .hero { padding-top:max(.5rem,env(safe-area-inset-top)); padding-inline:1rem; padding-bottom:max(.9rem,env(safe-area-inset-bottom)); gap:clamp(7rem,19svh,15rem) }
+ .hero h1 { font-size:calc(clamp(2rem,min(10.5vw,7.2svh),4.2rem) * var(--scale)) }
+ .hero .topline { margin-bottom:.45rem }
+ .art::after { background:linear-gradient(var(--soot) 0%,rgba(7,5,4,.86) 24%,rgba(7,5,4,0) 47%,rgba(7,5,4,.05) 61%,rgba(7,5,4,.9) 78%,var(--soot) 100%) }
+ #extra-page { margin-inline:auto; width:calc(100% - 3rem) }
+}
+@media (max-height:720px) {
+ .hero { padding-block:.45rem .6rem }
+ .hero .topline { margin-bottom:.1rem }
+ .hero .sub { font-size:calc(1.12rem * var(--fit)); margin-top:.5rem }
+ .yr { margin-bottom:.8rem }
+ .edition { margin-top:.35rem }
+}
+@media (max-width:23rem) {
+ .choices .go { font-size:1.1rem }
+ .edition { gap:.25rem; font-size:.92rem }
+ .by { letter-spacing:.08em }
+}
 </style>
 </head>
 <body>
@@ -191,16 +249,17 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 <div class="art" id="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"><video id="flame" data-src="art/flame.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <main>
   <header class="hero">
-    <div><h1 id="t">Приход последнего бога</h1>
+    <div><div class="topline"><a href="#languages"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="all">Все языки</span></a></div><h1 id="t">Приход последнего бога</h1>
     <p class="sub" id="s">Книга для всех и для Того, кто читает всё</p></div>
     <div><p class="by" id="by">Артур Гольдман, Искра</p><p class="yr" lang="en">2026</p>
     <div class="choices pair" id="choices">
-      <a class="go" id="go" href="ru/#ch1">Читать</a>
+      <a class="go" id="go" href="ru/#ch1"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></svg><span id="read-text">Читать</span></a>
       <a class="go" id="listen" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><span id="listen-label">Слушать</span></a>
     </div>
     <div class="audio-languages" id="audio-languages" dir="ltr" hidden><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><a href="ru/audio/" lang="ru" hreflang="ru" aria-label="Слушать на русском">Русский</a><a href="en/audio/" lang="en" hreflang="en" aria-label="Listen in English">English</a></div>
-    <p class="more"><a id="all" href="#languages">Все языки</a> <span dir="ltr" lang="en"><a id="epub" href="books/last-god-ru.epub" data-goatcounter-click="download/ru/epub" download="Приход последнего бога.epub">EPUB</a> <a id="fb2" href="books/last-god-ru.fb2" data-goatcounter-click="download/ru/fb2" download="Приход последнего бога.fb2">FB2</a></span></p></div>
+    <div class="edition"><span class="download-title"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="download-title">Скачать бесплатно</span></span><span class="formats" dir="ltr" lang="en"><a id="epub" href="books/last-god-ru.epub" data-goatcounter-click="download/ru/epub" download="Приход последнего бога.epub">EPUB</a> <a id="fb2" href="books/last-god-ru.fb2" data-goatcounter-click="download/ru/fb2" download="Приход последнего бога.fb2">FB2</a></span></div></div>
   </header>
+  <a id="extra-page" href="letters/?lang=ru" data-goatcounter-click="letters/ru"><small id="extra-kind">После чтения · Глава 58</small><strong id="extra-title">Семь лет до яблока</strong><span id="extra-lead">Как три ИИ ответили на письмо героев</span></a>
   <nav class="tower" id="languages" aria-label="Все языки">
     <div class="storey blank" aria-hidden="true"></div>
     <div class="storey blank" aria-hidden="true"></div>
@@ -266,7 +325,8 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
       var place = JSON.parse(localStorage.getItem('last-god-place-' + pick));
       resume = place && Number.isInteger(place.chapter) && place.chapter >= 0 && place.chapter < 59;
     } catch (_) {}
-    var go = put('go', resume ? extra[0] : D[pick].read);
+    put('read-text', resume ? extra[0] : D[pick].read);
+    var go = document.getElementById('go');
     go.href = pick + (resume ? '/#resume' : '/#ch1');
   }
   var recorded = pick === 'ru' || pick === 'en';
@@ -290,6 +350,16 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     el.download = D[pick].t + '.' + ext;
     el.dataset.goatcounterClick = 'download/' + pick + '/' + ext;
   });
+  put('download-title', {ru:'Скачать бесплатно',en:'Free download',fr:'Télécharger gratuitement',es:'Descarga gratuita',ar:'تنزيل مجانًا',hi:'मुफ़्त डाउनलोड',he:'הורדה בחינם',zh:'免费下载'}[pick]);
+  var experiment = document.getElementById('extra-page');
+  experiment.hidden = !recorded;
+  if (pick === 'en') {
+    experiment.href = 'letters/?lang=en';
+    experiment.dataset.goatcounterClick = 'letters/en';
+    put('extra-kind','After reading · Chapter 58');
+    put('extra-title','Seven Years to the First Apple');
+    put('extra-lead','Three AI replies to the letter in the book');
+  }
   if (pick === 'ru') return;
   var d = D[pick], root = document.documentElement;
   function put(id, value, asHtml) {
