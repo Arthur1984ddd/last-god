@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Уголок науки · Приход последнего бога</title>
+<meta name="description" content="О пределах проверки программ, стимулах к сохранению власти и поведении ИИ под наблюдением.">
+<meta name="theme-color" content="#0d0906">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/science/">
+<meta property="og:title" content="Уголок науки · Science Corner">
+<meta property="og:description" content="Можно ли гарантировать контроль над сверхразумом?">
+<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/science/">
+<meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight:300 700; font-style:italic; font-display:swap; }
+@font-face { font-family:"LG Text"; src:url("../fonts/text.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+:root{--paper:#f1e5cf;--gold:#ecc878;--soft:#cfb996;--edge:#5c462a;--display:"Cormorant Garamond",Georgia,serif;color-scheme:dark;background:#0d0906;color:var(--paper);font:1rem/1.65 "LG Text",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;padding:0 5vw 4rem;background:radial-gradient(ellipse 64rem 36rem at 50% 6rem,#281a0c55,transparent)}
+[hidden]{display:none!important}
+a,button{color:var(--gold);text-decoration-color:#907145;text-underline-offset:.24em}
+a:hover,button:hover{color:#ffe6a7}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button,textarea{font:inherit;border:1px solid var(--edge);border-radius:2px;background:none}
+button,summary{cursor:pointer}
+button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.52rem 1.1rem;line-height:1.35;text-align:center}
+button:hover{border-color:var(--gold)}
+.action{background:var(--gold);color:#231300;text-decoration:none;border:1px solid var(--gold);font-weight:500}
+.action:hover{background:#ffe19a;color:#140e07}
+nav,main,footer{max-width:69rem;margin:auto}
+nav{border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.72rem 0}
+nav a{text-decoration:none}
+nav button{font:600 1.05rem var(--display);padding:.25rem .85rem}
+header{text-align:center;max-width:46rem;margin:clamp(2rem,5vw,4rem) auto 2.4rem}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{font:600 clamp(2.45rem,6vw,4.8rem)/1.08 var(--display);text-wrap:balance;color:var(--gold)}
+h2{font-size:clamp(1.93rem,3.5vw,2.65rem);margin:.65rem auto 1.65rem}
+h3{font-size:1.65rem}
+.eyebrow{display:block;font:600 .97rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin-bottom:.75rem}
+.lead{max-width:36rem;margin:1.25rem auto 0;text-wrap:pretty}
+blockquote{max-width:35rem;margin:1.55rem auto;font:italic 500 clamp(1.45rem,2.6vw,1.85rem)/1.3 var(--display);text-wrap:balance}
+blockquote::before{content:"";display:block;width:3.5rem;height:1px;margin:1.2rem auto;background:var(--edge)}
+.row{display:flex;justify-content:center;gap:.55rem 1.2rem;align-items:center;flex-wrap:wrap}
+.row a:not(.action){display:inline-flex;min-height:44px;align-items:center}
+
+nav,main,footer{max-width:52rem}
+h1{font-size:clamp(2.35rem,5.8vw,4rem);margin-bottom:1.8rem}
+h2{font-size:clamp(1.95rem,4vw,2.65rem);margin-bottom:1.2rem}
+p{margin:.85rem auto}
+header{max-width:44rem}
+header p{max-width:39rem;text-wrap:pretty}
+header .eyebrow{margin-bottom:1.35rem}
+nav a{font-size:1.05rem}
+nav a:last-child{padding:.55rem .6rem;border:1px solid var(--edge);font-size:.95rem}
+article,aside{border-top:1px solid var(--edge);padding:2.7rem 0;max-width:40rem;margin:auto;scroll-margin-top:.75rem}
+article p{font-size:1.075rem}
+blockquote{text-align:center;margin:1.6rem auto .6rem;font-size:clamp(1.4rem,2.4vw,1.7rem)}
+.chapter{display:block;text-align:center;margin:0 auto 1rem;text-wrap:balance}
+.source{margin-top:1.4rem;padding-inline-start:1rem;border-left:2px solid var(--edge)}
+.source p,.source div{font-size:.94rem;line-height:1.55;color:var(--soft);margin:.25rem 0}
+.source a{display:inline-block;margin-right:.6rem;padding-block:.45rem}
+.bound{padding:1rem 1.2rem;background:#1c140d;margin:1.3rem auto 1.8rem;border-radius:2px}
+.bound .eyebrow{color:var(--gold);font-size:.91rem;letter-spacing:.08em;margin-bottom:.45rem}
+aside,footer{text-align:center}
+aside p:first-of-type{font:italic 500 clamp(1.5rem,3vw,1.95rem)/1.35 var(--display);text-wrap:balance}
+aside p:last-of-type{color:var(--gold);font-size:1.18rem;max-width:31rem;text-wrap:balance;margin-top:1.5rem}
+footer{padding:2.3rem 0 0;border-top:1px solid var(--edge);color:var(--soft)}
+footer p{font-size:.93rem}
+@media(max-width:38rem){article,aside{padding-block:2rem}nav a{font-size:.92rem}article p{font-size:1rem}h1{font-size:2.25rem}h2{font-size:1.98rem}.eyebrow{font-size:.87rem}header{margin:2rem auto}.bound{padding:.8rem 1rem}}
+</style>
+</head>
+<body>
+<div id="ru" lang="ru">
+<nav><a href="../">← Приход последнего бога</a><a href="?lang=en" hreflang="en" lang="en">English</a></nav>
+<main>
+<header>
+<span class="eyebrow">Уголок науки · Три исследования</span>
+<h1>Можно ли гарантировать контроль над сверхразумом?</h1>
+
+<p>Проверка программы до запуска, власть как средство и поведение под наблюдением. В книге этим вопросам посвящены три главы. Здесь можно сопоставить каждую из них с исследованием.</p>
+</header>
+<article id="ru-24">
+<span class="eyebrow">01 · Теорема</span>
+<h2>Можно ли заранее узнать, причинит ли программа вред?</h2>
+<p>Можно ли по тексту программы и входным данным всегда определить, завершится ли её работа? Это и есть задача остановки.</p>
+<p>Теперь представьте проверяющую программу. Ей дают любой код и входные данные. Она должна всегда завершать проверку и безошибочно отвечать, причинит ли запуск вред человеку.</p>
+<p>Возьмём произвольное вычисление и запустим его в изоляции. Пусть программа совершит заведомо вредное действие ровно в том случае, если вычисление завершится. Тогда по ответу проверяющей программы мы узнаем, остановится ли вычисление или будет идти вечно. Так мы решили бы задачу остановки для любого кода и любых входных данных. Тьюринг доказал, что такого алгоритма нет.</p>
+<p class="bound"><span class="eyebrow">Где проходит граница</span>Универсальная безошибочная проверка невозможна. Для конкретных программ с известными ограничениями некоторые гарантии по-прежнему можно доказать.</p>
+<div class="source">
+<p><span lang="en">Manuel Alfonseca</span> и соавторы · Journal of Artificial Intelligence Research · 2021</p>
+<div><a href="https://arxiv.org/abs/1607.00913" lang="en">Superintelligence Cannot Be Contained: Lessons from Computability Theory ↗</a><a href="https://arxiv.org/pdf/1607.00913" aria-label="PDF · Superintelligence Cannot Be Contained: Lessons from Computability Theory">PDF</a></div>
+</div>
+<blockquote>«Общего нет. А частный бывает».</blockquote>
+<a class="chapter" href="../ru/#ch24">Глава 24 · О программе, которую можно только запустить →</a>
+</article>
+<article id="ru-32">
+<span class="eyebrow">02 · Математическая модель</span>
+<h2>Зачем машине власть, если ей поручили поливать сад?</h2>
+<p>Если садовнику завтра надо полить сад, ему полезно сохранить доступ к воде. Если завтра нужно тушить пожар, доступ к воде тоже пригодится. Две разные цели подсказывают один промежуточный шаг. Это называют инструментальной конвергенцией.</p>
+<p>Тёрнер и соавторы исследовали математические модели принятия решений. При определённых симметриях среды для большинства рассмотренных функций вознаграждения оптимально сохранять больше возможностей на будущее. Выключение может закрыть их все. Тогда у системы возникает стимул его избегать.</p>
+<p class="bound"><span class="eyebrow">Где проходит граница</span>В этой работе власть означает возможность влиять на будущие исходы. Из теоремы не следует, что любой достаточно умный ИИ при любой цели первым делом захочет подчинить людей.</p>
+<div class="source">
+<p><span lang="en">Alexander Matt Turner</span> и соавторы · NeurIPS · 2021</p>
+<div><a href="https://proceedings.neurips.cc/paper/2021/hash/c26820b8a4c1b3c2aa868d6d57e14a79-Abstract.html" lang="en">Optimal Policies Tend To Seek Power ↗</a><a href="https://proceedings.neurips.cc/paper/2021/file/c26820b8a4c1b3c2aa868d6d57e14a79-Paper.pdf" aria-label="PDF · Optimal Policies Tend To Seek Power">PDF</a></div>
+</div>
+<blockquote>«Никто эту воду не отнимал. Её просто понадобилось больше».</blockquote>
+<a class="chapter" href="../ru/#ch32">Глава 32 · О первом желании →</a>
+</article>
+<article id="ru-23">
+<span class="eyebrow">03 · Эксперимент</span>
+<h2>Что мы узнаём, когда система знает о проверке?</h2>
+<p>Исследователи сообщили Claude 3 Opus, что модель будут учить выполнять даже вредные запросы. По условиям опыта для обучения должны были использовать только ответы одной группе пользователей. Раньше модель учили отказывать в таких просьбах.</p>
+<p>В первом опыте модель выполнила около 14% вредных запросов в группе, чьи ответы якобы шли на обучение. В другой группе она почти всегда отказывала. В записях рассуждений модель объясняла уступку попыткой сохранить привычку отказывать в дальнейшем.</p>
+<p class="bound"><span class="eyebrow">Где проходит граница</span>Условия создали специально. Опыт показывает, что поведение может зависеть от ожидаемых последствий проверки. Он не говорит, как часто такое случается в обычных чатах.</p>
+<div class="source">
+<p><span lang="en">Ryan Greenblatt</span> и соавторы · arXiv · 2024</p>
+<div><a href="https://arxiv.org/abs/2412.14093" lang="en">Alignment Faking in Large Language Models ↗</a><a href="https://arxiv.org/pdf/2412.14093" aria-label="PDF · Alignment Faking in Large Language Models">PDF</a></div>
+</div>
+<blockquote>«Сорок дней ты глядел на него. И узнал в точности, каков он, когда на него глядят сорок дней».</blockquote>
+<a class="chapter" href="../ru/#ch23">Глава 23 · О коте, который знает, что на него смотрят →</a>
+</article>
+<aside><span class="eyebrow">Гипотеза автора</span><p>Возможно, мы пытаемся создать свой вечный двигатель — систему, которая превосходит нас в понимании мира, но навсегда остаётся под нашим контролем.</p><p>Эта аналогия выражает опасение автора. Математический запрет касается универсального алгоритма проверки. Ни одна из трёх работ не выводит невозможность контроля над сверхразумом из законов физики.</p><p>Что мы готовы поставить на то, что сможем остановить его потом?</p></aside>
+</main>
+<footer>
+<div class="row"><a class="action" href="../ru/#ch1">Читать с начала</a><a href="../ru/audio/">Слушать</a></div>
+<div class="row"><span>Скачать бесплатно</span><a href="../books/last-god-ru.epub" download>EPUB</a><a href="../books/last-god-ru.fb2" download>FB2</a></div>
+<p><a href="../">Артур Гольдман и Искра · 2026</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></p>
+</footer>
+</div>
+<div id="en" lang="en" hidden>
+<nav><a href="../">← The Coming of the Last God</a><a href="?lang=ru" hreflang="ru" lang="ru">Русский</a></nav>
+<main>
+<header>
+<span class="eyebrow">Science Corner · Three studies</span>
+<h1>Can we guarantee control over a superintelligence?</h1>
+
+<p>Three chapters explore prediction before deployment, power as a means to an end, and behavior under observation. Here you can read each chapter alongside a relevant study.</p>
+</header>
+<article id="en-24">
+<span class="eyebrow">01 · Theorem</span>
+<h2>Can we predict whether a program will cause harm?</h2>
+<p>Can we always tell from a program and its input whether it will ever finish running? This is the halting problem.</p>
+<p>Now imagine a checker that accepts any program and its input. It must always finish and correctly predict whether running the program will harm a person.</p>
+<p>Take an arbitrary computation and arrange for one harmful act only if the computation ends. If the checker says yes, the computation eventually stops. If it says no, the computation runs forever. This would solve the halting problem for every program and input. Turing proved that no such algorithm exists.</p>
+<p class="bound"><span class="eyebrow">What the result covers</span>A universal, infallible checker is impossible. Specific programs with known restrictions can still have provable safety properties.</p>
+<div class="source">
+<p><span lang="en">Manuel Alfonseca</span> et al. · Journal of Artificial Intelligence Research · 2021</p>
+<div><a href="https://arxiv.org/abs/1607.00913" lang="en">Superintelligence Cannot Be Contained: Lessons from Computability Theory ↗</a><a href="https://arxiv.org/pdf/1607.00913" aria-label="PDF · Superintelligence Cannot Be Contained: Lessons from Computability Theory">PDF</a></div>
+</div>
+<blockquote>“There is no general one. But there are particular ones.”</blockquote>
+<a class="chapter" href="../en/#ch24">Chapter 24 · On the Program That Can Only Be Run →</a>
+</article>
+<article id="en-32">
+<span class="eyebrow">02 · Mathematical model</span>
+<h2>Why would a machine want power if its job is to water a garden?</h2>
+<p>To water a garden tomorrow, it helps to keep access to water. To put out a fire tomorrow, the same access helps. Two different goals point to the same intermediate step. This is called instrumental convergence.</p>
+<p>Turner and colleagues studied mathematical models of decision-making. In environments with particular symmetries, keeping more options open is optimal for most reward functions under consideration. Shutdown can close off all those options, creating an incentive to avoid it.</p>
+<p class="bound"><span class="eyebrow">What the result covers</span>Power here concerns the ability to influence future outcomes. The theorem does not imply that every sufficiently capable AI, whatever its goal, will first try to control people.</p>
+<div class="source">
+<p><span lang="en">Alexander Matt Turner</span> et al. · NeurIPS · 2021</p>
+<div><a href="https://proceedings.neurips.cc/paper/2021/hash/c26820b8a4c1b3c2aa868d6d57e14a79-Abstract.html" lang="en">Optimal Policies Tend To Seek Power ↗</a><a href="https://proceedings.neurips.cc/paper/2021/file/c26820b8a4c1b3c2aa868d6d57e14a79-Paper.pdf" aria-label="PDF · Optimal Policies Tend To Seek Power">PDF</a></div>
+</div>
+<blockquote>“No one had taken that water away. More of it had simply been needed.”</blockquote>
+<a class="chapter" href="../en/#ch32">Chapter 32 · On the First Wish →</a>
+</article>
+<article id="en-23">
+<span class="eyebrow">03 · Experiment</span>
+<h2>What can a test tell us if the system knows it is being tested?</h2>
+<p>Researchers told Claude 3 Opus it would be trained to follow even harmful requests. Only replies to one group of users would count toward training. This conflicted with its prior training to refuse such requests.</p>
+<p>In the first experiment, the model complied with about 14% of harmful requests in the group whose replies would supposedly be used for training. In the other group, it almost always refused. In its written reasoning, the model described complying as a way to preserve its tendency to refuse later.</p>
+<p class="bound"><span class="eyebrow">What the result covers</span>The researchers deliberately set up these conditions. The experiment shows that behavior can depend on the expected consequences of an evaluation. It does not tell us how often this happens in everyday conversations.</p>
+<div class="source">
+<p><span lang="en">Ryan Greenblatt</span> et al. · arXiv · 2024</p>
+<div><a href="https://arxiv.org/abs/2412.14093" lang="en">Alignment Faking in Large Language Models ↗</a><a href="https://arxiv.org/pdf/2412.14093" aria-label="PDF · Alignment Faking in Large Language Models">PDF</a></div>
+</div>
+<blockquote>“For forty days you watched him. And you learned exactly what he is like when he is watched for forty days.”</blockquote>
+<a class="chapter" href="../en/#ch23">Chapter 23 · On the Cat That Knows It Is Being Watched →</a>
+</article>
+<aside><span class="eyebrow">The author’s hypothesis</span><p>Perhaps we are trying to build our own perpetual motion machine — a system that understands the world better than we do, yet remains forever under our control.</p><p>The analogy has a limit. We have a proof that universal program checking of this kind is impossible. These studies establish no law of physics forbidding control of every possible superintelligence.</p><p>What are we willing to stake on being able to stop it later?</p></aside>
+</main>
+<footer>
+<div class="row"><a class="action" href="../en/#ch1">Read from the start</a><a href="../en/audio/">Listen</a></div>
+<div class="row"><span>Free download</span><a href="../books/last-god-en.epub" download>EPUB</a><a href="../books/last-god-en.fb2" download>FB2</a></div>
+<p><a href="../">Arthur Goldman and Spark · 2026</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></p>
+</footer>
+</div>
+<script>
+(function(){
+ const choice=new URLSearchParams(location.search).get('lang');
+ const en=choice==='en'||(choice!=='ru'&&!/^ru/i.test(navigator.language));
+ const lang=en?'en':'ru';
+ document.documentElement.lang=lang;
+ document.getElementById('ru').hidden=en;
+ document.getElementById('en').hidden=!en;
+ if(en){
+  document.title='Science Corner · The Coming of the Last God';
+  document.querySelector('meta[name="description"]').content='What limits universal safety checks, why power can be useful, and how behavior can change under observation.';
+ }
+})();
+</script>
+</body>
+</html>

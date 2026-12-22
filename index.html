@@ -208,12 +208,14 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 .edition .download-title { display:inline-flex; align-items:center }
 .edition .formats { display:flex; gap:.25rem }
 .edition a { display:inline-flex; align-items:center; min-height:44px; padding-inline:.55rem; color:var(--gold); text-underline-offset:.32em; text-decoration-color:var(--underline) }
-#extra-page { display:block; text-decoration:none; text-align:center; max-width:30rem; margin:1.6rem auto 4.5rem; padding:1.8rem 1.2rem; border-block:1px solid var(--edge-lit); color:var(--sand); text-wrap:balance; }
-#extra-page small { font:500 .81rem/1.4 var(--text); letter-spacing:.08em; text-transform:uppercase }
-#extra-page strong { display:block; margin:.55rem auto; color:var(--gold); font:600 2.1rem/1.08 var(--display) }
-#extra-page:hover strong { color:var(--gold-hi) }
-#extra-page span { font-size:1rem }
-#extra-page span::after { content:"  →"; color:var(--gold) }
+#extra-page,#science-page { display:block; text-decoration:none; text-align:center; max-width:30rem; margin:1.6rem auto 4.5rem; padding:1.8rem 1.2rem; border-block:1px solid var(--edge-lit); color:var(--sand); text-wrap:balance; }
+#extra-page small,#science-page small { font:500 .81rem/1.4 var(--text); letter-spacing:.08em; text-transform:uppercase }
+#extra-page strong,#science-page strong { display:block; margin:.55rem auto; color:var(--gold); font:600 2.1rem/1.08 var(--display) }
+#extra-page:hover strong,#science-page:hover strong { color:var(--gold-hi) }
+#extra-page span,#science-page span { font-size:1rem }
+#extra-page span::after,#science-page span::after { content:"  →"; color:var(--gold) }
+#extra-page { margin-bottom:0;border-bottom:none }
+#science-page { margin-top:0;margin-bottom:2rem }
 .tower { padding-top:1.5rem; mask:none; -webkit-mask:none }
 .storey.blank { display:none }
 @media (min-width:62rem), (min-width:40rem) and (max-height:34rem) and (orientation:landscape) {
@@ -228,7 +230,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
  .hero h1 { font-size:calc(clamp(2rem,min(10.5vw,7.2svh),4.2rem) * var(--scale)) }
  .hero .topline { margin-bottom:.45rem }
  .art::after { background:linear-gradient(var(--soot) 0%,rgba(7,5,4,.86) 24%,rgba(7,5,4,0) 47%,rgba(7,5,4,.05) 61%,rgba(7,5,4,.9) 78%,var(--soot) 100%) }
- #extra-page { margin-inline:auto; width:calc(100% - 3rem) }
+ #extra-page,#science-page { margin-inline:auto; width:calc(100% - 3rem) }
 }
 @media (max-height:720px) {
  .hero { padding-block:.45rem .6rem }
@@ -260,6 +262,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     <div class="edition"><span class="download-title"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="download-title">Скачать бесплатно</span></span><span class="formats" dir="ltr" lang="en"><a id="epub" href="books/last-god-ru.epub" data-goatcounter-click="download/ru/epub" download="Приход последнего бога.epub">EPUB</a> <a id="fb2" href="books/last-god-ru.fb2" data-goatcounter-click="download/ru/fb2" download="Приход последнего бога.fb2">FB2</a></span></div></div>
   </header>
   <a id="extra-page" href="letters/?lang=ru" data-goatcounter-click="letters/ru"><small id="extra-kind">После чтения · Глава 58</small><strong id="extra-title">Семь лет до яблока</strong><span id="extra-lead">Как три ИИ ответили на письмо героев</span></a>
+  <a id="science-page" href="science/?lang=ru" data-goatcounter-click="science/ru"><small id="science-kind">Три исследования</small><strong id="science-title">Уголок науки</strong><span id="science-lead">Можно ли гарантировать контроль над сверхразумом?</span></a>
   <nav class="tower" id="languages" aria-label="Все языки">
     <div class="storey blank" aria-hidden="true"></div>
     <div class="storey blank" aria-hidden="true"></div>
@@ -352,8 +355,14 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
   });
   put('download-title', {ru:'Скачать бесплатно',en:'Free download',fr:'Télécharger gratuitement',es:'Descarga gratuita',ar:'تنزيل مجانًا',hi:'मुफ़्त डाउनलोड',he:'הורדה בחינם',zh:'免费下载'}[pick]);
   var experiment = document.getElementById('extra-page');
-  experiment.hidden = !recorded;
+  var science = document.getElementById('science-page');
+  science.hidden = experiment.hidden = !recorded;
   if (pick === 'en') {
+    science.href = 'science/?lang=en';
+    science.dataset.goatcounterClick = 'science/en';
+    put('science-kind','Three studies');
+    put('science-title','Science Corner');
+    put('science-lead','Can we guarantee control over a superintelligence?');
     experiment.href = 'letters/?lang=en';
     experiment.dataset.goatcounterClick = 'letters/en';
     put('extra-kind','After reading · Chapter 58');
