@@ -106,7 +106,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: title(i), artist: document.querySelector('.art p').textContent,
         album: document.querySelector('h1').textContent,
-        artwork:[{src:'../../covers/cover-'+lang+'.jpg',type:'image/jpeg',sizes:'480x768'}]
+        artwork:[{src:'../../covers/cover-'+lang+'.jpg',type:'image/jpeg',sizes:'800x1280'}]
       });
     }
     state();

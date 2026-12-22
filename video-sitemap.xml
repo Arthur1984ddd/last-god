@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ru/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>Сошествие с Башни</video:title>
+      <video:description>Никто не видел Башню целиком. Что говорил себе каждый, кто клал в неё камень?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ru/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>О чуде, к которому привыкают за неделю</video:title>
+      <video:description>Торговец успел чихнуть, а чудо всё ещё не ответило. Строитель спрашивает, как прошёл их первый день вместе.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ru/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>Плясун на канате</video:title>
+      <video:description>На земле старый плясун прихрамывает. Высоко над площадью он идёт ровно.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ru/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>О двух башнях</video:title>
+      <video:description>Путники взошли на холм. За морем занимается заря. Или это вовсе не заря?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/ru/23/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/23.webp</video:thumbnail_loc>
@@ -23,6 +67,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ru/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>О последнем понятном ответе</video:title>
+      <video:description>Человек спрашивает ангелов, всегда ли они говорили с ним проще, чем думали. Ответ легко понять. Слишком легко.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/ru/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -31,6 +86,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/ru58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/en/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>The Descent from the Tower</video:title>
+      <video:description>No one ever saw the whole Tower. What did each builder tell himself as he laid his stone?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/en/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>On the Miracle One Gets Used To in a Week</video:title>
+      <video:description>A merchant has had time to sneeze and his miracle still hasn’t answered. The Builder asks him about their first day together.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/en/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>The Rope-Dancer</video:title>
+      <video:description>On the ground the old rope-dancer walks with a limp. High above the square his step is steady.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/en/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>On the Two Towers</video:title>
+      <video:description>From the hilltop the travellers see what looks like dawn across the sea. Is it?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -56,6 +155,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/en/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>On the Last Answer We Understood</video:title>
+      <video:description>A man asks the angels if they have always spoken to him more simply than they think. The answer is easy to understand. Too easy.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/en/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -64,6 +174,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/he/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>הירידה מן המגדל</video:title>
+      <video:description>איש לא ראה את המגדל בשלמותו. מה אמר לעצמו כל מי שהניח בו אבן?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/he/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>על הנס שמתרגלים אליו בתוך שבוע</video:title>
+      <video:description>הסוחר כבר הספיק להתעטש והנס שלו עוד לא ענה. הבונה שואל אם הוא זוכר את היום הראשון.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/he/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>הרקדן על החבל</video:title>
+      <video:description>על הקרקע הרקדן הזקן צולע מעט. גבוה מעל הכיכר צעדיו בטוחים.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/he/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>על שני המגדלים</video:title>
+      <video:description>מראש הגבעה הנוסעים רואים מעבר לים אור שנראה כמו שחר. האומנם זה השחר?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -89,6 +243,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/he/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>על התשובה המובנת האחרונה</video:title>
+      <video:description>אדם שואל את המלאכים אם תמיד דיברו אליו במילים פשוטות יותר ממחשבותיהם. קל להבין את התשובה. קל מדי.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/he/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -97,6 +262,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/es/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>El descenso de la Torre</video:title>
+      <video:description>Nadie vio jamás la Torre entera. ¿Qué se decía cada uno al poner su piedra?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/es/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>Del milagro al que uno se acostumbra en una semana</video:title>
+      <video:description>Al mercader le ha dado tiempo a estornudar y su milagro aún no responde. El Constructor le pregunta si recuerda el primer día.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/es/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>El volatinero</video:title>
+      <video:description>En tierra firme, el viejo volatinero cojea un poco. En lo alto, sobre la plaza, camina con paso firme.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/es/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>De las dos torres</video:title>
+      <video:description>Desde la colina, los viajeros ven lo que parece el amanecer al otro lado del mar. ¿Lo será?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -122,6 +331,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/es/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>De la última respuesta comprensible</video:title>
+      <video:description>Un hombre pregunta a los ángeles si siempre le han hablado con más sencillez de la que tienen sus pensamientos. La respuesta es fácil de entender. Demasiado fácil.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/es/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -130,6 +350,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/fr/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>La descente de la Tour</video:title>
+      <video:description>Personne n’a jamais vu la Tour tout entière. Que se disait chacun en y posant sa pierre ?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/fr/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>Du miracle auquel on s’habitue en une semaine</video:title>
+      <video:description>Le marchand a eu le temps d’éternuer et son miracle n’a toujours pas répondu. Le Bâtisseur lui demande s’il se souvient du premier jour.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/fr/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>Le danseur de corde</video:title>
+      <video:description>Sur terre, le vieux danseur boite un peu. Au-dessus de la place, son pas est sûr.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/fr/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>Des deux tours</video:title>
+      <video:description>Du haut de la colline, les voyageurs voient comme une aurore au-delà de la mer. Est-ce bien l’aube ?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -155,6 +419,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/fr/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>De la dernière réponse compréhensible</video:title>
+      <video:description>Un homme demande aux anges si leurs paroles ont toujours été plus simples que leurs pensées. La réponse est facile à comprendre. Trop facile.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/fr/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -163,6 +438,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ar/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>النزول من البرج</video:title>
+      <video:description>لم يرَ أحد البرج كاملًا. فماذا كان كلّ واحد يقول لنفسه وهو يضع حجره؟</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ar/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>في المعجزة التي يُعتاد عليها في أسبوع</video:title>
+      <video:description>وجد التاجر وقتًا ليعطس، ومعجزته لم تجبه بعد. سأله البنّاء إن كان يذكر اليوم الأول.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ar/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>البهلوان على الحبل</video:title>
+      <video:description>على الأرض يعرج البهلوان العجوز قليلًا. وفي الأعالي فوق الساحة يخطو بثبات.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ar/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>في البرجين</video:title>
+      <video:description>من أعلى التلّ رأى المسافرون وهجًا يشبه الفجر وراء البحر. فهل كان الفجر حقًّا؟</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -188,6 +507,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/ar/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>في آخر جوابٍ مفهوم</video:title>
+      <video:description>يسأل رجل الملائكة إن كانوا دائمًا يخاطبونه بكلام أبسط من أفكارهم. من السهل فهم الجواب. أسهل ممّا ينبغي.</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/ar/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -196,6 +526,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/zh/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>下塔</video:title>
+      <video:description>没人见过整座塔。每个人把自己的石头垒上去时，都对自己说了什么？</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/zh/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>论一个礼拜就习惯了的神迹</video:title>
+      <video:description>商人都打完一个喷嚏了，神迹竟还没给他答复。建造者问他，还记得第一天吗？</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/zh/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>走索人</video:title>
+      <video:description>年老的走索人在地上走路有点跛。到了广场上空的绳索上，他却步履平稳。</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/zh/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>论两座塔</video:title>
+      <video:description>旅人登上山顶，望见海的那边亮起一片曙光。那真是黎明吗？</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -221,6 +595,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/zh/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>论最后一个听得懂的回答</video:title>
+      <video:description>一个人问天使，他们对他说的话，是不是一直比他们的想法简单。答案很容易懂。太容易了。</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://arthur1984ddd.github.io/last-god/films/zh/58/</loc>
     <video:video>
       <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/58.webp</video:thumbnail_loc>
@@ -229,6 +614,50 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en58.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/hi/1/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/1.webp</video:thumbnail_loc>
+      <video:title>मीनार से उतरना</video:title>
+      <video:description>किसी ने पूरी मीनार नहीं देखी थी। उसमें अपना पत्थर लगाते समय हरेक ने अपने आप से क्या कहा था?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/hi/9/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/9.webp</video:thumbnail_loc>
+      <video:title>उस चमत्कार के बारे में जिसकी आदत हफ़्ते भर में पड़ जाती है</video:title>
+      <video:description>व्यापारी को छींकने भर का वक़्त मिल गया, मगर उसके चमत्कार ने अभी तक जवाब नहीं दिया। राजमिस्त्री पूछता है कि क्या उसे पहला दिन याद है।</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en9.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/hi/12/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/12.webp</video:thumbnail_loc>
+      <video:title>रस्सी पर नट</video:title>
+      <video:description>बूढ़ा नट ज़मीन पर थोड़ा लँगड़ाता है। चौक के ऊपर तनी रस्सी पर उसके क़दम सीधे पड़ते हैं।</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en12.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/hi/19/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/19.webp</video:thumbnail_loc>
+      <video:title>दो मीनारों के बारे में</video:title>
+      <video:description>पहाड़ी की चोटी से यात्रियों को समंदर के उस पार भोर का उजाला दिखता है। क्या सचमुच भोर हुई है?</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en19.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -251,6 +680,17 @@
       <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en32.mp4</video:content_loc>
       <video:duration>44</video:duration>
       <video:publication_date>2026-12-22T07:19:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://arthur1984ddd.github.io/last-god/films/hi/57/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arthur1984ddd.github.io/last-god/films/57.webp</video:thumbnail_loc>
+      <video:title>उस आख़िरी जवाब के बारे में जो समझ में आता था</video:title>
+      <video:description>एक आदमी फ़रिश्तों से पूछता है कि क्या वे हमेशा अपनी सोच से ज़्यादा सरल भाषा में उससे बात करते आए हैं। जवाब समझना आसान है। कुछ ज़्यादा ही आसान।</video:description>
+      <video:content_loc>https://arthur1984ddd.github.io/last-god/films/en57.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-22T13:35:00Z</video:publication_date>
     </video:video>
   </url>
   <url>

@@ -64,3 +64,7 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) :is(.prose,.list a,body,.button
 @media(max-width:720px){.voice{justify-content:center}header a:first-child{max-width:none;flex:1 1 8rem}}
 
 .tease{max-width:35em;font-size:1rem;color:#dfcaa8;margin:.8rem 0 0}.book-language{font:1rem/1.4 system-ui,sans-serif;color:#f2ce83;background:#19120c;border:1px solid var(--line);padding:.5rem;max-width:100%}html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) :is(h1,h2,small,.name,summary,blockquote){font-family:system-ui,sans-serif;line-height:1.4;letter-spacing:normal}@media(max-width:580px){header a:first-child{max-width:none;flex:1 1 8rem}}
+
+/* Film shelf */
+.list a{min-width:0}.list img{flex-shrink:0}.list bdi{white-space:nowrap;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+@media(min-width:721px){.player{grid-row:1/3}.intro{grid-area:1/1}.actions{grid-area:2/1}.list{grid-row:3;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.75rem}.list a:nth-last-child(2){border-bottom:1px solid var(--line)}}

@@ -384,6 +384,21 @@
       link.textContent=label;
       endLinks.append(link);
     }
+    // Keep the reading path quiet. A film opens only when its link is selected.
+    [1,9,12,19,57].forEach(n => {
+      const head = byId('ch'+n);
+      if (!head) return;
+      const link = document.createElement('a');
+      link.href = '../films/' + lang + '/' + n + '/';
+      link.textContent = ui[3] + ' · 0:24';
+      link.setAttribute('aria-label', link.textContent + ' · ' + head.textContent.trim());
+      const scene = document.createElement('aside');
+      scene.className = 'vignette';
+      scene.append(link);
+      let end = head;
+      while (end.nextElementSibling && !end.nextElementSibling.matches('h2,h3')) end = end.nextElementSibling;
+      end.after(scene);
+    });
     const descriptions = ui.slice(6,9);
     [23,32,58].forEach((n,i) => {
       const head = byId('ch'+n);
