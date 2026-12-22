@@ -8,6 +8,10 @@
   const message = byId('result');
   const chapterNumber = byId('number');
   const track = byId('track');
+  // Keep the meter's layout fixed while the page scrolls, including RTL editions.
+  track.style.width = '100%';
+  track.style.transformOrigin = document.documentElement.dir === 'rtl' ? 'right' : 'left';
+  track.style.transform = 'scaleX(0)';
   const article = document.querySelector('article');
   const heads = Array.from(article.querySelectorAll('h3.chapter'));
   const links = Array.from(contents.querySelectorAll('nav a'));
@@ -109,9 +113,12 @@
 
   function update() {
     frame = 0;
-    const line = bar.offsetHeight + Math.max(84, Math.min(100, window.innerHeight * .2));
+    const barHeight = bar.offsetHeight;
+    const line = barHeight + Math.max(84, Math.min(100, window.innerHeight * .2));
     const visible = seek(heads, line);
-    const next = visible < 0 && mark && article.getBoundingClientRect().top > line ? mark.chapter : Math.max(0, visible);
+    const box = article.getBoundingClientRect();
+    const next = visible < 0 && mark && box.top > line ? mark.chapter : Math.max(0, visible);
+    const progress = (barHeight - box.top) / Math.max(1, box.height - innerHeight + barHeight);
     if (next !== active) {
       message.textContent = '';
       if (active >= 0) links[active].removeAttribute('aria-current');
@@ -126,9 +133,7 @@
       }
       share.title = share.getAttribute('aria-label') + ' · ' + heads[active].textContent;
     }
-    const box = article.getBoundingClientRect();
-    const progress = (bar.offsetHeight - box.top) / Math.max(1, box.height - innerHeight + bar.offsetHeight);
-    track.style.width = Math.min(100, Math.max(0, 100 * progress)) + '%';
+    track.style.transform = 'scaleX(' + Math.min(1, Math.max(0, progress)) + ')';
     clearTimeout(saveTimer);
     if (!document.hidden) saveTimer = setTimeout(save, 800);
   }
@@ -413,12 +418,18 @@
       scene.append(clip,group);
       head.after(scene);
       if ('IntersectionObserver' in window) {
-        const watch = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) {clip.pause();return;}
+        let visible = false;
+        function syncPlayback() {
+          if (!visible || document.hidden) {clip.pause();return;}
           prepare();
-          if (auto && !document.hidden) play();
+          if (auto) play();
+        }
+        const watch = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+          syncPlayback();
         },{threshold:0.15});
         watch.observe(clip);
+        document.addEventListener('visibilitychange', syncPlayback);
       } else prepare();
     });
   }
