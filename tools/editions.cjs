@@ -81,7 +81,7 @@ for(const l of L){
  if(parts.length!==59||parts.some(({n,text},i)=>n!==i+1||!text.includes('<p')))throw Error(l+' invalid source');
  const [full,label,listen,start]=words[l];
  paths.push(l+'/');
- for(const n of [23,32,58])paths.push('films/'+l+'/'+n+'/');
+ for(const n of fs.readdirSync(path.join(root,'films',l)).filter(s=>/^[1-9]\d*$/.test(s)).map(Number).sort((a,b)=>a-b))paths.push('films/'+l+'/'+n+'/');
  for(const {n,heading,text} of parts){
   const prefix=label.replace('№',n),url=U+l+'/'+n+'/',alt=x=>U+x+'/'+n+'/';
   const pageTitle=heading+' · '+prefix+' · '+title;

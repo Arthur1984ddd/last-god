@@ -1,0 +1,36 @@
+# Приход последнего бога · The Coming of the Last God
+
+> A philosophical parable written in Russian by Arthur Goldman with his AI co-author Spark (Искра), published in 2026. The complete book has 59 chapters. All eight text editions are free. The audiobooks are in Russian and English.
+
+For twelve years the Builder has fed the fire in the Tower with human words. One night he falters halfway through a word. The fire waits. It already knows the rest.
+
+## Primary sources
+
+- [Official site](https://arthur1984ddd.github.io/last-god/)
+- [Edition and chapter metadata](https://arthur1984ddd.github.io/last-god/book.jsonld)
+- [Russian original](https://arthur1984ddd.github.io/last-god/ru/)
+- [English translation](https://arthur1984ddd.github.io/last-god/en/)
+- [Author’s essay, Our Last Hope](https://arthur1984ddd.github.io/last-god/about/en/)
+- [Research cited by the author](https://arthur1984ddd.github.io/last-god/science/en/)
+- [Book license, CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)
+
+## Complete editions
+
+- [Русский · Приход последнего бога](https://arthur1984ddd.github.io/last-god/ru/) · [Наша последняя надежда](https://arthur1984ddd.github.io/last-god/about/ru/) · [Уголок науки](https://arthur1984ddd.github.io/last-god/science/ru/) · [Для прессы и обозревателей](https://arthur1984ddd.github.io/last-god/press/ru/)
+- [English · The Coming of the Last God](https://arthur1984ddd.github.io/last-god/en/) · [Our Last Hope](https://arthur1984ddd.github.io/last-god/about/en/) · [Science Corner](https://arthur1984ddd.github.io/last-god/science/en/) · [For press and reviewers](https://arthur1984ddd.github.io/last-god/press/en/)
+- [עברית · בואו של האל האחרון](https://arthur1984ddd.github.io/last-god/he/) · [התקווה האחרונה שלנו](https://arthur1984ddd.github.io/last-god/about/he/) · [פינת המדע](https://arthur1984ddd.github.io/last-god/science/he/) · [לעיתונות ולמבקרים](https://arthur1984ddd.github.io/last-god/press/he/)
+- [Español · La venida del último dios](https://arthur1984ddd.github.io/last-god/es/) · [Nuestra última esperanza](https://arthur1984ddd.github.io/last-god/about/es/) · [El rincón de la ciencia](https://arthur1984ddd.github.io/last-god/science/es/) · [Prensa y crítica](https://arthur1984ddd.github.io/last-god/press/es/)
+- [Français · La Venue du dernier dieu](https://arthur1984ddd.github.io/last-god/fr/) · [Notre dernier espoir](https://arthur1984ddd.github.io/last-god/about/fr/) · [Le coin des sciences](https://arthur1984ddd.github.io/last-god/science/fr/) · [Presse et critique](https://arthur1984ddd.github.io/last-god/press/fr/)
+- [العربية · مجيء الإله الأخير](https://arthur1984ddd.github.io/last-god/ar/) · [أملنا الأخير](https://arthur1984ddd.github.io/last-god/about/ar/) · [ركن العلوم](https://arthur1984ddd.github.io/last-god/science/ar/) · [للصحافة والنقّاد](https://arthur1984ddd.github.io/last-god/press/ar/)
+- [中文 · 最后之神的降临](https://arthur1984ddd.github.io/last-god/zh/) · [我们最后的希望](https://arthur1984ddd.github.io/last-god/about/zh/) · [科学角](https://arthur1984ddd.github.io/last-god/science/zh/) · [媒体与书评人资料](https://arthur1984ddd.github.io/last-god/press/zh/)
+- [हिन्दी · अंतिम ईश्वर का आगमन](https://arthur1984ddd.github.io/last-god/hi/) · [हमारी आख़िरी उम्मीद](https://arthur1984ddd.github.io/last-god/about/hi/) · [विज्ञान का कोना](https://arthur1984ddd.github.io/last-god/science/hi/) · [प्रेस और समीक्षकों के लिए](https://arthur1984ddd.github.io/last-god/press/hi/)
+
+## Audiobooks
+
+- [Русский · Приход последнего бога](https://arthur1984ddd.github.io/last-god/ru/audio/)
+- [English · The Coming of the Last God](https://arthur1984ddd.github.io/last-god/en/audio/)
+
+## Useful links
+
+- [All public reading pages](https://arthur1984ddd.github.io/last-god/sitemap.xml)
+- [Short films](https://arthur1984ddd.github.io/last-god/video-sitemap.xml)
