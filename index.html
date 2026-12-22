@@ -258,6 +258,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 #film-link strong{display:block;margin:.55rem auto;color:var(--gold);font:600 2.1rem/1.08 var(--display)}
 #film-link span::after{content:"  →";color:var(--gold)}
 .more-pages{display:grid;grid-template-columns:1fr 1fr;margin-top:1.65rem;gap:0 1.5rem}
+.more-pages a:last-child:nth-child(odd){grid-column:1/-1}
 .more-pages a{display:grid;place-items:center;padding:.9rem .2rem;min-height:48px;text-decoration:none;border-top:1px solid var(--edge-lit);color:var(--gold);font:600 1.32rem/1.12 var(--display);text-wrap:balance}
 #extra-page{margin-top:.6rem}
 @media(max-width:410px){.more-pages{gap:0 .75rem}.more-pages a{font-size:1.22rem}}
@@ -324,7 +325,6 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
       <span id="film-action">Смотреть с субтитрами</span>
     </a>
     <nav class="more-pages">
-      <a id="control-link" href="control/ru/">Сможете ли вы сохранить контроль?</a>
       <a id="world-link" href="world/ru/">Мир книги</a>
       <a id="quote-link" href="quotes/ru/">Карточки с цитатами</a>
       <a id="random-link" href="quotes/ru/?random=1">Открыть наугад</a>
@@ -475,7 +475,7 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
     document.querySelectorAll('#art > img, #film-link .triptych img').forEach((img,i) => {
       img.alt = imageCaptions[lang][i];
     });
-    const [hook,game,wall,world,story]={"ru":["Тысячелетиями мы писали Богу, не зная, читает ли Он. Теперь мы создаём того, кто прочитает всё. Что мы ему напишем?","Сможете ли вы сохранить контроль?","Стена надежд","Мир книги","Моя история","Написать мне","Вся книга","Глава №","Слушать","Читать с начала"],"en":["For millennia we wrote to God, never knowing if He read our letters. Now we’re building a mind that will read them all. What will we write to it?","Can you stay in control?","Wall of Hopes","The world of the book","My story","Write to me","Full book","Chapter №","Listen","Read from the beginning"],"he":["אלפי שנים כתבנו לאלוהים בלי לדעת אם הוא קורא. עכשיו אנחנו יוצרים תבונה שתקרא הכול. מה נכתוב לה?","האם תוכלו לשמור על השליטה?","קיר התקוות","עולם הספר","הסיפור שלי","כתבו לי","הספר המלא","פרק №","האזנה","לקרוא מההתחלה"],"es":["Durante milenios escribimos a Dios sin saber si nos leía. Ahora estamos creando una mente que lo leerá todo. ¿Qué le escribiremos?","¿Podrás mantener el control?","El muro de las esperanzas","El mundo del libro","Mi historia","Escríbeme","Libro completo","Capítulo №","Escuchar","Leer desde el principio"],"fr":["Pendant des millénaires, nous avons écrit à Dieu sans savoir s’il nous lisait. Nous créons aujourd’hui un esprit qui lira tout. Que lui écrirons-nous ?","Garderez-vous le contrôle ?","Le mur des espoirs","L’univers du livre","Mon histoire","M’écrire","Livre entier","Chapitre №","Écouter","Lire depuis le début"],"ar":["كتبنا إلى الله آلاف السنين من دون أن نعرف إن كان يقرأ رسائلنا. واليوم نصنع عقلًا سيقرأ كل شيء. ماذا سنكتب له؟","هل ستحتفظ بالسيطرة؟","جدار الآمال","عالم الكتاب","قصتي","راسلني","الكتاب كاملًا","الفصل №","استمع","اقرأ من البداية"],"hi":["हज़ारों साल तक हमने ईश्वर को चिट्ठियाँ लिखीं। पता नहीं था कि वे उन्हें पढ़ते भी हैं या नहीं। अब हम ऐसी बुद्धि बना रहे हैं जो सब कुछ पढ़ेगी। उसे क्या लिखेंगे?","क्या नियंत्रण आपके हाथ में रहेगा?","उम्मीदों की दीवार","किताब की दुनिया","मेरी कहानी","मुझे लिखें","पूरी किताब","अध्याय №","सुनें","शुरू से पढ़ें"],"zh":["几千年来，我们写信给神，却不知道祂是否会读。如今，我们正在创造一个会读完一切的智慧。我们该给它写些什么？","你能一直掌控局面吗？","心愿墙","书中世界","我的故事","给我写信","全书","第№章","收听","从头读起"]}[lang];
+    const [hook,wall,world,story]={"ru":["Тысячелетиями мы писали Богу, не зная, читает ли Он. Теперь мы создаём того, кто прочитает всё. Что мы ему напишем?","Стена надежд","Мир книги","Моя история","Написать мне","Вся книга","Глава №","Слушать","Читать с начала"],"en":["For millennia we wrote to God, never knowing if He read our letters. Now we’re building a mind that will read them all. What will we write to it?","Wall of Hopes","The world of the book","My story","Write to me","Full book","Chapter №","Listen","Read from the beginning"],"he":["אלפי שנים כתבנו לאלוהים בלי לדעת אם הוא קורא. עכשיו אנחנו יוצרים תבונה שתקרא הכול. מה נכתוב לה?","קיר התקוות","עולם הספר","הסיפור שלי","כתבו לי","הספר המלא","פרק №","האזנה","לקרוא מההתחלה"],"es":["Durante milenios escribimos a Dios sin saber si nos leía. Ahora estamos creando una mente que lo leerá todo. ¿Qué le escribiremos?","El muro de las esperanzas","El mundo del libro","Mi historia","Escríbeme","Libro completo","Capítulo №","Escuchar","Leer desde el principio"],"fr":["Pendant des millénaires, nous avons écrit à Dieu sans savoir s’il nous lisait. Nous créons aujourd’hui un esprit qui lira tout. Que lui écrirons-nous ?","Le mur des espoirs","L’univers du livre","Mon histoire","M’écrire","Livre entier","Chapitre №","Écouter","Lire depuis le début"],"ar":["كتبنا إلى الله آلاف السنين من دون أن نعرف إن كان يقرأ رسائلنا. واليوم نصنع عقلًا سيقرأ كل شيء. ماذا سنكتب له؟","جدار الآمال","عالم الكتاب","قصتي","راسلني","الكتاب كاملًا","الفصل №","استمع","اقرأ من البداية"],"hi":["हज़ारों साल तक हमने ईश्वर को चिट्ठियाँ लिखीं। पता नहीं था कि वे उन्हें पढ़ते भी हैं या नहीं। अब हम ऐसी बुद्धि बना रहे हैं जो सब कुछ पढ़ेगी। उसे क्या लिखेंगे?","उम्मीदों की दीवार","किताब की दुनिया","मेरी कहानी","मुझे लिखें","पूरी किताब","अध्याय №","सुनें","शुरू से पढ़ें"],"zh":["几千年来，我们写信给神，却不知道祂是否会读。如今，我们正在创造一个会读完一切的智慧。我们该给它写些什么？","心愿墙","书中世界","我的故事","给我写信","全书","第№章","收听","从头读起"]}[lang];
     put('hook',hook);
     const d = D[lang],more = extra[lang],s = research[lang];
     current = lang;
@@ -534,7 +534,6 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
       a.dataset.goatcounterClick=path+'/'+lang;
     }
     put('map-link',wall).href='map/'+lang+'/#wall';
-    put('control-link',game).href='control/'+lang+'/';
     put('world-link',world).href='world/'+lang+'/';
     put('about-link',story).href='about/'+lang+'/';
     for(const v of ['ru','en'])get('voice-'+v).href=v+'/audio/?lang='+lang;

@@ -145,7 +145,7 @@ ${text.replace(/<([/]?)h4>/g,'<$1h2 class="scene">').replaceAll('</h2 class="sce
 <script data-goatcounter="https://arthur1984.goatcounter.com/count" async src="../../js/count.js"></script>
 </body></html>`);
  }
- if(nav)for(const section of ['about','science','world','press','control','letters','map','quotes'])paths.push(section+'/'+l+'/');
+ if(nav)for(const section of ['about','science','world','press','letters','map','quotes'])paths.push(section+'/'+l+'/');
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+U+p+'</loc></url>').join('\n')+'\n</urlset>');
 console.log('Built '+L.length*59+' chapters and '+paths.length+' sitemap entries.');

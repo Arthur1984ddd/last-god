@@ -10,8 +10,9 @@ const host = 'https://arthur1984ddd.github.io/last-god/';
 const script = p => new vm.Script(read(p),{filename:p});
 const counter = script('js/count.js');
 const shared = script('js/interactive.js');
-for (const section of ['letters','control']) {
-  const story = script(section === 'control' ? 'control/story.js' : 'letters/editions.js');
+{
+  const section = 'letters';
+  const story = script('letters/editions.js');
   const table = {};
   for (const l of langs) {
     const src = read(section+'/'+l+'/index.html');
@@ -20,12 +21,9 @@ for (const section of ['letters','control']) {
     assert.equal(table[l].url,host+section+'/'+l+'/');
     assert.equal(table[l].isAccessibleForFree,true);
     assert.equal(table[l].isPartOf['@id'],host+'#site');
-    const info = table[l].isBasedOn || table[l].mainEntity.isBasedOn;
-    if (section === 'control') assert.equal(info['@id'],host+l+'/#book');
-    else {
-      assert.equal(info['@id'],host+l+'/58/#chapter');
-      assert.equal(info.isPartOf['@id'],host+l+'/#book');
-    }
+    const info = table[l].isBasedOn;
+    assert.equal(info['@id'],host+l+'/58/#chapter');
+    assert.equal(info.isPartOf['@id'],host+l+'/#book');
     assert.equal(src.match(/src="..\/..\/js\/count\.js"/g).length,1);
   }
   for (const start of langs) {
@@ -64,7 +62,7 @@ for (const section of ['letters','control']) {
       document.documentElement.lang=l;
       document.change({target:{matches:q=>q==='select.book-language'}});
       assert.deepEqual(JSON.parse(fields['interactive-data'].textContent),table[l]);
-      const ids=section==='control'?['read']:['epub','fb2','read23','read58','read59','audio58','start'];
+      const ids=['epub','fb2','read23','read58','read59','audio58','start'];
       assert.deepEqual(Object.keys(fields).filter(id=>fields[id].events.click).sort(),ids.slice().sort());
       for (const id of ids) {
         const prev=output.length;
@@ -84,4 +82,4 @@ for (const section of ['letters','control']) {
     }
   }
 }
-console.log('PASS 16 pages, 128 localized metadata transitions, 512 isolated click events, private drafts, decisions, queries and referrers excluded.');
+console.log('PASS 8 pages, 64 localized metadata transitions, 448 isolated click events, private drafts, queries and referrers excluded.');

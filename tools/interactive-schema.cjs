@@ -15,7 +15,6 @@ function source(file, globalName) {
   return JSON.parse(text.split(prefix)[1].trim().replace(/;$/, ''));
 }
 const sources = {
-  control:source('control/story.js','RiverStories'),
   letters:source('letters/editions.js','LetterEditions')
 };
 const start = '<!-- Interactive metadata -->';
@@ -59,5 +58,5 @@ if (require.main === module) {
       changed++;
     }
   }
-  console.log('Checked 16 interactive pages. Updated ' + changed + '.');
+  console.log('Checked ' + langs.length + ' interactive pages. Updated ' + changed + '.');
 }

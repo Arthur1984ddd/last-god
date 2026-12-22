@@ -4,7 +4,7 @@
   const home = 'https://arthur1984ddd.github.io/last-god/';
   const slug = /^(?:ru|en|he|ar|fr|es|hi|zh)$/;
   function page(section, lang, text) {
-    if (!slug.test(lang) || !['letters', 'control'].includes(section)) throw Error('Unknown edition');
+    if (!slug.test(lang) || section !== 'letters') throw Error('Unknown edition');
     const url = home + section + '/' + lang + '/';
     const edition = home + lang + '/';
     const book = {'@type':'Book', '@id':edition + '#book', name:text.book, url:edition, inLanguage:lang};
@@ -15,14 +15,8 @@
       image:home + 'social/' + lang + '.jpg', isAccessibleForFree:true,
       isPartOf:{'@type':'WebSite','@id':home + '#site',url:home}
     };
-    if (section === 'letters') {
-      base.isBasedOn = {'@type':'Chapter','@id':edition + '58/#chapter', position:58,
+    base.isBasedOn = {'@type':'Chapter','@id':edition + '58/#chapter', position:58,
         url:edition + '58/', inLanguage:lang, isPartOf:book};
-    } else {
-      base.mainEntity = {'@type':'Game','@id':url + '#game',url, name:text.title,
-        description:text.intro, genre:text.kind, inLanguage:lang, isAccessibleForFree:true,
-        isBasedOn:book};
-    }
     return JSON.stringify(base).replace(/</g, '\\u003c');
   }
   if (typeof module !== 'undefined' && module.exports) {
@@ -31,7 +25,7 @@
   }
   const data = document.getElementById('interactive-data');
   const section = data?.dataset.section;
-  const texts = section === 'control' ? window.RiverStories : window.LetterEditions;
+  const texts = window.LetterEditions;
   if (!data || !texts) return;
   function update() {
     const lang = document.documentElement.lang;
@@ -43,7 +37,7 @@
   });
 
   // Only count the page and fixed book links. No automatic event binding,
-  // drafts, decision paths, result titles, arbitrary query strings or referrers.
+  // drafts, arbitrary query strings or referrers.
   const gc = window.goatcounter;
   if (!gc || !gc.no_onload || !gc.no_events || typeof gc.count !== 'function') return;
   function log(action) {
@@ -63,7 +57,7 @@
     document.removeEventListener('visibilitychange', visible);
     log();
   });
-  const allowed = section === 'control' ? ['read'] : ['read23','read58','read59','start','audio58','epub','fb2'];
+  const allowed = ['read23','read58','read59','start','audio58','epub','fb2'];
   for (const id of allowed) {
     const link = document.getElementById(id);
     if (!link) continue;
