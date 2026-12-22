@@ -32,9 +32,9 @@ const painting = new Promise(resolve=>{
   picture.src = '../art/palm.webp';
 });
 const fontLoad = document.fonts ? Promise.allSettled([
-  document.fonts.load('600 72px Display','Яблоня · The apple'),
-  document.fonts.load('italic 600 72px Display','Яблоня · The apple'),
-  document.fonts.load('32px Body','Яблоня · The apple')
+  document.fonts.load('600 72px "Cormorant Garamond"','Яблоня · The apple'),
+  document.fonts.load('italic 600 72px "Cormorant Garamond"','Яблоня · The apple'),
+  document.fonts.load('32px "LG Text"','Яблоня · The apple')
 ]) : Promise.resolve();
 function language() {
   document.documentElement.lang = lang;
@@ -93,7 +93,7 @@ function drawCard(image) {
   const g = c.getContext('2d',{alpha:false});
   const ink=paper?'#2c1c10':'#fff1d5', accent=paper?'#8b4c21':'#edc578';
   const soft=paper?'#64432b':'#dfc699';
-  const size=(s,italic=false)=>{g.font=(italic?'italic ':'')+'600 '+s+'px Display, Georgia, serif';};
+  const size=(s,italic=false)=>{g.font=(italic?'italic ':'')+'600 '+s+'px "Cormorant Garamond", Georgia, serif';};
   const width=t=>g.measureText(t).width;
   function rule(x1,y1,x2,y2,color,weight=1.6){
     g.strokeStyle=color;g.lineWidth=weight;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
@@ -184,16 +184,16 @@ function drawCard(image) {
   size(36);const half=width(chapterLine)/2+32;
   rule(195,headY,cx-half,headY,accent);rule(cx+half,headY,W-195,headY,accent);
   diamond(195,headY,6,accent);diamond(W-195,headY,6,accent);
-  label(chapterLine,cx,headY,'600 36px Display, Georgia, serif',accent);
+  label(chapterLine,cx,headY,'600 36px "Cormorant Garamond", Georgia, serif',accent);
   const leading=fs*1.105;
   const startY=(top+end-(lines.length-1)*leading)/2;
-  const quoteFont=(isItalic?'italic ':'')+'600 '+fs+'px Display, Georgia, serif';
+  const quoteFont=(isItalic?'italic ':'')+'600 '+fs+'px "Cormorant Garamond", Georgia, serif';
   lines.forEach((t,i)=>label(t,cx,startY+i*leading,quoteFont,ink,'center',910));
   rule(78,line,W-78,line,accent);
-  label(book(),80,line+68,'600 55px Display, Georgia, serif',ink,'left',671);
-  label(authors(),82,line+127,'italic 600 40px Display, Georgia, serif',soft,'left',671);
-  label('arthur1984ddd.github.io/last-god/',82,line+198,'32px Body, Georgia, serif',accent,'left',671);
-  label('CC BY-ND 4.0',82,line+241,'23px Body, Georgia, serif',soft,'left',671);
+  label(book(),80,line+68,'600 55px "Cormorant Garamond", Georgia, serif',ink,'left',671);
+  label(authors(),82,line+127,'italic 600 40px "Cormorant Garamond", Georgia, serif',soft,'left',671);
+  label('arthur1984ddd.github.io/last-god/',82,line+198,'32px "LG Text", Georgia, serif',accent,'left',671);
+  label('CC BY-ND 4.0',82,line+241,'23px "LG Text", Georgia, serif',soft,'left',671);
   const matrix=atob(codes[lang][n-1]);
   const step=5, x0=798, y0=line+40;
   g.fillStyle='#fff6e4';g.fillRect(x0,y0,41*step,41*step);
