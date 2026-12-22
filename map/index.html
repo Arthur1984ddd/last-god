@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта писем человечества · Приход последнего бога</title>
+<meta name="description" content="Что бы вы попросили сохранить, если бы сверхразум прочёл ваше письмо? Напишите до 500 знаков и выберите страну на карте.">
+<meta name="theme-color" content="#0d0906">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/map/">
+<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/map/">
+<meta property="og:title" content="Карта писем человечества · Letters from Earth">
+<meta property="og:description" content="Что бы вы попросили сохранить? · What would you ask a superintelligence to preserve?">
+<meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight:300 700; font-style:italic; font-display:swap; }
+@font-face { font-family:"LG Text"; src:url("../fonts/text.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+:root{--paper:#f1e5cf;--gold:#ecc878;--soft:#cfb996;--edge:#5c462a;--display:"Cormorant Garamond",Georgia,serif;color-scheme:dark;background:#0d0906;color:var(--paper);font:1rem/1.65 "LG Text",Georgia,serif}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:0 max(4vw,1rem) 2.5rem;background:radial-gradient(ellipse 60rem 46rem at 50% 14rem,#30201055,transparent)}
+main,nav,footer{max-width:68rem;margin:auto}
+a,button,summary{color:var(--gold);text-decoration-color:#a98650;text-underline-offset:.25em}
+a:hover,button:hover,summary:hover{color:#ffeabd}
+nav{border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.75rem 0}
+nav a{text-decoration:none}
+button,textarea,select{font:inherit;border:1px solid var(--edge);border-radius:2px;background-color:#150f0a}
+button,select,summary{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button,.primary{padding:.65rem 1rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;min-height:46px}
+button:enabled:hover,select:hover,textarea:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.primary{background:var(--gold);color:#21160a;text-decoration:none;border:1px solid var(--gold);border-radius:2px}
+.primary:enabled:hover,a.primary:hover{color:#201307;background:#ffe6ac}
+nav button{font:600 1.07rem var(--display);padding:.25rem .82rem}
+h1,h2,h3,p,figure,blockquote{margin:0}
+header{text-align:center;max-width:53rem;margin:clamp(1.8rem,4vw,3.25rem) auto .7rem}
+h1,h2,h3{font:600 clamp(2.55rem,6.5vw,4.5rem)/1.02 var(--display);color:var(--gold);text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,2.65rem);margin:.45rem auto 1rem}
+.eyebrow{display:block;font:600 .94rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin-bottom:.8rem}
+.deck{font:italic 500 clamp(1.38rem,2.5vw,1.72rem)/1.28 var(--display);text-wrap:balance;max-width:39rem;margin:1rem auto 1.25rem}
+.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem 1.35rem}
+.row a:not(.primary){display:inline-flex;align-items:center;min-height:44px}
+.atlas{position:relative;max-width:50rem;margin:1.5rem auto .75rem}
+.atlas img{display:block;width:100%;height:auto}
+#lights,#preview{position:absolute;inset:0;pointer-events:none}
+.beacon{position:absolute;width:24px;height:24px;min-height:unset;background:transparent;border:0;transform:translate(-50%,-50%);padding:0;pointer-events:auto;border-radius:100%}
+.beacon::before,.beacon::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.beacon::before{width:9px;height:9px;background:#fff5bf;box-shadow:0 0 4px 2px #ffdf65,0 0 15px 5px #fcad25,0 0 28px 8px #a1451650}
+.beacon::after{width:23px;height:23px;border:1px solid #efcf7e;opacity:0}
+.beacon:focus-visible,.beacon:hover,.beacon[aria-pressed=true]{z-index:1}
+.beacon:focus-visible::after,.beacon:hover::after,.beacon[aria-pressed=true]::after{opacity:1}
+#preview .beacon{pointer-events:none}
+#preview .beacon::before{width:14px;height:14px;background:#392414bb;border:2px solid #fff7de;box-shadow:0 0 15px 3px #f6c56c}
+#preview .beacon::after{width:26px;height:26px;border-color:#fff7de;opacity:.88}
+@media (prefers-reduced-motion:no-preference){
+#preview .beacon::after{animation:signal 3.4s infinite ease-out}
+@keyframes signal{0%{opacity:1;transform:translate(-50%,-50%) scale(.63)}90%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
+}
+figcaption,.small,#feedback,#privacy,#explain,footer{color:var(--soft);font-size:.92rem;line-height:1.6}
+figcaption{text-align:center;max-width:37rem;margin:auto;text-wrap:pretty}
+#published{max-width:40rem;margin:2.7rem auto 0;text-align:center}
+#inbox{margin-top:1.25rem}
+article{text-align:start;border-top:1px solid var(--edge);padding:1.7rem 1rem}
+article h3{font-size:1.5rem}
+article p,.paper blockquote{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+article p{margin-top:.8rem;font-size:1.1rem}
+article small{font:1rem/1.5 var(--display);color:var(--soft)}
+#write{max-width:42rem;margin:2.25rem auto;padding-top:2.1rem;border-top:1px solid var(--edge);scroll-margin-top:1rem}
+#write h2{text-align:center}
+#explain{text-align:center;margin:0 auto 1.6rem;max-width:34rem}
+.field{display:flex;align-items:baseline;gap:.5rem;justify-content:space-between;margin-top:1rem;margin-bottom:.4rem}
+.field label{color:var(--gold);font:600 1.3rem/1.3 var(--display)}
+select,textarea{width:100%;display:block;padding:.75rem;color:var(--paper);min-height:48px}
+textarea{resize:vertical;min-height:10rem;padding:1rem 1.1rem}
+textarea::placeholder{color:#ab9475}
+option{background:#171009}
+#hint{margin:.6rem 0 .95rem}
+#actions,#submission{gap:.7rem}
+#actions button{flex:1}
+#consent{display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;padding-top:1rem;border-top:1px solid var(--edge);margin-top:1.2rem}
+input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:var(--gold);flex:none;margin:.2rem 0 0}
+#privacy,#long{margin:.6rem 0 1rem}
+#feedback{text-align:center;color:var(--gold);margin-top:.85rem;overflow-wrap:anywhere}
+details{margin:1.4rem auto 0}
+summary{padding:.65rem 0}
+details p,details a{overflow-wrap:anywhere}
+details p{margin:.6rem 0}
+footer{text-align:center;border-top:1px solid var(--edge);padding-top:1.8rem}
+footer .small{font-size:.85rem;margin-top:.8rem}
+@media(max-width:35rem){nav a{font-size:.9rem}.eyebrow{font-size:.8rem}#write{margin-top:1.6rem;padding-top:1.6rem}.atlas{margin-top:1.1rem}.deck{max-width:21rem}.row{gap:.25rem .95rem}#actions{flex-direction:column}#actions button,#submission button,#submission a.primary{width:100%}button,.primary{padding:.65rem .8rem}}
+</style>
+</head>
+<body>
+<nav><a href="../" id="home">← Приход последнего бога</a><button type="button" id="toggle" lang="en">English</button></nav>
+<main>
+<header>
+<span class="eyebrow" id="kicker">Белая страница · Глава 59</span>
+<h1 id="title">Карта писем человечества</h1>
+<p class="deck" id="deck">Если бы сверхразум прочёл ваше письмо, что бы вы попросили его сохранить?</p>
+<div class="row"><a class="primary" id="begin" href="#write" hidden>Написать письмо</a><a id="read" href="../ru/#ch58">Прочитать письмо героев</a></div>
+</header>
+<figure id="earth">
+<div class="atlas" id="atlas"><img src="atlas.svg" width="2400" height="1446" alt="Карта мира" id="world"><div id="lights"></div><div id="preview" aria-hidden="true"></div></div>
+<figcaption><p id="legend" role="status"></p><p id="selection" aria-live="polite"></p></figcaption>
+</figure>
+<noscript><p>Для просмотра писем включите JavaScript. <a href="../ru/">Читать книгу</a> · <a href="../en/">Read the book</a></p></noscript>
+<section id="published" hidden>
+<h2 id="heading" tabindex="-1"></h2>
+<label class="small" for="filter" id="browse"></label>
+<select id="filter"></select>
+<div id="inbox"></div>
+<button type="button" id="more" hidden></button>
+</section>
+<section id="write" hidden>
+<h2 id="question"></h2>
+<p id="explain"></p>
+<div class="field"><label id="placeLabel" for="place"></label></div>
+<select id="place" autocomplete="off"></select>
+<p id="hint" class="small"></p>
+<div class="field"><label id="draftLabel" for="draft"></label><span class="small" id="count">0 / 500</span></div>
+<textarea id="draft" dir="auto" rows="5" maxlength="1000" autocomplete="off" aria-describedby="count explain"></textarea>
+<div class="row" id="actions" style="margin-top:1rem">
+<button type="button" id="locate" disabled></button>
+<button type="button" id="save" disabled></button>
+</div>
+<label id="consent"><input type="checkbox" id="agree" autocomplete="off" aria-describedby="privacy"><span id="agreement"></span></label>
+<p id="privacy"></p>
+<div class="row" id="submission">
+<button type="button" class="primary" id="prepare" disabled></button>
+</div>
+<p role="status" id="feedback"></p>
+<div id="manual" hidden>
+<p id="long" class="small"></p>
+<textarea id="application" rows="5" readonly></textarea>
+<div class="row"><button type="button" id="copy"></button><a id="open"></a></div>
+</div>
+<details>
+<summary id="info"></summary>
+<p id="review"></p>
+<p id="remove"></p>
+<a href="mailto:arthur1984@gmail.com" lang="en">arthur1984@gmail.com</a>
+</details>
+</section>
+</main>
+<footer>
+<div class="row"><a href="../ru/#ch59" id="last">Глава 59 · Белая страница</a><a id="experiment" href="../letters/?lang=ru">Ответы трёх ИИ</a></div>
+<div class="row"><a href="../ru/#ch1" id="start">Читать с начала</a><a href="../ru/audio/" id="audio">Слушать</a><a id="epub" href="../books/last-god-ru.epub" download>EPUB</a><a id="fb2" href="../books/last-god-ru.fb2" download>FB2</a></div>
+<p class="small"><span id="credits">Карта</span> · <a href="https://www.naturalearthdata.com/" lang="en">Natural Earth</a> · <span id="authors">Артур Гольдман и Искра</span></p>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  // Winkel Tripel, Natural Earth 1:50m map units and 1:10m label points (public domain).
+  // Positions are symbolic for a country or territory. No visitor coordinates are collected.
+  const xy = {"AD":[50.358,27.301],"AE":[63.837,37.25],"AF":[66.138,31.298],"AG":[34.05,40.667],"AI":[33.781,40.021],"AL":[54.727,28.263],"AM":[60.523,28.176],"AO":[54.687,56.513],"AQ":[55.095,92.697],"AR":[34.371,68.308],"AS":[5.902,59.484],"AT":[53.17,24.623],"AU":[83.697,64.504],"AW":[31.784,43.108],"AX":[53.953,17.854],"AZ":[61.091,28.18],"BA":[54.07,26.599],"BB":[34.507,42.816],"BD":[72.648,36.411],"BE":[50.954,22.878],"BF":[49.645,43.239],"BG":[55.842,27.245],"BH":[62.715,35.882],"BI":[57.864,51.788],"BJ":[50.615,44.492],"BL":[33.817,40.208],"BM":[34.137,32.338],"BN":[80.088,47.404],"BO":[33.317,59.13],"BQ":[33.726,40.402],"BR":[37.086,56.556],"BS":[30.652,35.389],"BT":[72.457,34.553],"BV":[50.722,79.034],"BW":[56.164,61.834],"BY":[56.036,21.178],"BZ":[27.133,40.344],"CA":[30.229,16.388],"CC":[75.21,56.902],"CD":[56.169,50.995],"CF":[55.482,46.261],"CG":[54.182,49.924],"CH":[51.685,25.068],"CI":[48.54,46.003],"CK":[9.555,63.545],"CL":[32.835,70.966],"CM":[53.277,47.551],"CN":[75.877,31.426],"CO":[30.767,48.136],"CR":[28.035,44.376],"CU":[30.112,38.173],"CV":[43.871,41.93],"CW":[32.047,43.319],"CX":[77.581,56.032],"CY":[58.02,31.257],"CZ":[53.385,23.357],"DE":[52.112,22.8],"DJ":[61.077,43.537],"DK":[51.879,20.131],"DM":[34.114,41.553],"DO":[31.862,39.481],"DZ":[50.704,35.383],"EC":[29.436,50.699],"EE":[55.227,18.581],"EG":[57.408,35.957],"EH":[46.798,37.201],"ER":[59.911,41.5],"ES":[49.183,28.61],"ET":[60.24,45.673],"FI":[55.221,16.158],"FJ":[95.454,62.027],"FK":[37.327,77.997],"FM":[91.456,45.584],"FO":[48.628,16.818],"FR":[50.576,25.087],"GA":[53.113,50.234],"GB":[49.698,21.933],"GD":[33.93,43.378],"GE":[60.184,27.43],"GF":[36.056,47.827],"GG":[49.434,23.611],"GH":[49.728,45.883],"GI":[48.711,30.722],"GL":[43.7,10.19],"GM":[46.101,42.712],"GN":[47.384,44.331],"GP":[34.119,41.094],"GQ":[52.364,48.755],"GR":[55.141,28.876],"GS":[43.522,79.836],"GT":[26.559,41.569],"GU":[87.525,41.741],"GW":[46.215,43.502],"GY":[34.522,47.204],"HK":[78.925,36.963],"HM":[65.588,79.068],"HN":[27.483,41.71],"HR":[53.719,25.529],"HT":[31.468,39.378],"HU":[54.376,24.831],"ID":[76.799,50.546],"IE":[48.33,21.675],"IL":[58.605,33.391],"IM":[49.04,21.071],"IN":[70.156,37.408],"IO":[68.72,53.414],"IQ":[60.574,32.152],"IR":[63.474,32.533],"IS":[46.494,15.396],"IT":[52.536,26.12],"JE":[49.537,23.74],"JM":[30.107,39.948],"JO":[58.986,33.437],"JP":[82.745,28.314],"KE":[59.971,49.704],"KG":[67.304,27.081],"KH":[77.18,42.743],"KI":[8.614,48.834],"KM":[61.295,56.332],"KN":[33.815,40.518],"KP":[79.311,26.641],"KR":[80.361,28.564],"KW":[61.75,34.098],"KY":[29.165,39.25],"KZ":[65.116,23.201],"LA":[76.259,38.899],"LB":[58.758,31.654],"LC":[34.161,42.411],"LI":[52.151,24.855],"LK":[71.147,45.779],"LR":[47.518,46.559],"LS":[57.019,65.802],"LT":[55.057,20.525],"LU":[51.34,23.462],"LV":[55.238,19.468],"LY":[54.525,35.761],"MA":[48.23,33.109],"MC":[51.705,26.658],"MD":[56.389,24.589],"ME":[54.439,27.12],"MF":[33.769,40.109],"MG":[62.012,60.074],"MH":[94.829,45.286],"MK":[55.037,27.773],"ML":[49.476,40.027],"MM":[74.392,37.793],"MN":[73.264,23.997],"MO":[78.819,37.158],"MP":[87.632,40.592],"MQ":[34.165,41.963],"MR":[47.5,39.544],"MS":[33.94,40.849],"MT":[53.484,30.829],"MU":[64.738,61.056],"MV":[69.313,47.693],"MW":[58.74,57.193],"MX":[24.171,36.357],"MY":[79.929,48.526],"MZ":[59.83,57.506],"NA":[54.38,60.997],"NC":[91.772,63.64],"NE":[52.452,40.687],"NF":[90.967,68.761],"NG":[51.963,44.962],"NI":[27.865,42.913],"NL":[51.209,22.029],"NO":[51.9,17.254],"NP":[70.809,34.242],"NR":[93.907,50.342],"NU":[6.742,62.524],"NZ":[89.215,75.504],"OM":[64.603,37.956],"PA":[28.972,45.146],"PE":[31.037,57.164],"PF":[11.669,61],"PG":[87.756,53.524],"PH":[81.916,43.38],"PK":[67.005,33.904],"PL":[54.213,22.213],"PM":[37.372,24.491],"PN":[17.747,64.485],"PR":[32.893,39.996],"PS":[58.663,32.683],"PT":[48.043,28.862],"PW":[85.246,45.445],"PY":[34.662,61.826],"QA":[62.9,36.32],"RE":[64.187,61.482],"RO":[55.673,25.523],"RS":[54.932,26.55],"RU":[59.053,18.655],"RW":[57.916,51.018],"SA":[61.331,37.143],"SB":[91.64,55.16],"SC":[64.573,52.545],"SD":[57.567,41.241],"SE":[53.517,14.819],"SG":[77.303,49.216],"SH":[48.521,58.511],"SI":[53.382,25.399],"SJ":[52.64,7.945],"SK":[54.232,23.953],"SL":[46.92,45.399],"SM":[52.864,26.542],"SN":[46.168,41.913],"SO":[61.877,48.071],"SR":[35.31,47.744],"SS":[57.967,46.12],"ST":[51.847,49.482],"SV":[26.915,42.312],"SX":[33.762,40.131],"SY":[59.272,31.167],"SZ":[57.907,64.24],"TC":[31.72,37.979],"TD":[54.834,41.904],"TF":[65.179,76.942],"TG":[50.277,45.301],"TH":[76.144,41.178],"TJ":[67.223,29.003],"TK":[4.928,55.718],"TL":[82.914,55.241],"TM":[63.812,28.328],"TN":[52.198,32.02],"TO":[5.788,64.132],"TR":[58.167,28.871],"TT":[34.102,43.991],"TV":[96.822,55.81],"TW":[80.49,36.117],"TZ":[59.174,53.254],"UA":[57.076,23.336],"UG":[58.664,48.94],"UM":[92.424,37.435],"US":[27.164,27.732],"UY":[36.324,67.909],"UZ":[64.883,27.253],"VA":[52.905,27.626],"VC":[34.046,42.848],"VE":[33.065,46.063],"VG":[33.375,39.907],"VI":[33.311,40.278],"VN":[76.801,37.552],"VU":[93.003,60.054],"WF":[4.021,59.676],"WS":[5.395,59.079],"XK":[54.843,27.224],"YE":[61.886,41.713],"YT":[61.753,56.904],"ZA":[55.876,65.902],"ZM":[56.849,57.856],"ZW":[57.694,60.145]};
+  const param = new URLSearchParams(location.search).get('lang');
+  let lang = param === 'en' || (param !== 'ru' && !/^ru/i.test(navigator.language)) ? 'en' : 'ru';
+  const t = (ru, en) => lang === 'ru' ? ru : en;
+  const put = (id, ru, en) => $(id).textContent = t(ru, en);
+  const email = 'arthur1984@gmail.com';
+  const transferKey = 'last-god-map-transfer';
+  const empty = t => !t.trim();
+  const own = (object,key) => Object.prototype.hasOwnProperty.call(object,key);
+  let labels = {}, codes = [], letters = [], byCountry = new Map(), filter = '', limit = 8, state = 'loading';
+  const clean = raw => Array.from(raw.replace(/\r\n?/g,'\n')).slice(0,500).join('');
+  function initDraft(){
+    if(location.hash !== '#write') return;
+    try{
+      const payload = JSON.parse(sessionStorage.getItem(transferKey));
+      sessionStorage.removeItem(transferKey);
+      if(payload && typeof payload.text === 'string' && !$('draft').value &&
+         Number.isFinite(payload.time) && Math.abs(Date.now()-payload.time) < 60000){
+        $('draft').value = clean(payload.text);
+      }
+    }catch(_){}
+  }
+  function marker(node, code){
+    const [x,y] = xy[code];
+    node.className = 'beacon';
+    node.style.left = x+'%';
+    node.style.top = y+'%';
+    return node;
+  }
+  function preview(){
+    const code = $('place').value;
+    $('preview').replaceChildren();
+    $('locate').disabled = !code;
+    if(code && own(xy,code)){
+      $('preview').append(marker(document.createElement('span'),code));
+      put('selection','Белое кольцо — ваш черновик. '+labels[code]+'. Видите только вы.',
+        'The white ring marks your draft in '+labels[code]+'. Only you can see it.');
+    }else{
+      $('selection').textContent = '';
+    }
+  }
+  function chooseCode(code){
+    if(!byCountry.has(code)) code = '';
+    filter = code;
+    limit = 8;
+    $('filter').value = code;
+    drawInbox();
+    $('heading').focus({preventScroll:true});
+    $('published').scrollIntoView({block:'start'});
+  }
+  function drawInbox(){
+    if(!letters.length) return;
+    const items = filter ? byCountry.get(filter) : letters;
+    $('heading').textContent = filter ? labels[filter] : t('Письма читателей','Letters from readers');
+    for(const light of $('lights').children){
+      light.setAttribute('aria-pressed',String(light.dataset.region === filter));
+    }
+    $('inbox').replaceChildren();
+    for(const item of items.slice(0,limit)){
+      const card = document.createElement('article');
+      const title = document.createElement('h3');
+      const body = document.createElement('p');
+      title.textContent = labels[item.country];
+      body.dir = 'auto';
+      if(typeof item.lang === 'string' && /^[a-z]{2,3}(-[A-Z]{2})?$/.test(item.lang)) body.lang=item.lang;
+      body.textContent = item.text;
+      card.append(title,body);
+      $('inbox').append(card);
+    }
+    $('more').hidden = items.length <= limit;
+  }
+  function drawMap(){
+    $('lights').replaceChildren();
+    $('published').hidden = !letters.length;
+    if(state==='loading'){
+      put('legend','Загружаем письма…','Loading letters…');
+    }else if(state==='failed'){
+      put('legend','Не удалось загрузить письма. Попробуйте обновить страницу.',
+        'Could not load the letters. Try refreshing the page.');
+    }else if(!letters.length){
+      put('legend','Опубликованных писем пока нет. Когда появится первое, на карте зажжётся огонёк.',
+        'No letters have been published yet. The first one will light a point on the map.');
+    }else{
+      put('legend','Опубликовано писем — '+letters.length+'. Выберите огонёк или страну в списке.',
+        'Published letters · '+letters.length+'. Choose a light on the map or a place in the list.');
+      const all = new Option(t('Весь мир','Worldwide'),'');
+      $('filter').replaceChildren(all);
+      for(const code of codes.filter(code=>byCountry.has(code))){
+        const label=labels[code]+' ('+byCountry.get(code).length+')';
+        const light=marker(document.createElement('button'),code);
+        light.type='button';
+        light.dataset.region=code;
+        light.title=label;
+        light.setAttribute('aria-label',label);
+        light.onclick=()=>chooseCode(code);
+        $('lights').append(light);
+        $('filter').append(new Option(label,code));
+      }
+      $('filter').value=filter;
+      drawInbox();
+    }
+    preview();
+  }
+  async function fetchLetters(){
+    try{
+      const response = await fetch('letters.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.ok) throw new Error('fetch');
+      const raw = await response.json();
+      if(!Array.isArray(raw) || raw.some(row=>!row || !own(xy,row.country) ||
+        typeof row.country!=='string' || typeof row.text!=='string' ||
+        empty(row.text) || Array.from(row.text).length>500)) throw new Error('format');
+      letters = raw;
+      for(const item of letters){
+        if(!byCountry.has(item.country)) byCountry.set(item.country,[]);
+        byCountry.get(item.country).push(item);
+      }
+      state='ready';
+    }catch(_){state='failed'}
+    drawMap();
+  }
+  function update(){
+    $('feedback').textContent='';
+    $('manual').hidden=true;
+    $('application').value='';
+    $('open').removeAttribute('href');
+    const text=$('draft').value;
+    $('count').textContent=Array.from(text).length+' / 500';
+    $('save').disabled=empty(text);
+    $('prepare').disabled=empty(text) || !$('place').value || !$('agree').checked;
+  }
+  function prepare(){
+    const text=$('draft').value.trim();
+    const code=$('place').value;
+    if(!own(xy,code)||!text||!$('agree').checked) return;
+    const subject='Letters from Earth | '+code;
+    const content=[$('agreement').textContent,labels[code]+' ('+code+')','',text].join('\r\n');
+    const value='mailto:'+email+'?subject='+encodeURIComponent(subject);
+    const mail=value+'&body='+encodeURIComponent(content);
+    const quick=mail.length<1800;
+    $('open').href=quick?mail:value;
+    $('open').textContent=quick?t('Открыть в почте','Open email draft'):t('Открыть пустое письмо','Open blank email');
+    $('application').value=content;
+    $('manual').hidden=false;
+    $('long').textContent=quick
+      ?t('Проверьте письмо и отправьте его из своей почты. Если почта не открывается, скопируйте текст и отправьте его на '+email+'.',
+        'Review the message and send it from your email app. If the app does not open, copy the text and email it to '+email+'.')
+      :t('Скопируйте весь текст ниже, вставьте его в письмо и отправьте на '+email+'.',
+        'Copy all the text below, paste it into an email and send it to '+email+'.');
+    put('feedback','Заявка готова. Вы ещё ничего не отправили.','Your draft is ready. Nothing has been sent.');
+    $('manual').scrollIntoView({block:'nearest'});
+  }
+  $('copy').onclick=async()=>{
+    if(!$('agree').checked || !$('application').value) return;
+    try{
+      await navigator.clipboard.writeText($('application').value);
+      put('feedback','Скопировано. Осталось отправить письмо из вашей почты.','Copied. Send the letter from your email app when ready.');
+    }catch(_){
+      $('application').focus();
+      $('application').select();
+      put('feedback','Скопируйте выделенный текст вручную.','Copy the selected text manually.');
+    }
+  };
+  $('save').onclick=()=>{
+    const a=document.createElement('a');
+    a.download=t('Моё-письмо.txt','My-letter.txt');
+    a.href=URL.createObjectURL(new Blob([$('draft').value],{type:'text/plain;charset=utf-8'}));
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  function render(){
+    document.documentElement.lang=lang;
+    $('home').href='../?lang='+lang;
+    put('home','← Приход последнего бога','← The Coming of the Last God');
+    put('title','Карта писем человечества','Letters from Earth');
+    document.title=$('title').textContent+' · '+$('home').textContent.slice(2);
+    put('toggle','English','Русский');
+    $('toggle').lang=t('en','ru');
+    put('kicker','Белая страница · Глава 59','The White Page · Chapter 59');
+    put('deck','Если бы сверхразум прочёл ваше письмо, что бы вы попросили его сохранить?',
+      'If a superintelligence read your letter, what would you ask it to preserve?');
+    put('begin','Написать письмо','Write a letter');
+    put('read','Прочитать письмо героев','Read the letter in the book');
+    $('world').alt=t('Карта мира','World map');
+    put('browse','Страна или территория','Country or territory');
+    put('more','Показать ещё','Show more');
+    put('question','Ваше письмо','Your letter');
+    put('explain','Напишите до 500 знаков. Можно просто сохранить письмо себе. Черновик исчезнет, когда вы закроете страницу.',
+      'Write up to 500 characters. You can keep your letter to yourself. Save it before you leave this page.');
+    put('placeLabel','Страна или территория','Country or territory');
+    put('hint','Для каждой страны на карте есть одна условная точка. Точное местоположение не запрашивается.',
+      'Each place has a single representative point on the map. Your exact location is never requested.');
+    put('draftLabel','Текст письма','Letter');
+    $('draft').placeholder=t('Тому, кто читает всё…','To the One who reads everything…');
+    put('locate','Увидеть отметку на карте','Preview on map');
+    put('save','Сохранить письмо себе','Save a copy');
+    put('agreement','Я разрешаю опубликовать текст моего письма и выбранную страну или территорию без имени на открытой карте книги.',
+      'I agree to have the text of my letter and my chosen country or territory published without my name on the book’s public map.');
+    put('privacy','Для публикации отправьте письмо автору на проверку. Автор увидит ваш адрес электронной почты. Не включайте в текст имена, контакты или другие личные сведения.',
+      'To submit your letter, email it to the author for review. The author will see your email address. Leave names, contact details and other personal information out of your letter.');
+    put('prepare','Подготовить письмо автору','Prepare email for review');
+    $('application').setAttribute('aria-label',t('Текст заявки для копирования','Submission text to copy'));
+    put('copy','Скопировать текст','Copy text');
+    put('info','Как опубликовать или убрать письмо','Publication and removal');
+    put('review','Отметьте согласие, подготовьте письмо и отправьте его из своей почты. Автор решает, какие письма разместить. После одобрения текст появится на сайте и в открытом репозитории GitHub. Другие люди смогут его копировать.',
+      'Give your consent, prepare the message and send it from your email app. The author chooses which letters to publish. Approved letters appear on this site and in its public GitHub repository. Others can copy them.');
+    put('remove','Чтобы снять письмо с карты, напишите автору с того же адреса и укажите страну и начало письма. Текст может остаться в истории GitHub, поисковых системах и чужих копиях.',
+      'To remove a letter from the map, use the same email address to send the author its country and opening words. The text may remain in GitHub history, search engines and other people’s copies.');
+    put('last','Глава 59 · Белая страница','Chapter 59 · The White Page');
+    put('experiment','Ответы трёх ИИ','Three AI replies');
+    put('start','Читать с начала','Read from the start');
+    put('audio','Слушать','Listen');
+    put('credits','Карта','Map');
+    put('authors','Артур Гольдман и Искра','Arthur Goldman and Spark');
+    const root='../'+lang+'/';
+    $('read').href=root+'#ch58';
+    $('last').href=root+'#ch59';
+    $('start').href=root+'#ch1';
+    $('audio').href=root+'audio/';
+    $('experiment').href='../letters/?lang='+lang;
+    for(const ext of ['epub','fb2']) $(ext).href='../books/last-god-'+lang+'.'+ext;
+    const previous=$('place').value;
+    const names=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames([lang],{type:'region'}):null;
+    codes=Object.keys(xy);
+    for(const code of codes) labels[code]=names?names.of(code):code;
+    codes.sort((a,b)=>labels[a].localeCompare(labels[b],lang));
+    $('place').replaceChildren(new Option(t('Выберите для карты','Choose a place for the map'),''));
+    for(const code of codes) $('place').append(new Option(labels[code],code));
+    $('place').value=previous;
+    drawMap();
+    update();
+    $('begin').hidden=$('write').hidden=false;
+  }
+  $('place').onchange=()=>{
+    $('agree').checked=false;
+    preview();update();
+  };
+  $('draft').oninput=e=>{
+    if(!e.isComposing) $('draft').value=clean($('draft').value);
+    $('agree').checked=false;
+    update();
+  };
+  $('draft').oncompositionend=()=>$('draft').oninput({});
+  $('locate').onclick=()=>$('earth').scrollIntoView({block:'center'});
+  $('agree').onchange=update;
+  $('prepare').onclick=prepare;
+  $('filter').onchange=()=>chooseCode($('filter').value);
+  $('more').onclick=()=>{limit+=8;drawInbox()};
+  $('toggle').onclick=()=>{
+    lang=t('en','ru');
+    const url=new URL(location.href);
+    url.searchParams.set('lang',lang);
+    history.replaceState(null,'',url);
+    $('agree').checked=false;
+    render();
+  };
+  $('agree').checked=false;
+  initDraft();
+  render();
+  if(location.hash==='#write') $('write').scrollIntoView({block:'start'});
+  fetchLetters();
+})();
+</script>
+</body>
+</html>

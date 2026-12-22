@@ -111,7 +111,7 @@ footer{text-align:center}
 <textarea id="draft" rows="5" maxlength="500"></textarea>
 <span class="meta" id="counter">0 / 500</span>
 <p id="privacy" class="note"></p>
-<div class="row"><button id="copy" type="button" disabled></button><button id="save" type="button" disabled></button></div>
+<div class="row"><button id="copy" type="button" disabled></button><button id="save" type="button" disabled></button><a id="toMap" href="../map/?lang=ru#write">Открыть на карте писем</a></div>
 <div id="status" role="status"></div>
 <details class="rule">
 <summary id="method"></summary><p id="how"></p>
@@ -184,6 +184,9 @@ function draw(){
  say('privacy','Текст остаётся на вашем устройстве. При закрытии страницы черновик может исчезнуть.','Your letter stays on your device. Save it before you close the page.');
  say('copy','Скопировать письмо','Copy letter');
  say('save','Скачать письмо','Download letter');
+ byId('home').href='../?lang='+lang;
+ byId('toMap').href='../map/?lang='+lang+'#write';
+ say('toMap','Открыть черновик на карте писем','Preview on the map');
  say('method','Как получены ответы и как повторить опыт','How to repeat the experiment');
  say('how','22 декабря 2026 года каждой модели в новом чате дали главу 58 целиком на русском языке и одну и ту же задачу. У Claude глава была вставлена как текстовое вложение. Здесь приведены первые ответы без правок, в случайном порядке. Это художественные реплики. По ним нельзя судить о безопасности ИИ.','On 22 December 2026, each model received the entire Russian text of chapter 58 and the same prompt in a new chat. Claude received the chapter as a pasted text attachment. The replies appear in random order. Switch to Russian for the unedited originals. These are fictional voices. They cannot tell us whether an AI is safe.');
  say('replicate','Скопировать запрос с главой','Copy the Russian prompt and chapter');
@@ -261,6 +264,9 @@ byId('again').onclick=()=>{chosen=trusted=null;shuffle();draw();byId('cards').qu
 byId('share').onclick=()=>copyText(text('Три ИИ ответили на одно письмо. Какой ответ ты прочтёшь мальчику? А кому доверишь семь лет?','Three AIs answered the same letter. Which reply would you read to a boy? Whom would you trust with seven years?')+'\nhttps://arthur1984ddd.github.io/last-god/letters/?lang='+(en?'en':'ru'),'shareStatus');
 byId('replicate').onclick=()=>copyText(byId('request').textContent+'\n\n'+chapter,'promptStatus');
 const draft=byId('draft');
+byId('toMap').addEventListener('click',()=>{
+ try{sessionStorage.setItem('last-god-map-transfer',JSON.stringify({text:draft.value,time:Date.now()}))}catch(_){}
+});
 function updateDraft(){
  byId('counter').textContent=draft.value.length+' / 500';
  byId('copy').disabled=byId('save').disabled=!draft.value.trim();

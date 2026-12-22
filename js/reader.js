@@ -184,6 +184,97 @@
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
   }
+  if (chapterAudio) {
+    const ru = lang === 'ru';
+    const quote = document.createElement('a');
+    quote.className = 'chapter-quote';
+    quote.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7Q3 5 10 4v3q-4 1-4 5h4v7ZM14 19v-7q0-7 7-8v3q-4 1-4 5h4v7Z"/></svg><span></span>';
+    quote.lastChild.textContent = ru ? 'Цитата' : 'Quote';
+    chapterAudio.before(quote);
+    const base = '../quotes/?lang=' + lang;
+    const hint = ru ? 'Создать карточку. Можно выделить до 360 знаков в главе.' : 'Make a quote card. You can select up to 360 characters in this chapter.';
+    function chapterOf(node) {
+      if (!node || !article.contains(node)) return 0;
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      if (el.closest('aside')) return 0;
+      let p = el;
+      while (p && p.parentElement !== article) p = p.parentElement;
+      while (p && !p.matches('h2,h3')) p = p.previousElementSibling;
+      return heads.indexOf(p) + 1;
+    }
+    function quoteLink() {
+      const sel = window.getSelection();
+      const n = sel && !sel.isCollapsed && chapterOf(sel.anchorNode);
+      const selected = n && n === chapterOf(sel.focusNode) ? sel.toString().replace(/\s+/gu,' ').trim() : '';
+      const valid = selected && Array.from(selected).length <= 360;
+      quote.href = valid ? base + '#' + new URLSearchParams({ch:n,text:selected}) : base + '&ch=' + chapterNumber.textContent;
+      quote.title = valid ? (ru ? 'Создать карточку из выделенного текста' : 'Turn selection into a quote card') : hint;
+      quote.setAttribute('aria-label',quote.title);
+      quote.classList.toggle('picked',Boolean(valid));
+    }
+    quote.addEventListener('mousedown', e => { if (quote.classList.contains('picked')) e.preventDefault(); });
+    new MutationObserver(quoteLink).observe(chapterNumber,{childList:true});
+    document.addEventListener('selectionchange',quoteLink);
+    quoteLink();
+    const authors = document.querySelector('.authors');
+    if (authors) {
+      const a = document.createElement('a');
+      a.href = '../about/?lang=' + lang;
+      a.textContent = authors.textContent;
+      a.title = ru ? 'История книги и автор' : 'How the book began';
+      authors.replaceChildren(a);
+    }
+    const extras = document.querySelector('header .links');
+    if (extras) {
+      const a = document.createElement('a');
+      a.href = base;
+      a.textContent = ru ? 'Карточки с цитатами' : 'Quote cards';
+      a.title = hint;
+      extras.prepend(a);
+    }
+    const descriptions = ru ? ['Кот в деревянном ящике','Башня у мелеющей реки','Росток яблони'] : ['A cat in a wooden box','The Tower by a dwindling river','An apple seedling'];
+    [23,32,58].forEach((n,i) => {
+      const head = byId('ch'+n);
+      if (!head) return;
+      const scene = document.createElement('aside');
+      scene.className = 'vignette';
+      const prefix = '../films/' + n;
+      const clip = document.createElement('video');
+      clip.width = 90; clip.height = 160;
+      clip.muted = clip.defaultMuted = clip.loop = clip.playsInline = true;
+      clip.preload = 'none';
+      clip.setAttribute('aria-label',descriptions[i]);
+      const group = document.createElement('div');
+      const see = document.createElement('a');
+      see.href = '../films/?lang=' + lang + '&ch=' + n;
+      see.textContent = (ru ? 'Смотреть фильм' : 'Watch film') + ' · 0:44';
+      const control = document.createElement('button');
+      control.type = 'button';
+      const playLabel = ru ? 'Оживить иллюстрацию' : 'Animate illustration';
+      control.textContent = playLabel;
+      let loaded = false,auto = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && !(navigator.connection && navigator.connection.saveData);
+      function prepare() {
+        if (loaded) return;
+        loaded = true; clip.poster = prefix+'.webp'; clip.src = prefix+'.mp4';
+      }
+      function play() {prepare();clip.play().catch(()=>{});}
+      clip.onplaying = () => control.textContent = ru ? 'Пауза' : 'Pause';
+      clip.onpause = () => control.textContent = playLabel;
+      clip.onerror = () => {control.hidden = true;};
+      control.onclick = () => {auto = false; if (clip.paused) play(); else clip.pause();};
+      group.append(see,control);
+      scene.append(clip,group);
+      head.after(scene);
+      if ('IntersectionObserver' in window) {
+        const watch = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) {clip.pause();return;}
+          prepare();
+          if (auto && !document.hidden) play();
+        },{threshold:0.15});
+        watch.observe(clip);
+      } else prepare();
+    });
+  }
   bar.hidden = false;
   showMark();
   addEventListener('scroll', schedule, {passive:true});

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Короткометражки · Приход последнего бога</title>
+<meta name="description" content="Три притчи о первом желании, коте и письме. Текст, голоса аудиокниги и короткие фильмы на русском и английском.">
+<meta name="theme-color" content="#0b0805"><link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/films/">
+<meta property="og:title" content="Короткометражки · Short films"><meta property="og:description" content="Три притчи о первом желании, коте и письме. Текст, голоса аудиокниги и короткие фильмы на русском и английском.">
+<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/films/"><meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight:300 700; font-style:italic; font-display:swap; }
+@font-face { font-family:"LG Text"; src:url("../fonts/text.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+:root{color-scheme:dark;--g:#f2ce83;--s:#c9b592;--line:#503921;--d:"Cormorant Garamond",Georgia,serif;background:#0b0805;color:#efe3d0;font:1.06rem/1.65 "LG Text",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;padding:0 5vw 3rem;background:radial-gradient(ellipse 68rem 46rem at 45% 0,#321d0d70,transparent)}
+header,main,footer{max-width:62rem;margin:auto}
+header,footer,.links{display:flex;align-items:center;gap:.7rem 1.3rem;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+footer{border:0;border-top:1px solid var(--line);margin-top:3rem}
+a,button{color:var(--g);text-decoration-color:#8b6c40;text-underline-offset:.27em}
+header a,footer a,.links a,button{display:inline-flex;align-items:center;min-height:44px}
+header a{text-decoration:none}
+a:hover{color:#ffedc0}
+:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+h1,h2{margin:0;color:var(--g);font:600 clamp(2.55rem,6vw,4.7rem)/1.02 var(--d);text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.14}
+small,.tag{display:block;font:600 .95rem/1.38 var(--d);text-transform:uppercase;letter-spacing:.13em;color:var(--s);margin-bottom:1rem}
+.tag{margin-top:1.3rem}
+blockquote{font:italic 500 clamp(1.5rem,3vw,2.1rem)/1.26 var(--d);color:var(--g);text-wrap:balance;margin:1.5rem auto}
+.button,button{font:500 1rem/1.4 "LG Text",Georgia,serif;padding:.65rem 1.15rem;border:1px solid var(--line);border-radius:2px;text-decoration:none;cursor:pointer;background:none}
+.button{background:var(--g);color:#211405}
+.button:hover{color:#000;background:#ffe0a7}
+[hidden]{display:none!important}
+section{margin:2.7rem 0;scroll-margin-top:1.5rem}
+@media(max-width:580px){header{font-size:.87rem;gap:.4rem}header a:first-child{max-width:73%}header,footer{padding-block:.6rem}body{font-size:1rem}.links{gap:.25rem 1rem}section{margin:2rem 0}}
+
+main{margin-top:clamp(1rem,4vw,3rem)}
+.reel{display:grid;grid-template-columns:1fr minmax(16rem,min(40%,42vh));gap:1.4rem 5vw;align-items:center}
+.intro{align-self:end}
+h1{font-size:clamp(2.25rem,5vw,4rem)}
+.intro small{margin:0 0 .55rem}
+.player{grid-column:2;grid-row:1/4}
+video{display:block;aspect-ratio:9/16;width:100%;height:auto;background:#020202;box-shadow:0 1.5rem 4rem #0008;outline:1px solid var(--line);object-fit:contain}
+.list{display:grid;gap:0}
+.list a{display:flex;align-items:center;text-decoration:none;border-block-start:1px solid var(--line);gap:1rem;padding:.6rem .7rem .6rem 0;color:#ddc9a6;font:500 clamp(1.34rem,2.35vw,1.7rem)/1.08 var(--d)}
+.list a:last-child{border-bottom:1px solid var(--line)}
+.list a[aria-current],.list a:hover{background:#48311e73;color:#ffe1a0}
+.list img{width:3.7rem;height:4.25rem;object-fit:cover;object-position:50% 42%;border-radius:1px}
+.list small{letter-spacing:.09em;margin:0 0 .2rem;font-size:.83rem}
+.actions{align-self:start}
+.links{font-size:.95rem;gap:.3rem 1rem}
+.links a{min-height:44px}
+.credits{font-size:.87rem;color:var(--s);line-height:1.52;margin:1.15rem 0 0}
+.story{max-width:37rem;margin:2.5rem auto 0;border-top:1px solid var(--line);padding-top:1.3rem}
+summary{cursor:pointer;font:600 1.63rem/1.2 var(--d);color:var(--g)}
+.prose{font:1.22rem/1.65 Georgia,serif}
+.prose .refrain{font-style:italic}
+@media(max-width:720px){
+.reel{display:flex;flex-direction:column;gap:.85rem}
+.player{width:min(100%,34svh,20rem);order:1}
+.intro{align-self:center;text-align:center}
+.intro small{margin-bottom:.35rem;font-size:.8rem}
+h1{font-size:clamp(1.75rem,7vw,2.6rem)}
+.list{order:3;width:100%;max-width:29rem}
+.actions{order:2;width:100%;text-align:center}.links{justify-content:center}
+.credits{margin:.45rem auto 0;max-width:28rem}.story{margin-top:1.6rem}
+.list img{width:3rem;height:3.5rem}
+header{padding-block:.25rem}
+}
+@media(max-width:380px){.links{gap:0 .65rem}.links a{font-size:.89rem}.button{padding:.45rem .7rem}}
+</style></head>
+<body>
+<div lang="ru" id="ru">
+<header><a href="../?lang=ru">← Приход последнего бога</a><a class="language" href="?lang=en" lang="en">English</a></header>
+<main><div class="reel"><div class="intro"><small>Три короткометражки · 00:44</small>
+<h1 aria-live="polite">О первом желании</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" src="ru32.mp4" poster="32.webp" aria-label="О первом желании"></video></div>
+<nav class="list" aria-label="Выбрать фильм"><a data-ch="32" href="?lang=ru&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Глава 32</small><span class="name">О первом желании</span></span></a><a data-ch="23" href="?lang=ru&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Глава 23</small><span class="name">О коте, который знает, что на него смотрят</span></span></a><a data-ch="58" href="?lang=ru&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Глава 58</small><span class="name">Письмо Тому, кто читает всё</span></span></a></nav>
+<div class="actions"><div class="links">
+<a class="button read" href="../ru/#ch32">Читать главу</a>
+<a class="listen" href="../ru/audio/#ch32">Слушать</a>
+<a class="get" href="ru32.mp4" download>Скачать MP4</a>
+<a class="card" href="../quotes/?lang=ru&amp;ch=32">Цитата на память</a></div>
+<p class="credits">Фрагменты аудиокниги с субтитрами и оригинальной музыкой. Иллюстрации и видеосцены созданы с помощью ИИ.</p></div></div>
+<details class="story"><summary>Раскрыть текст главы</summary><div class="prose"></div><div class="links"><a class="next" href="../ru/#ch33">Следующая глава →</a></div></details></main>
+<footer><a href="../ru/#ch1">Читать книгу</a><a href="../ru/audio/">Аудиокнига</a><a href="../books/last-god-ru.epub" download>EPUB</a><a href="../books/last-god-ru.fb2" download>FB2</a></footer></div>
+<div lang="en" id="en" hidden>
+<header><a href="../?lang=en">← The Coming of the Last God</a><a class="language" href="?lang=ru" lang="ru">Русский</a></header>
+<main><div class="reel"><div class="intro"><small>Three short films · 00:44</small>
+<h1 aria-live="polite">On the First Wish</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" src="en32.mp4" poster="32.webp" aria-label="On the First Wish"></video></div>
+<nav class="list" aria-label="Choose a film"><a data-ch="32" href="?lang=en&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Chapter 32</small><span class="name">On the First Wish</span></span></a><a data-ch="23" href="?lang=en&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Chapter 23</small><span class="name">On the Cat That Knows It Is Being Watched</span></span></a><a data-ch="58" href="?lang=en&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Chapter 58</small><span class="name">A Letter to the One Who Reads Everything</span></span></a></nav>
+<div class="actions"><div class="links">
+<a class="button read" href="../en/#ch32">Read chapter</a>
+<a class="listen" href="../en/audio/#ch32">Listen</a>
+<a class="get" href="en32.mp4" download>Save MP4</a>
+<a class="card" href="../quotes/?lang=en&amp;ch=32">Quote card</a></div>
+<p class="credits">Excerpts from the audiobook with captions and an original score. Illustrations and video scenes were made with AI.</p></div></div>
+<details class="story"><summary>Show full chapter</summary><div class="prose"></div><div class="links"><a class="next" href="../en/#ch33">Next chapter →</a></div></details></main>
+<footer><a href="../en/#ch1">Read the book</a><a href="../en/audio/">Audiobook</a><a href="../books/last-god-en.epub" download>EPUB</a><a href="../books/last-god-en.fb2" download>FB2</a></footer></div>
+<script>
+(function(){
+const options=new URLSearchParams(location.search);
+const lang=['ru','en'].includes(options.get('lang')) ? options.get('lang') : /^ru/i.test(navigator.language)?'ru':'en';
+const page=document.getElementById(lang);
+document.documentElement.lang=lang;
+document.getElementById('ru').hidden=lang!=='ru';
+document.getElementById('en').hidden=lang!=='en';
+if(lang==='en')document.title='Short films · The Coming of the Last God';
+const $=s=>page.querySelector(s),video=$('video'),story=$('.story'),prose=$('.prose');
+const films=Array.from(page.querySelectorAll('.list a'));
+const title=document.title;
+let current,book;
+function pick(no){
+ const film=films.find(a=>a.dataset.ch===no)||films[0];
+ const n=film.dataset.ch,name=film.querySelector('.name').textContent;
+ if(current===n)return;
+ current=n;
+ films.forEach(a=>a.removeAttribute('aria-current'));
+ film.setAttribute('aria-current','true');
+ video.pause();
+ if(video.getAttribute('src')!==lang+n+'.mp4'){
+   video.poster=n+'.webp';
+   video.src=lang+n+'.mp4';
+   video.load();
+ }
+ video.setAttribute('aria-label',name);
+ $('h1').textContent=name;document.title=name+' · '+title;
+ $('.language').href='?lang='+(lang==='ru'?'en':'ru')+'&ch='+n;
+ $('.read').href='../'+lang+'/#ch'+n;
+ $('.listen').href='../'+lang+'/audio/#ch'+n;
+ $('.get').href=lang+n+'.mp4';
+ $('.get').download='Last-God-'+lang+'-'+n+'.mp4';
+ $('.card').href='../quotes/?lang='+lang+'&ch='+n;
+ $('.next').href='../'+lang+'/#ch'+(+n+1);
+ story.open=false;prose.replaceChildren();
+}
+films.forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();
+ if(current!==a.dataset.ch){history.pushState(null,'',a.href);pick(a.dataset.ch)}
+ if(matchMedia('(max-width:720px)').matches)page.querySelector('main').scrollIntoView({block:'start'});
+}));
+addEventListener('popstate',()=>pick(new URLSearchParams(location.search).get('ch')));
+pick(options.get('ch'));
+story.addEventListener('toggle',async()=>{
+ if(!story.open||prose.children.length)return;
+ const n=current;
+ prose.textContent=lang==='ru'?'Открываем главу…':'Loading chapter…';
+ try{
+  if(!book)book=fetch('../'+lang+'/').then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html'));
+  const doc=await book;
+  if(n!==current)return;
+  const h=doc.querySelector('article #ch'+n);
+  if(!h)throw Error();
+  const chunk=document.createDocumentFragment();
+  for(let p=h.nextElementSibling;p&&!p.matches('h2,h3');p=p.nextElementSibling){
+   if(p.matches('p,h4,ul,blockquote'))chunk.append(p.cloneNode(true));
+  }
+  prose.replaceChildren(chunk);
+ }catch(_){book=null;if(n===current)prose.replaceChildren($('.read').cloneNode(true))}
+});
+})();
+</script></body></html>
