@@ -22,6 +22,18 @@
     if (saved && Number.isInteger(saved.chapter) && heads[saved.chapter]) mark = saved;
   } catch (_) {}
 
+  const scienceLabels = {"ru":"Уголок науки","en":"Science Corner","he":"פינת המדע","es":"El rincón de la ciencia","fr":"Le coin des sciences","ar":"ركن العلوم","hi":"विज्ञान का कोना","zh":"科学角"};
+  if (scienceLabels[lang]) {
+    document.querySelectorAll('header .links, footer .links:first-of-type').forEach(group => {
+      const link = document.createElement('a');
+      link.href = '../science/?lang=' + lang;
+      link.hreflang = lang;
+      link.textContent = scienceLabels[lang];
+      link.dataset.goatcounterClick = 'science/' + lang;
+      group.prepend(link);
+    });
+  }
+
   // The book link resumes audio; the compact bar follows the current text chapter.
   let chapterAudio;
   if ((lang === 'ru' || lang === 'en') && share.parentNode) {

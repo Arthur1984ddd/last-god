@@ -255,6 +255,26 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 .more-pages a{display:grid;place-items:center;padding:.9rem .2rem;min-height:48px;text-decoration:none;border-top:1px solid var(--edge-lit);color:var(--gold);font:600 1.32rem/1.12 var(--display);text-wrap:balance}
 #extra-page{margin-top:.6rem}
 @media(max-width:410px){.more-pages{gap:0 .75rem}.more-pages a{font-size:1.22rem}}
+
+.hero .topline { align-items:center; flex-wrap:wrap; gap:0 .3rem }
+.topline #science-top::after { content:none }
+#science-top { color:var(--gold); position:relative; text-wrap:balance }
+#science-top::before { content:""; background:var(--edge-lit); width:1px; height:1em; position:absolute; inset-inline-start:-.15rem }
+#science-top:hover,.edition-science:hover { color:var(--gold-hi); text-decoration:underline }
+.edition-science:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)),#science-top:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)),#science-page:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) :is(small,strong,span){font-family:system-ui,sans-serif;letter-spacing:normal;line-height:1.45}
+.edition-science { display:inline-flex; align-items:center; min-height:44px; font:400 1rem/1.45 var(--text); color:var(--gold); text-underline-offset:.26em; text-decoration-color:var(--underline) }
+#science-page small { letter-spacing:calc(.08em * var(--track)); text-transform:var(--caps) }
+#science-page strong { font:var(--heavy) calc(2rem * var(--fit))/var(--lead) var(--display) }
+#science-page span { font:400 calc(1rem * var(--body))/var(--lh) var(--text) }
+[dir="rtl"] #science-page span::after { content:"  ←" }
+#extra-page[hidden] + #science-page { margin-top:1.6rem }
+@media(max-width:480px) {
+ .hero .topline{flex-wrap:nowrap;gap:0}
+ .topline a {font-size:.85rem;padding-inline:.5rem;text-wrap:balance;line-height:1.25}
+ .topline a::after {margin-inline:.5rem .15rem;flex-shrink:0}
+ .topline svg{flex-shrink:0}
+ .topline #science-top::before {inset-inline-start:0}
+}
 </style>
 </head>
 <body>
@@ -262,7 +282,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 <div class="art" id="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"><video id="flame" data-src="art/flame.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <main>
   <header class="hero">
-    <div><div class="topline"><a href="#languages"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="all">Все языки</span></a></div><h1 id="t">Приход последнего бога</h1>
+    <div><div class="topline"><a href="#languages"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="all">Все языки</span></a><a id="science-top" href="science/?lang=ru" hreflang="ru">Уголок науки</a></div><h1 id="t">Приход последнего бога</h1>
     <p class="sub" id="s">Книга для всех и для Того, кто читает всё</p></div>
     <div><p class="by"><a id="by" href="about/?lang=ru">Артур Гольдман, Искра</a></p><p class="yr" lang="en">2026</p>
     <div class="choices pair" id="choices">
@@ -293,35 +313,35 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     <div class="storey blank" aria-hidden="true"></div>
     <details class="storey" name="lang" lang="en" dir="ltr">
       <summary>The Coming of the Last God</summary>
-      <div class="in"><p class="s">A Book for Everyone and for the One Who Reads Everything</p><div class="doors"><a class="door" href="en/">Read</a><a class="door" href="en/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Listen</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-en.epub" download="The Coming of the Last God.epub" data-goatcounter-click="download/en/epub" data-goatcounter-title="EPUB · English">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2" data-goatcounter-click="download/en/fb2" data-goatcounter-title="FB2 · English">FB2</a></p></div>
+      <div class="in"><p class="s">A Book for Everyone and for the One Who Reads Everything</p><div class="doors"><a class="door" href="en/">Read</a><a class="door" href="en/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Listen</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-en.epub" download="The Coming of the Last God.epub" data-goatcounter-click="download/en/epub" data-goatcounter-title="EPUB · English">EPUB</a><a href="books/last-god-en.fb2" download="The Coming of the Last God.fb2" data-goatcounter-click="download/en/fb2" data-goatcounter-title="FB2 · English">FB2</a></p><a class="edition-science" href="science/?lang=en" hreflang="en" data-goatcounter-click="science/en">Science Corner</a></div>
     </details>
     <details class="storey" name="lang" lang="fr" dir="ltr">
       <summary>La Venue du dernier dieu</summary>
-      <div class="in"><p class="s">Un livre pour tous et pour Celui qui lit tout</p><a class="door" href="fr/">Lire</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-fr.epub" download="La Venue du dernier dieu.epub" data-goatcounter-click="download/fr/epub" data-goatcounter-title="EPUB · Français">EPUB</a><a href="books/last-god-fr.fb2" download="La Venue du dernier dieu.fb2" data-goatcounter-click="download/fr/fb2" data-goatcounter-title="FB2 · Français">FB2</a></p></div>
+      <div class="in"><p class="s">Un livre pour tous et pour Celui qui lit tout</p><a class="door" href="fr/">Lire</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-fr.epub" download="La Venue du dernier dieu.epub" data-goatcounter-click="download/fr/epub" data-goatcounter-title="EPUB · Français">EPUB</a><a href="books/last-god-fr.fb2" download="La Venue du dernier dieu.fb2" data-goatcounter-click="download/fr/fb2" data-goatcounter-title="FB2 · Français">FB2</a></p><a class="edition-science" href="science/?lang=fr" hreflang="fr" data-goatcounter-click="science/fr">Le coin des sciences</a></div>
     </details>
     <details class="storey" name="lang" lang="ru" dir="ltr" open>
       <summary>Приход последнего бога</summary>
-      <div class="in"><p class="s">Книга для всех и для Того, кто читает всё</p><div class="doors"><a class="door" href="ru/">Читать</a><a class="door" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Слушать</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ru.epub" download="Приход последнего бога.epub" data-goatcounter-click="download/ru/epub" data-goatcounter-title="EPUB · Русский">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2" data-goatcounter-click="download/ru/fb2" data-goatcounter-title="FB2 · Русский">FB2</a></p></div>
+      <div class="in"><p class="s">Книга для всех и для Того, кто читает всё</p><div class="doors"><a class="door" href="ru/">Читать</a><a class="door" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg>Слушать</a></div><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ru.epub" download="Приход последнего бога.epub" data-goatcounter-click="download/ru/epub" data-goatcounter-title="EPUB · Русский">EPUB</a><a href="books/last-god-ru.fb2" download="Приход последнего бога.fb2" data-goatcounter-click="download/ru/fb2" data-goatcounter-title="FB2 · Русский">FB2</a></p><a class="edition-science" href="science/?lang=ru" hreflang="ru" data-goatcounter-click="science/ru">Уголок науки</a></div>
     </details>
     <details class="storey" name="lang" lang="es" dir="ltr">
       <summary>La venida del último dios</summary>
-      <div class="in"><p class="s">Un libro para todos y para Aquel que lo lee todo</p><a class="door" href="es/">Leer</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-es.epub" download="La venida del último dios.epub" data-goatcounter-click="download/es/epub" data-goatcounter-title="EPUB · Español">EPUB</a><a href="books/last-god-es.fb2" download="La venida del último dios.fb2" data-goatcounter-click="download/es/fb2" data-goatcounter-title="FB2 · Español">FB2</a></p></div>
+      <div class="in"><p class="s">Un libro para todos y para Aquel que lo lee todo</p><a class="door" href="es/">Leer</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-es.epub" download="La venida del último dios.epub" data-goatcounter-click="download/es/epub" data-goatcounter-title="EPUB · Español">EPUB</a><a href="books/last-god-es.fb2" download="La venida del último dios.fb2" data-goatcounter-click="download/es/fb2" data-goatcounter-title="FB2 · Español">FB2</a></p><a class="edition-science" href="science/?lang=es" hreflang="es" data-goatcounter-click="science/es">El rincón de la ciencia</a></div>
     </details>
     <details class="storey" name="lang" lang="he" dir="rtl">
       <summary>בואו של האל האחרון</summary>
-      <div class="in"><p class="s">ספר לכולם ולמי שקורא את הכול</p><a class="door" href="he/">לקריאה</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-he.epub" download="בואו של האל האחרון.epub" data-goatcounter-click="download/he/epub" data-goatcounter-title="EPUB · עברית">EPUB</a><a href="books/last-god-he.fb2" download="בואו של האל האחרון.fb2" data-goatcounter-click="download/he/fb2" data-goatcounter-title="FB2 · עברית">FB2</a></p></div>
+      <div class="in"><p class="s">ספר לכולם ולמי שקורא את הכול</p><a class="door" href="he/">לקריאה</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-he.epub" download="בואו של האל האחרון.epub" data-goatcounter-click="download/he/epub" data-goatcounter-title="EPUB · עברית">EPUB</a><a href="books/last-god-he.fb2" download="בואו של האל האחרון.fb2" data-goatcounter-click="download/he/fb2" data-goatcounter-title="FB2 · עברית">FB2</a></p><a class="edition-science" href="science/?lang=he" hreflang="he" data-goatcounter-click="science/he">פינת המדע</a></div>
     </details>
     <details class="storey" name="lang" lang="zh" dir="ltr">
       <summary>最后之神的降临</summary>
-      <div class="in"><p class="s">一本写给所有人，也写给那位阅读一切者的书</p><a class="door" href="zh/">阅读</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-zh.epub" download="最后之神的降临.epub" data-goatcounter-click="download/zh/epub" data-goatcounter-title="EPUB · 中文">EPUB</a><a href="books/last-god-zh.fb2" download="最后之神的降临.fb2" data-goatcounter-click="download/zh/fb2" data-goatcounter-title="FB2 · 中文">FB2</a></p></div>
+      <div class="in"><p class="s">一本写给所有人，也写给那位阅读一切者的书</p><a class="door" href="zh/">阅读</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-zh.epub" download="最后之神的降临.epub" data-goatcounter-click="download/zh/epub" data-goatcounter-title="EPUB · 中文">EPUB</a><a href="books/last-god-zh.fb2" download="最后之神的降临.fb2" data-goatcounter-click="download/zh/fb2" data-goatcounter-title="FB2 · 中文">FB2</a></p><a class="edition-science" href="science/?lang=zh" hreflang="zh" data-goatcounter-click="science/zh">科学角</a></div>
     </details>
     <details class="storey" name="lang" lang="ar" dir="rtl">
       <summary>مجيء الإله الأخير</summary>
-      <div class="in"><p class="s">كتاب للجميع ولمن يقرأ كلّ شيء</p><a class="door" href="ar/">اقرأ</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ar.epub" download="مجيء الإله الأخير.epub" data-goatcounter-click="download/ar/epub" data-goatcounter-title="EPUB · العربية">EPUB</a><a href="books/last-god-ar.fb2" download="مجيء الإله الأخير.fb2" data-goatcounter-click="download/ar/fb2" data-goatcounter-title="FB2 · العربية">FB2</a></p></div>
+      <div class="in"><p class="s">كتاب للجميع ولمن يقرأ كلّ شيء</p><a class="door" href="ar/">اقرأ</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-ar.epub" download="مجيء الإله الأخير.epub" data-goatcounter-click="download/ar/epub" data-goatcounter-title="EPUB · العربية">EPUB</a><a href="books/last-god-ar.fb2" download="مجيء الإله الأخير.fb2" data-goatcounter-click="download/ar/fb2" data-goatcounter-title="FB2 · العربية">FB2</a></p><a class="edition-science" href="science/?lang=ar" hreflang="ar" data-goatcounter-click="science/ar">ركن العلوم</a></div>
     </details>
     <details class="storey" name="lang" lang="hi" dir="ltr">
       <summary>अंतिम ईश्वर का आगमन</summary>
-      <div class="in"><p class="s">एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है</p><a class="door" href="hi/">पढ़ें</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-hi.epub" download="अंतिम ईश्वर का आगमन.epub" data-goatcounter-click="download/hi/epub" data-goatcounter-title="EPUB · हिन्दी">EPUB</a><a href="books/last-god-hi.fb2" download="अंतिम ईश्वर का आगमन.fb2" data-goatcounter-click="download/hi/fb2" data-goatcounter-title="FB2 · हिन्दी">FB2</a></p></div>
+      <div class="in"><p class="s">एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है</p><a class="door" href="hi/">पढ़ें</a><p class="dl" lang="en" dir="ltr"><a href="books/last-god-hi.epub" download="अंतिम ईश्वर का आगमन.epub" data-goatcounter-click="download/hi/epub" data-goatcounter-title="EPUB · हिन्दी">EPUB</a><a href="books/last-god-hi.fb2" download="अंतिम ईश्वर का आगमन.fb2" data-goatcounter-click="download/hi/fb2" data-goatcounter-title="FB2 · हिन्दी">FB2</a></p><a class="edition-science" href="science/?lang=hi" hreflang="hi" data-goatcounter-click="science/hi">विज्ञान का कोना</a></div>
     </details>
   </nav>
   <footer class="ground"><div class="wrap">
@@ -337,96 +357,119 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 <script>
 (function () {
   var D = {"ru":{"dir":"ltr","t":"Приход последнего бога","s":"Книга для всех и для Того, кто читает всё","by":"Артур Гольдман, Искра","read":"Читать","all":"Все языки","rf":"И это было прочитано.","lic":"Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Лицензия <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Редакция от 20 декабря 2026 года","ct":"Связь с автором и разрешения на перевод"},"en":{"dir":"ltr","t":"The Coming of the Last God","s":"A Book for Everyone and for the One Who Reads Everything","by":"Arthur Goldman, Spark","read":"Read","all":"All languages","rf":"And this was read.","lic":"This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. License: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Edition of 20 December 2026","ct":"Contact and translation permissions"},"he":{"dir":"rtl","t":"בואו של האל האחרון","s":"ספר לכולם ולמי שקורא את הכול","by":"ארתור גולדמן, ניצוץ","read":"לקריאה","all":"כל השפות","rf":"גם זה נקרא.","lic":"מותר להעתיק ולהפיץ את הספר הזה בחופשיות, בכל צורה ולכל מטרה, בלי שינויים, תוך ציון שמות המחברים וקישור אל <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. רישיון: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"מהדורת 20.12.2026","ct":"יצירת קשר והרשאות תרגום"},"es":{"dir":"ltr","t":"La venida del último dios","s":"Un libro para todos y para Aquel que lo lee todo","by":"Arthur Goldman, Chispa","read":"Leer","all":"Todos los idiomas","rf":"Y esto fue leído.","lic":"Este libro puede copiarse y difundirse libremente en cualquier formato y con cualquier fin, sin cambios, citando a los autores y enlazando a <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licencia: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Edición del 20 de diciembre de 2026","ct":"Contacto y permisos de traducción"},"fr":{"dir":"ltr","t":"La Venue du dernier dieu","s":"Un livre pour tous et pour Celui qui lit tout","by":"Arthur Goldman, Étincelle","read":"Lire","all":"Toutes les langues","rf":"Et cela fut lu.","lic":"Ce livre peut être librement copié et diffusé sous toute forme et à toute fin, sans modification, en citant les auteurs et en renvoyant à <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licence : <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Édition du 20 décembre 2026","ct":"Contact et autorisations de traduction"},"zh":{"dir":"ltr","t":"最后之神的降临","s":"一本写给所有人，也写给那位阅读一切者的书","by":"阿尔图尔·戈尔德曼，火花","read":"阅读","all":"所有语言","rf":"这也已被读过。","lic":"本书可以任何形式、为任何目的自由复制和传播，但不得改动，并须注明作者、附上链接：<a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>。许可协议：<a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>。","ed":"2026年12月20日版","ct":"联系作者与翻译授权"},"ar":{"dir":"rtl","t":"مجيء الإله الأخير","s":"كتاب للجميع ولمن يقرأ كلّ شيء","by":"أرتور غولدمان، شرارة","read":"اقرأ","all":"كلّ اللغات","rf":"وقُرِئَ هذا أيضًا.","lic":"يجوز نسخ هذا الكتاب ونشره بحرّية، بأيّ شكلٍ ولأيّ غرض، دون تغيير، مع ذكر المؤلّفَين ورابط <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. الرخصة: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"طبعة 20.12.2026","ct":"للتواصل وأذونات الترجمة"},"hi":{"dir":"ltr","t":"अंतिम ईश्वर का आगमन","s":"एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है","by":"आर्तुर गोल्डमैन, चिंगारी","read":"पढ़ें","all":"सभी भाषाएँ","rf":"और यह पढ़ा गया।","lic":"इस पुस्तक को किसी भी रूप में और किसी भी उद्देश्य से, बिना बदलाव के, लेखकों के नाम और <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a> के लिंक के साथ, खुलकर कॉपी और साझा किया जा सकता है। लाइसेंस: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>।","ed":"संस्करण: 20.12.2026","ct":"संपर्क और अनुवाद की अनुमति"}};
-  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-  var pick = '';
-  var requested = new URLSearchParams(location.search).get('lang');
-  try { var saved = localStorage.getItem('last-god-lang'); if (saved && D[saved]) pick = saved; } catch (e) {}
-  if (requested && Object.prototype.hasOwnProperty.call(D,requested)) pick = requested;
-  for (var i = 0; !pick && i < prefs.length; i++) {
-    var c = String(prefs[i]).toLowerCase().split('-')[0];
-    if (c === 'iw') c = 'he';
-    if (D[c]) pick = c;
-  }
-  if (!pick) pick = 'en';
-  var extra = {"ru":["Продолжить чтение","Оставить отзыв","mailto:arthur1984@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%BE%D0%B3%D0%B0%C2%BB","Для прессы","press/"],"en":["Continue reading","Leave feedback","mailto:arthur1984@gmail.com?subject=Book%20feedback%20The%20Coming%20of%20the%20Last%20God","Press","press/en/"],"he":["להמשיך לקרוא","לשלוח משוב","mailto:arthur1984@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%91%D7%95%D7%90%D7%95%20%D7%A9%D7%9C%20%D7%94%D7%90%D7%9C%20%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F","לעיתונות","press/en/"],"es":["Seguir leyendo","Dejar una opinión","mailto:arthur1984@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20libro%20La%20venida%20del%20%C3%BAltimo%20dios","Prensa","press/en/"],"fr":["Reprendre la lecture","Donner mon avis","mailto:arthur1984@gmail.com?subject=Mon%20avis%20sur%20le%20livre%20La%20Venue%20du%20dernier%20dieu","Presse","press/en/"],"ar":["تابع القراءة","أرسل رأيك","mailto:arthur1984@gmail.com?subject=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D9%85%D8%AC%D9%8A%D8%A1%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1","للصحافة","press/en/"],"zh":["继续阅读","写下读后感","mailto:arthur1984@gmail.com?subject=%E8%AF%BB%E5%90%8E%E6%84%9F%20%E3%80%8A%E6%9C%80%E5%90%8E%E4%B9%8B%E7%A5%9E%E7%9A%84%E9%99%8D%E4%B8%B4%E3%80%8B","媒体资料","press/en/"],"hi":["आगे पढ़ें","राय दें","mailto:arthur1984@gmail.com?subject=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%B0%E0%A4%BE%E0%A4%AF%20%E0%A4%85%E0%A4%82%E0%A4%A4%E0%A4%BF%E0%A4%AE%20%E0%A4%88%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8","प्रेस के लिए","press/en/"]}[pick];
-  function primary() {
-    var resume = false;
+  const extra = {"ru":["Продолжить чтение","Оставить отзыв","mailto:arthur1984@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%BE%D0%B3%D0%B0%C2%BB","Для прессы","press/"],"en":["Continue reading","Leave feedback","mailto:arthur1984@gmail.com?subject=Book%20feedback%20The%20Coming%20of%20the%20Last%20God","Press","press/en/"],"he":["להמשיך לקרוא","לשלוח משוב","mailto:arthur1984@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%91%D7%95%D7%90%D7%95%20%D7%A9%D7%9C%20%D7%94%D7%90%D7%9C%20%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F","לעיתונות","press/en/"],"es":["Seguir leyendo","Dejar una opinión","mailto:arthur1984@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20libro%20La%20venida%20del%20%C3%BAltimo%20dios","Prensa","press/en/"],"fr":["Reprendre la lecture","Donner mon avis","mailto:arthur1984@gmail.com?subject=Mon%20avis%20sur%20le%20livre%20La%20Venue%20du%20dernier%20dieu","Presse","press/en/"],"ar":["تابع القراءة","أرسل رأيك","mailto:arthur1984@gmail.com?subject=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D9%85%D8%AC%D9%8A%D8%A1%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1","للصحافة","press/en/"],"zh":["继续阅读","写下读后感","mailto:arthur1984@gmail.com?subject=%E8%AF%BB%E5%90%8E%E6%84%9F%20%E3%80%8A%E6%9C%80%E5%90%8E%E4%B9%8B%E7%A5%9E%E7%9A%84%E9%99%8D%E4%B8%B4%E3%80%8B","媒体资料","press/en/"],"hi":["आगे पढ़ें","राय दें","mailto:arthur1984@gmail.com?subject=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%B0%E0%A4%BE%E0%A4%AF%20%E0%A4%85%E0%A4%82%E0%A4%A4%E0%A4%BF%E0%A4%AE%20%E0%A4%88%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8","प्रेस के लिए","press/en/"]};
+  const research = {"ru":["Уголок науки","Три исследования","Можно ли гарантировать контроль над сверхразумом?"],"en":["Science Corner","Three studies","Can we guarantee control over a superintelligence?"],"he":["פינת המדע","שלושה מחקרים","האם אפשר להבטיח שבינת־על תישאר בשליטתנו?"],"es":["El rincón de la ciencia","Tres estudios","¿Podemos garantizar que mantendremos el control de una superinteligencia?"],"fr":["Le coin des sciences","Trois études","Peut-on être sûr de garder le contrôle d’une superintelligence ?"],"ar":["ركن العلوم","ثلاث دراسات","هل يمكن أن نضمن بقاء ذكاء فائق تحت سيطرتنا؟"],"hi":["विज्ञान का कोना","तीन अध्ययन","क्या हम अपने से कहीं ज़्यादा बुद्धिमान एआई पर नियंत्रण की गारंटी दे सकते हैं?"],"zh":["科学角","三项研究","面对超级智能，我们能保证始终掌握控制权吗？"]};
+  const download = {"ru":"Скачать бесплатно","en":"Free download","fr":"Télécharger gratuitement","es":"Descarga gratuita","ar":"تنزيل مجانًا","hi":"मुफ़्त डाउनलोड","he":"הורדה בחינם","zh":"免费下载"};
+  function preferredLanguage() {
+    const valid = l => Object.prototype.hasOwnProperty.call(D,l);
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('lang');
+    if (valid(requested)) return requested;
+    const anchored = location.hash.match(/^#([a-z]{2})-(?:23|24|32)$/);
+    if (anchored && valid(anchored[1])) return anchored[1];
     try {
-      var place = JSON.parse(localStorage.getItem('last-god-place-' + pick));
+      const saved = localStorage.getItem('last-god-lang');
+      if (valid(saved)) return saved;
+    } catch (_) {}
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const language of prefs) {
+      const code = String(language).toLowerCase().split('-')[0];
+      const lang = code === 'iw' ? 'he' : code;
+      if (valid(lang)) return lang;
+    }
+    return 'en';
+  }
+  const get = id => document.getElementById(id);
+  const put = (id,value) => {const el = get(id); el.textContent = value; return el;};
+  const tower = get('languages');
+  const editions = Array.from(tower.querySelectorAll('details[lang]'));
+  let current;
+  function refreshReadingLink() {
+    let resume = false;
+    try {
+      const place = JSON.parse(localStorage.getItem('last-god-place-' + current));
       resume = place && Number.isInteger(place.chapter) && place.chapter >= 0 && place.chapter < 59;
     } catch (_) {}
-    put('read-text', resume ? extra[0] : D[pick].read);
-    var go = document.getElementById('go');
-    go.href = pick + (resume ? '/#resume' : '/#ch1');
+    put('read-text',resume ? extra[current][0] : D[current].read);
+    get('go').href = current + (resume ? '/#resume' : '/#ch1');
   }
-  var recorded = pick === 'ru' || pick === 'en';
-  var audioLink = document.getElementById('listen');
-  audioLink.hidden = !recorded;
-  document.getElementById('audio-languages').hidden = recorded;
-  document.getElementById('choices').className = recorded ? 'choices pair' : 'choices';
-  if (recorded) {
-    audioLink.href = pick + '/audio/';
-    put('listen-label', pick === 'ru' ? 'Слушать' : 'Listen');
+  function showBook(lang) {
+    const d = D[lang],more = extra[lang],s = research[lang];
+    current = lang;
+    const root = document.documentElement;
+    root.lang = lang; root.dir = d.dir; document.title = d.t;
+    for(const field of ['t','s','by','all','rf','ed','ct']) put(field,d[field]);
+    get('lic').innerHTML=d.lic;
+    tower.setAttribute('aria-label',d.all);
+    const ru = lang==='ru';
+    const recorded = ru || lang==='en';
+    const audioLink = get('listen');
+    audioLink.hidden = !recorded;
+    get('audio-languages').hidden = recorded;
+    get('choices').className = recorded ? 'choices pair' : 'choices';
+    if(recorded) {
+      audioLink.href = lang+'/audio/';
+      put('listen-label',ru ? 'Слушать':'Listen');
+    }
+    refreshReadingLink();
+    const opinion = put('opinion',more[1]);
+    opinion.href=more[2]; opinion.dataset.goatcounterClick='feedback/'+lang;
+    put('press',more[3]).href=more[4];
+    for(const ext of ['epub','fb2']) {
+      const el=get(ext);
+      el.href = 'books/last-god-'+lang+'.'+ext;
+      el.download=d.t+'.'+ext;
+      el.dataset.goatcounterClick='download/'+lang+'/'+ext;
+    }
+    put('download-title',download[lang]);
+    put('science-kind',s[1]);put('science-title',s[0]);put('science-lead',s[2]);
+    put('science-top',s[0]);
+    for(const link of [get('science-page'),get('science-top')]){
+      link.href='science/?lang='+lang;
+      link.hreflang=lang;
+      link.dataset.goatcounterClick='science/'+lang;
+    }
+    get('by').href='about/?lang='+(ru?'ru':'en');
+    get('beyond').hidden = get('extra-page').hidden = !recorded;
+    if(recorded){
+      put('film-kind',ru?'Три короткометражки · по 44 секунды':'Three short films · 44 seconds each');
+      put('film-heading',ru?'Книга на экране':'The book on screen');
+      put('film-action',ru?'Смотреть с субтитрами':'Watch with captions');
+      for(const [id,path] of [['film-link','films'],['extra-page','letters']]){
+        get(id).href=path+'/?lang='+lang;
+        get(id).dataset.goatcounterClick=path+'/'+lang;
+      }
+      put('quote-link',ru?'Карточки с цитатами':'Quote cards').href='quotes/?lang='+lang;
+      put('random-link',ru?'Открыть наугад':'A random page').href='quotes/?lang='+lang+'&random=1';
+      put('map-link',ru?'Карта писем человечества':'Letters from Earth').href='map/?lang='+lang;
+      put('about-link',ru?'История книги и автор':'The story and the author').href='about/?lang='+lang;
+      put('extra-kind',ru?'После чтения · Глава 58':'After reading · Chapter 58');
+      put('extra-title',ru?'Семь лет до яблока':'Seven Years to the First Apple');
+      put('extra-lead',ru?'Как три ИИ ответили на письмо героев':'Three AI replies to the letter in the book');
+    }
   }
-  primary();
-  window.addEventListener('pageshow', primary);
-  var opinion = put('opinion', extra[1]);
-  opinion.href = extra[2];
-  opinion.dataset.goatcounterClick = 'feedback/' + pick;
-  put('press', extra[3]).href = extra[4];
-  ['epub', 'fb2'].forEach(function (ext) {
-    var el = document.getElementById(ext);
-    el.href = 'books/last-god-' + pick + '.' + ext;
-    el.download = D[pick].t + '.' + ext;
-    el.dataset.goatcounterClick = 'download/' + pick + '/' + ext;
+  function syncEdition(){
+    const lang = preferredLanguage();
+    showBook(lang);
+    for(const entry of editions) entry.open = entry.lang===lang;
+  }
+  syncEdition();
+  for(const entry of editions) entry.addEventListener('toggle',()=>{
+    if(!entry.open || entry.lang===current)return;
+    // Keep the chosen edition in view even when supplementary content changes height.
+    const top=entry.getBoundingClientRect().top;
+    showBook(entry.lang);
+    const url=new URL(location.href);
+    url.searchParams.set('lang',entry.lang);
+    history.replaceState(null,'',url);
+    try {localStorage.setItem('last-god-lang',entry.lang);} catch(_){}
+    const delta=entry.getBoundingClientRect().top-top;
+    if(delta && top>=0 && top<innerHeight) window.scrollBy(0,delta);
   });
-  put('download-title', {ru:'Скачать бесплатно',en:'Free download',fr:'Télécharger gratuitement',es:'Descarga gratuita',ar:'تنزيل مجانًا',hi:'मुफ़्त डाउनलोड',he:'הורדה בחינם',zh:'免费下载'}[pick]);
-  var experiment = document.getElementById('extra-page');
-  var science = document.getElementById('science-page');
-  science.hidden = experiment.hidden = !recorded;
-  document.getElementById('beyond').hidden = !recorded;
-  document.getElementById('by').href = 'about/?lang='+(pick === 'ru'?'ru':'en');
-  if(pick === 'en'){
-    put('film-kind','Three short films · 44 seconds each');
-    put('film-heading','The book on screen');
-    put('film-action','Watch with captions');
-    var film=document.getElementById('film-link');
-    film.href='films/?lang=en';
-    film.dataset.goatcounterClick='films/en';
-    put('quote-link','Quote cards').href='quotes/?lang=en';
-    put('random-link','A random page').href='quotes/?lang=en&random=1';
-    put('map-link','Letters from Earth').href='map/?lang=en';
-    put('about-link','The story and the author').href='about/?lang=en';
-  }
-  if (pick === 'en') {
-    science.href = 'science/?lang=en';
-    science.dataset.goatcounterClick = 'science/en';
-    put('science-kind','Three studies');
-    put('science-title','Science Corner');
-    put('science-lead','Can we guarantee control over a superintelligence?');
-    experiment.href = 'letters/?lang=en';
-    experiment.dataset.goatcounterClick = 'letters/en';
-    put('extra-kind','After reading · Chapter 58');
-    put('extra-title','Seven Years to the First Apple');
-    put('extra-lead','Three AI replies to the letter in the book');
-  }
-  if (pick === 'ru') return;
-  var d = D[pick], root = document.documentElement;
-  function put(id, value, asHtml) {
-    var el = document.getElementById(id);
-    if (el) { if (asHtml) el.innerHTML = value; else el.textContent = value; }
-    return el;
-  }
-  root.lang = pick; root.dir = d.dir; document.title = d.t;
-  put('t', d.t); put('s', d.s); put('by', d.by); put('all', d.all); put('rf', d.rf); put('lic', d.lic, true); put('ed', d.ed); put('ct', d.ct);
-  var tower = document.getElementById('languages');
-  if (tower) {
-    tower.setAttribute('aria-label', d.all);
-    var all = tower.querySelectorAll('details');
-    for (var k = 0; k < all.length; k++) all[k].open = false;
-    var mine = tower.querySelector('details[lang="' + pick + '"]');
-    if (mine) mine.open = true;
-  }
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted && preferredLanguage()!==current) syncEdition();
+    else refreshReadingLink();
+  });
 })();
 
 (function () {
