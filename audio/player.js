@@ -1,13 +1,14 @@
 (() => {
   'use strict';
-  const lang = document.documentElement.lang;
-  const t = (ru, en) => lang === 'ru' ? ru : en;
+  // Audio URLs and playback bookmarks follow the recording, not the interface.
+  const {voice,lang,t,apply,setChapter} = window.BookAudio;
   const $ = id => document.getElementById(id);
   const audio = document.querySelector('audio');
   const list = Array.from(document.querySelectorAll('.chapter'));
   const seek = $('seek'), speed = $('speed'), advance = $('advance');
-  const base = '../../audio/' + lang + '/';
-  const key = 'last-god-audio-' + lang;
+  const base = '../../audio/' + voice + '/';
+  const key = 'last-god-audio-' + voice;
+  apply(list);
   const title = i => list[i].querySelector('.name').textContent;
   const chapter = () => {
     const m = /^#ch([1-9]\d?)$/.exec(location.hash);
@@ -21,7 +22,6 @@
   let sequence = 0;
   try {
     saved = JSON.parse(localStorage.getItem(key)) || {};
-    localStorage.setItem('last-god-lang',lang);
   } catch (_) {}
   if (Array.from(speed.options).some(o => +o.value === saved.rate)) speed.value = saved.rate;
   advance.checked = saved.advance !== false;
@@ -55,11 +55,11 @@
   function state() {
     const running = !audio.paused && !audio.ended;
     $('play').classList.toggle('playing',running);
-    $('play').setAttribute('aria-label',running ? t('Пауза','Pause') : t('Слушать','Play'));
+    $('play').setAttribute('aria-label',running ? t.pause : t.play);
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = running ? 'playing' : 'paused';
   }
   function fail() {
-    $('status').textContent = t('Не удалось воспроизвести главу. Нажмите «Слушать» ещё раз или скачайте её.','Unable to play this chapter. Press Play to retry or download the chapter.');
+    $('status').textContent = t.fail;
     state();
   }
   async function play() {
@@ -69,7 +69,7 @@
     try { await audio.play(); }
     catch (e) {
       if (turn !== sequence || e.name === 'AbortError') return;
-      if (e.name === 'NotAllowedError') $('status').textContent = t('Нажмите «Слушать», чтобы продолжить.','Press Play to continue.');
+      if (e.name === 'NotAllowedError') $('status').textContent = t.resume;
       else fail();
     }
   }
@@ -87,9 +87,7 @@
     row.classList.add('selected');
     el.setAttribute('aria-current','true');
     $('current').textContent = title(i);
-    $('now').textContent = t('Глава ','Chapter ') + (i+1) + ' / ' + list.length;
-    $('read').href = '../#ch' + (i+1);
-    $('alt').hash = 'ch' + (i+1);
+    setChapter(i+1,list.length);
     $('single').href = el.href;
     $('single').download = row.querySelector('.get').download;
     $('prev').disabled = !i;
@@ -190,7 +188,7 @@
     whole.hidden = true;
     job.hidden = false;
     meter.value = 0;
-    notice.textContent = t('Подготовка книги…','Preparing book…');
+    notice.textContent = t.preparing;
     let loaded = 0;
     try {
       const response = await fetch(base+'manifest.json',{signal:ctrl.signal});
@@ -207,7 +205,7 @@
             if (data.size !== part.size) throw Error('size');
             loaded += data.size;
             meter.value = Math.floor(loaded * 100 / total);
-            notice.textContent = t('Загрузка книги','Downloading book') + ' · ' + meter.value + '%';
+            notice.textContent = t.loading + ' · ' + meter.value + '%';
             return data;
           } catch (e) {
             if (ctrl.signal.aborted || attempt >= 2) throw e;
@@ -232,12 +230,12 @@
       ready.download = m.file;
       ready.href = URL.createObjectURL(result);
       ready.hidden = false;
-      notice.textContent = t('Книга готова. Если скачивание не началось, нажмите на ссылку.','Your book is ready. If the download did not start, use the link below.');
-      ready.textContent = t('Сохранить книгу','Save audiobook') + ' · M4B';
+      notice.textContent = t.ready;
+      ready.textContent = t.save + ' · M4B';
       ready.click();
-      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'download/'+lang+'/m4b',title:m.title,event:true});
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'download/'+voice+'/m4b',title:m.title,event:true});
     } catch (e) {
-      notice.textContent = ctrl.signal.aborted ? '' : t('Не удалось загрузить книгу. Проверьте соединение и повторите попытку.','Download failed. Check your connection and try again.');
+      notice.textContent = ctrl.signal.aborted ? '' : t.error;
       ctrl.abort();
     } finally {
       transfer = null;

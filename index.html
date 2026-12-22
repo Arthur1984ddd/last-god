@@ -275,6 +275,12 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
  .topline svg{flex-shrink:0}
  .topline #science-top::before {inset-inline-start:0}
 }
+.audio-languages{flex-wrap:wrap;gap:0 .2rem}
+.audio-languages span{margin-inline-end:.2rem}
+.beyond,.more-pages a,#extra-page{overflow-wrap:anywhere}
+html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) :is(#extra-page,#film-link,.more-pages) :is(a,small,span,strong){font-family:system-ui,sans-serif;letter-spacing:normal;line-height:1.45}
+[dir="rtl"] :is(#extra-page,#science-page,#film-link) span::after{content:"  ←"}
+@media(max-width:360px){.more-pages{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -289,7 +295,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
       <a class="go" id="go" href="ru/#ch1"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></svg><span id="read-text">Читать</span></a>
       <a class="go" id="listen" href="ru/audio/"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><span id="listen-label">Слушать</span></a>
     </div>
-    <div class="audio-languages" id="audio-languages" dir="ltr" hidden><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><a href="ru/audio/" lang="ru" hreflang="ru" aria-label="Слушать на русском">Русский</a><a href="en/audio/" lang="en" hreflang="en" aria-label="Listen in English">English</a></div>
+    <div class="audio-languages" id="audio-languages" hidden><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z"/></svg><span id="voice-label"></span><a id="voice-ru" href="ru/audio/" hreflang="ru">Русский</a><a id="voice-en" href="en/audio/" hreflang="en">English</a></div>
     <div class="edition"><span class="download-title"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="download-title">Скачать бесплатно</span></span><span class="formats" dir="ltr" lang="en"><a id="epub" href="books/last-god-ru.epub" data-goatcounter-click="download/ru/epub" download="Приход последнего бога.epub">EPUB</a> <a id="fb2" href="books/last-god-ru.fb2" data-goatcounter-click="download/ru/fb2" download="Приход последнего бога.fb2">FB2</a></span></div></div>
   </header>
   <section class="beyond" id="beyond">
@@ -357,9 +363,10 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
 <script>
 (function () {
   var D = {"ru":{"dir":"ltr","t":"Приход последнего бога","s":"Книга для всех и для Того, кто читает всё","by":"Артур Гольдман, Искра","read":"Читать","all":"Все языки","rf":"И это было прочитано.","lic":"Эту книгу можно свободно копировать и распространять в любом виде и с любой целью, без изменений, с указанием авторов и ссылки на <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Лицензия <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Редакция от 20 декабря 2026 года","ct":"Связь с автором и разрешения на перевод"},"en":{"dir":"ltr","t":"The Coming of the Last God","s":"A Book for Everyone and for the One Who Reads Everything","by":"Arthur Goldman, Spark","read":"Read","all":"All languages","rf":"And this was read.","lic":"This book may be freely copied and shared in any form and for any purpose, unchanged, with credit to the authors and a link to <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. License: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Edition of 20 December 2026","ct":"Contact and translation permissions"},"he":{"dir":"rtl","t":"בואו של האל האחרון","s":"ספר לכולם ולמי שקורא את הכול","by":"ארתור גולדמן, ניצוץ","read":"לקריאה","all":"כל השפות","rf":"גם זה נקרא.","lic":"מותר להעתיק ולהפיץ את הספר הזה בחופשיות, בכל צורה ולכל מטרה, בלי שינויים, תוך ציון שמות המחברים וקישור אל <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. רישיון: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"מהדורת 20.12.2026","ct":"יצירת קשר והרשאות תרגום"},"es":{"dir":"ltr","t":"La venida del último dios","s":"Un libro para todos y para Aquel que lo lee todo","by":"Arthur Goldman, Chispa","read":"Leer","all":"Todos los idiomas","rf":"Y esto fue leído.","lic":"Este libro puede copiarse y difundirse libremente en cualquier formato y con cualquier fin, sin cambios, citando a los autores y enlazando a <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licencia: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Edición del 20 de diciembre de 2026","ct":"Contacto y permisos de traducción"},"fr":{"dir":"ltr","t":"La Venue du dernier dieu","s":"Un livre pour tous et pour Celui qui lit tout","by":"Arthur Goldman, Étincelle","read":"Lire","all":"Toutes les langues","rf":"Et cela fut lu.","lic":"Ce livre peut être librement copié et diffusé sous toute forme et à toute fin, sans modification, en citant les auteurs et en renvoyant à <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. Licence : <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"Édition du 20 décembre 2026","ct":"Contact et autorisations de traduction"},"zh":{"dir":"ltr","t":"最后之神的降临","s":"一本写给所有人，也写给那位阅读一切者的书","by":"阿尔图尔·戈尔德曼，火花","read":"阅读","all":"所有语言","rf":"这也已被读过。","lic":"本书可以任何形式、为任何目的自由复制和传播，但不得改动，并须注明作者、附上链接：<a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>。许可协议：<a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>。","ed":"2026年12月20日版","ct":"联系作者与翻译授权"},"ar":{"dir":"rtl","t":"مجيء الإله الأخير","s":"كتاب للجميع ولمن يقرأ كلّ شيء","by":"أرتور غولدمان، شرارة","read":"اقرأ","all":"كلّ اللغات","rf":"وقُرِئَ هذا أيضًا.","lic":"يجوز نسخ هذا الكتاب ونشره بحرّية، بأيّ شكلٍ ولأيّ غرض، دون تغيير، مع ذكر المؤلّفَين ورابط <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a>. الرخصة: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>.","ed":"طبعة 20.12.2026","ct":"للتواصل وأذونات الترجمة"},"hi":{"dir":"ltr","t":"अंतिम ईश्वर का आगमन","s":"एक पुस्तक — सबके लिए और उसके लिए जो सब कुछ पढ़ता है","by":"आर्तुर गोल्डमैन, चिंगारी","read":"पढ़ें","all":"सभी भाषाएँ","rf":"और यह पढ़ा गया।","lic":"इस पुस्तक को किसी भी रूप में और किसी भी उद्देश्य से, बिना बदलाव के, लेखकों के नाम और <a href=\"https://arthur1984ddd.github.io/last-god/\" lang=\"en\" dir=\"ltr\">arthur1984ddd.github.io/last-god<\/a> के लिंक के साथ, खुलकर कॉपी और साझा किया जा सकता है। लाइसेंस: <a href=\"https://creativecommons.org/licenses/by-nd/4.0/\" lang=\"en\" dir=\"ltr\">CC BY-ND 4.0<\/a>।","ed":"संस्करण: 20.12.2026","ct":"संपर्क और अनुवाद की अनुमति"}};
-  const extra = {"ru":["Продолжить чтение","Оставить отзыв","mailto:arthur1984@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%BE%D0%B3%D0%B0%C2%BB","Для прессы","press/"],"en":["Continue reading","Leave feedback","mailto:arthur1984@gmail.com?subject=Book%20feedback%20The%20Coming%20of%20the%20Last%20God","Press","press/en/"],"he":["להמשיך לקרוא","לשלוח משוב","mailto:arthur1984@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%91%D7%95%D7%90%D7%95%20%D7%A9%D7%9C%20%D7%94%D7%90%D7%9C%20%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F","לעיתונות","press/en/"],"es":["Seguir leyendo","Dejar una opinión","mailto:arthur1984@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20libro%20La%20venida%20del%20%C3%BAltimo%20dios","Prensa","press/en/"],"fr":["Reprendre la lecture","Donner mon avis","mailto:arthur1984@gmail.com?subject=Mon%20avis%20sur%20le%20livre%20La%20Venue%20du%20dernier%20dieu","Presse","press/en/"],"ar":["تابع القراءة","أرسل رأيك","mailto:arthur1984@gmail.com?subject=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D9%85%D8%AC%D9%8A%D8%A1%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1","للصحافة","press/en/"],"zh":["继续阅读","写下读后感","mailto:arthur1984@gmail.com?subject=%E8%AF%BB%E5%90%8E%E6%84%9F%20%E3%80%8A%E6%9C%80%E5%90%8E%E4%B9%8B%E7%A5%9E%E7%9A%84%E9%99%8D%E4%B8%B4%E3%80%8B","媒体资料","press/en/"],"hi":["आगे पढ़ें","राय दें","mailto:arthur1984@gmail.com?subject=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%B0%E0%A4%BE%E0%A4%AF%20%E0%A4%85%E0%A4%82%E0%A4%A4%E0%A4%BF%E0%A4%AE%20%E0%A4%88%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8","प्रेस के लिए","press/en/"]};
+  const extra = {"ru":["Продолжить чтение","Оставить отзыв","mailto:arthur1984@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%BE%D0%B3%D0%B0%C2%BB","Для прессы"],"en":["Continue reading","Leave feedback","mailto:arthur1984@gmail.com?subject=Book%20feedback%20The%20Coming%20of%20the%20Last%20God","Press"],"he":["להמשיך לקרוא","לשלוח משוב","mailto:arthur1984@gmail.com?subject=%D7%9E%D7%A9%D7%95%D7%91%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%91%D7%95%D7%90%D7%95%20%D7%A9%D7%9C%20%D7%94%D7%90%D7%9C%20%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F","לעיתונות"],"es":["Seguir leyendo","Dejar una opinión","mailto:arthur1984@gmail.com?subject=Opini%C3%B3n%20sobre%20el%20libro%20La%20venida%20del%20%C3%BAltimo%20dios","Prensa"],"fr":["Reprendre la lecture","Donner mon avis","mailto:arthur1984@gmail.com?subject=Mon%20avis%20sur%20le%20livre%20La%20Venue%20du%20dernier%20dieu","Presse"],"ar":["تابع القراءة","أرسل رأيك","mailto:arthur1984@gmail.com?subject=%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%20%D9%85%D8%AC%D9%8A%D8%A1%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1","للصحافة"],"zh":["继续阅读","写下读后感","mailto:arthur1984@gmail.com?subject=%E8%AF%BB%E5%90%8E%E6%84%9F%20%E3%80%8A%E6%9C%80%E5%90%8E%E4%B9%8B%E7%A5%9E%E7%9A%84%E9%99%8D%E4%B8%B4%E3%80%8B","媒体资料"],"hi":["आगे पढ़ें","राय दें","mailto:arthur1984@gmail.com?subject=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%B0%E0%A4%BE%E0%A4%AF%20%E0%A4%85%E0%A4%82%E0%A4%A4%E0%A4%BF%E0%A4%AE%20%E0%A4%88%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%20%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8","प्रेस के लिए"]};
   const research = {"ru":["Уголок науки","Три исследования","Можно ли гарантировать контроль над сверхразумом?"],"en":["Science Corner","Three studies","Can we guarantee control over a superintelligence?"],"he":["פינת המדע","שלושה מחקרים","האם אפשר להבטיח שבינת־על תישאר בשליטתנו?"],"es":["El rincón de la ciencia","Tres estudios","¿Podemos garantizar que mantendremos el control de una superinteligencia?"],"fr":["Le coin des sciences","Trois études","Peut-on être sûr de garder le contrôle d’une superintelligence ?"],"ar":["ركن العلوم","ثلاث دراسات","هل يمكن أن نضمن بقاء ذكاء فائق تحت سيطرتنا؟"],"hi":["विज्ञान का कोना","तीन अध्ययन","क्या हम अपने से कहीं ज़्यादा बुद्धिमान एआई पर नियंत्रण की गारंटी दे सकते हैं?"],"zh":["科学角","三项研究","面对超级智能，我们能保证始终掌握控制权吗？"]};
   const download = {"ru":"Скачать бесплатно","en":"Free download","fr":"Télécharger gratuitement","es":"Descarga gratuita","ar":"تنزيل مجانًا","hi":"मुफ़्त डाउनलोड","he":"הורדה בחינם","zh":"免费下载"};
+  const shelf = {"ru":["Три короткометражки · по 44 секунды","Книга на экране","Смотреть с субтитрами","Карточки с цитатами","Открыть наугад","Карта писем человечества","История книги и автор","После чтения · Глава 58","Семь лет до яблока","Как три ИИ ответили на письмо героев","Аудиокнига","Русский","Английский"],"en":["Three short films · 44 seconds each","The book on screen","Watch with captions","Quote cards","A random page","Letters from Earth","The story and the author","After reading · Chapter 58","Seven Years to the First Apple","Three AI replies to the letter in the book","Audiobook","Russian","English"],"he":["שלושה סרטים קצרים · 44 שניות כל אחד","הספר על המסך","לצפייה באנגלית או ברוסית","כרטיסי ציטוטים","עמוד אקראי","מפת מכתבי האנושות","על הספר ועל המחבר","אחרי הקריאה · פרק 58","שבע שנים עד התפוח הראשון","איך שלוש מערכות בינה מלאכותית השיבו למכתב של גיבורי הספר","ספר קולי","רוסית","אנגלית"],"es":["Tres cortometrajes de 44 segundos","El libro en pantalla","Ver en inglés o ruso","Tarjetas con citas","Una página al azar","Mapa de las cartas de la humanidad","El autor y la historia del libro","Después de leer · Capítulo 58","Siete años hasta la primera manzana","Cómo respondieron tres IA a la carta de los protagonistas","Audiolibro","Ruso","Inglés"],"fr":["Trois courts métrages de 44 secondes","Le livre à l’écran","Voir en anglais ou en russe","Citations en images","Une page au hasard","La carte des lettres de l’humanité","L’auteur et la genèse du livre","Après la lecture · Chapitre 58","Sept ans avant la première pomme","Comment trois IA ont répondu à la lettre des personnages","Livre audio","Russe","Anglais"],"ar":["ثلاثة أفلام قصيرة · 44 ثانية لكلّ فيلم","الكتاب على الشاشة","شاهد بالإنجليزية أو الروسية","بطاقات الاقتباسات","صفحة عشوائية","خريطة رسائل البشرية","قصّة الكتاب ومؤلّفه","بعد القراءة · الفصل 58","سبع سنوات حتى التفّاحة الأولى","كيف ردّت ثلاثة أنظمة ذكاء اصطناعي على رسالة أبطال الكتاب؟","الكتاب الصوتي","الروسية","الإنجليزية"],"hi":["तीन लघु फ़िल्में · हर फ़िल्म 44 सेकंड की","पर्दे पर किताब","अंग्रेज़ी या रूसी में देखें","उद्धरण कार्ड","कोई भी पन्ना खोलें","मानवता के पत्रों का नक्शा","लेखक और किताब की कहानी","पढ़ने के बाद · अध्याय 58","पहले सेब तक सात साल","किताब के पात्रों की चिट्ठी के जवाब में तीन एआई ने क्या लिखा?","ऑडियोबुक","रूसी","अंग्रेज़ी"],"zh":["三部短片 · 每部44秒","银幕上的故事","观看英语版或俄语版","摘录卡片","随手翻一页","人类来信地图","作者与创作缘起","读完之后 · 第58章","离第一个苹果还有七年","三个AI如何回复书中人物的来信？","有声书","俄语","英语"]};
   function preferredLanguage() {
     const valid = l => Object.prototype.hasOwnProperty.call(D,l);
     const params = new URLSearchParams(location.search);
@@ -381,6 +388,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
   }
   const get = id => document.getElementById(id);
   const put = (id,value) => {const el = get(id); el.textContent = value; return el;};
+  const summaries={"he":"מה תחשוב עלינו בינה מלאכותית חזקה אחרי שתקרא את כל מה שכתבנו? המשל הפילוסופי מאת ארתור גולדמן וניצוץ זמין לקריאה בחינם באתר ובפורמטים EPUB ו־FB2.","fr":"Que pensera de nous une intelligence artificielle forte ? Lisez gratuitement la parabole philosophique d’Arthur Goldman et d’Étincelle (web, EPUB, FB2).","ar":"كيف يرانا الذكاء الاصطناعي القوي بعد أن يقرأ كل ما كتبناه؟ اقرأ حكاية أرتور غولدمان وشرارة الفلسفية الرمزية مجانًا على الموقع أو حمّلها بصيغة EPUB أو FB2.","es":"¿Qué pensará de nosotros una inteligencia artificial fuerte? Lee gratis la parábola filosófica de Arthur Goldman y Chispa en línea, en EPUB o en FB2.","hi":"सशक्त कृत्रिम बुद्धिमत्ता हमारे बारे में क्या सोचेगी? आर्तुर गोल्डमैन और चिंगारी की दार्शनिक रूपक कथा मुफ़्त पढ़ें। EPUB या FB2 में डाउनलोड भी करें।","zh":"强人工智能读完人类写下的一切，会怎样看待我们？《最后之神的降临》是阿尔图尔·戈尔德曼与火花合著的哲理寓言。可免费在线阅读，也可下载 EPUB 或 FB2 版。","en":"What would strong artificial intelligence make of us? Read Arthur Goldman and Spark’s philosophical parable for free online or download it as EPUB or FB2.","ru":"Какими нас увидит сильный искусственный интеллект? Артур Гольдман и Искра написали об этом философскую притчу. Читайте бесплатно онлайн, в EPUB или FB2."};
   const tower = get('languages');
   const editions = Array.from(tower.querySelectorAll('details[lang]'));
   let current;
@@ -398,6 +406,17 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     current = lang;
     const root = document.documentElement;
     root.lang = lang; root.dir = d.dir; document.title = d.t;
+    const metadata = {
+      author:d.by, description:summaries[lang], 'og:title':d.t, 'twitter:title':d.t,
+      'og:description':summaries[lang], 'twitter:description':summaries[lang],
+      'og:image:alt':d.t+' · '+d.by, 'og:url':'https://arthur1984ddd.github.io/last-god/?lang='+lang,
+      'og:image':'https://arthur1984ddd.github.io/last-god/social/'+lang+'.jpg'
+    };
+    metadata['twitter:image']=metadata['og:image'];
+    for(const tag of document.head.querySelectorAll('meta')){
+      const key=tag.getAttribute('property')||tag.name;
+      if(Object.prototype.hasOwnProperty.call(metadata,key))tag.content=metadata[key];
+    }
     for(const field of ['t','s','by','all','rf','ed','ct']) put(field,d[field]);
     get('lic').innerHTML=d.lic;
     tower.setAttribute('aria-label',d.all);
@@ -414,7 +433,7 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
     refreshReadingLink();
     const opinion = put('opinion',more[1]);
     opinion.href=more[2]; opinion.dataset.goatcounterClick='feedback/'+lang;
-    put('press',more[3]).href=more[4];
+    put('press',more[3]).href='press/?lang='+lang;
     for(const ext of ['epub','fb2']) {
       const el=get(ext);
       el.href = 'books/last-god-'+lang+'.'+ext;
@@ -429,24 +448,18 @@ h1 { margin:0; font:var(--heavy) calc(clamp(2.3rem, 10.6vw, 4.6rem) * var(--scal
       link.hreflang=lang;
       link.dataset.goatcounterClick='science/'+lang;
     }
-    get('by').href='about/?lang='+(ru?'ru':'en');
-    get('beyond').hidden = get('extra-page').hidden = !recorded;
-    if(recorded){
-      put('film-kind',ru?'Три короткометражки · по 44 секунды':'Three short films · 44 seconds each');
-      put('film-heading',ru?'Книга на экране':'The book on screen');
-      put('film-action',ru?'Смотреть с субтитрами':'Watch with captions');
-      for(const [id,path] of [['film-link','films'],['extra-page','letters']]){
-        get(id).href=path+'/?lang='+lang;
-        get(id).dataset.goatcounterClick=path+'/'+lang;
-      }
-      put('quote-link',ru?'Карточки с цитатами':'Quote cards').href='quotes/?lang='+lang;
-      put('random-link',ru?'Открыть наугад':'A random page').href='quotes/?lang='+lang+'&random=1';
-      put('map-link',ru?'Карта писем человечества':'Letters from Earth').href='map/?lang='+lang;
-      put('about-link',ru?'История книги и автор':'The story and the author').href='about/?lang='+lang;
-      put('extra-kind',ru?'После чтения · Глава 58':'After reading · Chapter 58');
-      put('extra-title',ru?'Семь лет до яблока':'Seven Years to the First Apple');
-      put('extra-lead',ru?'Как три ИИ ответили на письмо героев':'Three AI replies to the letter in the book');
+    const labels=shelf[lang];
+    get('by').href='about/?lang='+lang;
+    const ids=['film-kind','film-heading','film-action','quote-link','random-link','map-link','about-link','extra-kind','extra-title','extra-lead','voice-label','voice-ru','voice-en'];
+    ids.forEach((id,i)=>put(id,labels[i]));
+    for(const [id,path] of [['film-link','films'],['extra-page','letters'],['quote-link','quotes'],['random-link','quotes'],['map-link','map'],['about-link','about']]){
+      const a=get(id);
+      a.href=path+'/?lang='+lang+(id==='random-link'?'&random=1':'');
+      a.hreflang=lang;
+      a.dataset.goatcounterClick=path+'/'+lang;
     }
+    for(const v of ['ru','en'])get('voice-'+v).href=v+'/audio/?lang='+lang;
+    try{localStorage.setItem('last-god-lang',lang);}catch(_){}
   }
   function syncEdition(){
     const lang = preferredLanguage();

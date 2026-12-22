@@ -184,3 +184,10 @@ footer.entry { padding-bottom: 4rem; }
   .contact { margin: .25rem 0 .75rem; }
   .contact a, .license, li a span { font-size: 10pt; }
 }
+
+[hidden]{display:none!important}
+.masthead nav{margin:0}
+html:is(:lang(he),:lang(ar),:lang(zh),:lang(hi)){--display:system-ui,sans-serif;--text:system-ui,sans-serif}
+html:is(:lang(he),:lang(ar),:lang(zh),:lang(hi)) .subtitle{font-style:normal;line-height:1.5}
+html[dir=rtl] .lead{text-align:start}
+@media(max-width:27rem){.masthead{gap:.6rem}.masthead .home{font-size:.94rem}}

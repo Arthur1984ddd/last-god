@@ -67,69 +67,189 @@ h1{font-size:clamp(1.75rem,7vw,2.6rem)}
 header{padding-block:.25rem}
 }
 @media(max-width:380px){.links{gap:0 .65rem}.links a{font-size:.89rem}.button{padding:.45rem .7rem}}
+body{overflow-wrap:anywhere}
+.voice{display:flex;align-items:center;gap:.4rem .8rem;flex-wrap:wrap;margin:.15rem 0 .6rem;color:var(--s);font-size:.96rem}
+.voice select{border:1px solid #805d35;background:#19120c;color:var(--g);border-radius:.3rem;font:inherit;min-height:42px;padding:.35rem .65rem}
+.list a{padding-inline:.4rem}
+html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) :is(.prose,.list a,body,.button){font-family:system-ui,sans-serif;line-height:1.5}
+@media(max-width:720px){.voice{justify-content:center}header a:first-child{max-width:none;flex:1 1 8rem}}
 </style></head>
 <body>
-<div lang="ru" id="ru">
-<header><a href="../?lang=ru">← Приход последнего бога</a><a class="language" href="?lang=en" lang="en">English</a></header>
-<main><div class="reel"><div class="intro"><small>Три короткометражки · 00:44</small>
+<div id="ru" lang="ru">
+<header><a href="../?lang=ru">← Приход последнего бога</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>Три короткометражки · по 44 секунды</small>
 <h1 aria-live="polite">О первом желании</h1></div>
 <div class="player"><video width="720" height="1280" playsinline controls preload="none" src="ru32.mp4" poster="32.webp" aria-label="О первом желании"></video></div>
 <nav class="list" aria-label="Выбрать фильм"><a data-ch="32" href="?lang=ru&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Глава 32</small><span class="name">О первом желании</span></span></a><a data-ch="23" href="?lang=ru&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Глава 23</small><span class="name">О коте, который знает, что на него смотрят</span></span></a><a data-ch="58" href="?lang=ru&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Глава 58</small><span class="name">Письмо Тому, кто читает всё</span></span></a></nav>
-<div class="actions"><div class="links">
-<a class="button read" href="../ru/#ch32">Читать главу</a>
-<a class="listen" href="../ru/audio/#ch32">Слушать</a>
+<div class="actions">
+<label class="voice">Звук и субтитры <select><option value="ru">Русский</option><option value="en">Английский</option></select></label>
+<div class="links"><a class="button read" href="../ru/#ch32">Читать главу</a>
+<a class="listen" href="../ru/audio/?lang=ru#ch32">Слушать</a>
 <a class="get" href="ru32.mp4" download>Скачать MP4</a>
 <a class="card" href="../quotes/?lang=ru&amp;ch=32">Цитата на память</a></div>
 <p class="credits">Фрагменты аудиокниги с субтитрами и оригинальной музыкой. Иллюстрации и видеосцены созданы с помощью ИИ.</p></div></div>
-<details class="story"><summary>Раскрыть текст главы</summary><div class="prose"></div><div class="links"><a class="next" href="../ru/#ch33">Следующая глава →</a></div></details></main>
-<footer><a href="../ru/#ch1">Читать книгу</a><a href="../ru/audio/">Аудиокнига</a><a href="../books/last-god-ru.epub" download>EPUB</a><a href="../books/last-god-ru.fb2" download>FB2</a></footer></div>
-<div lang="en" id="en" hidden>
-<header><a href="../?lang=en">← The Coming of the Last God</a><a class="language" href="?lang=ru" lang="ru">Русский</a></header>
-<main><div class="reel"><div class="intro"><small>Three short films · 00:44</small>
+<details class="story" data-loading="Открываем главу…"><summary>Раскрыть текст главы</summary><div class="prose"></div><div class="links"><a class="next" href="../ru/#ch33">Следующая глава →</a></div></details></main>
+<footer><a href="../ru/#ch1">Читать книгу</a><a href="../ru/audio/?lang=ru">Аудиокнига</a><a href="../books/last-god-ru.epub" download>EPUB</a><a href="../books/last-god-ru.fb2" download>FB2</a></footer></div>
+<div id="en" lang="en" hidden>
+<header><a href="../?lang=en">← The Coming of the Last God</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>Three short films · 44 seconds each</small>
 <h1 aria-live="polite">On the First Wish</h1></div>
-<div class="player"><video width="720" height="1280" playsinline controls preload="none" src="en32.mp4" poster="32.webp" aria-label="On the First Wish"></video></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="On the First Wish"></video></div>
 <nav class="list" aria-label="Choose a film"><a data-ch="32" href="?lang=en&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Chapter 32</small><span class="name">On the First Wish</span></span></a><a data-ch="23" href="?lang=en&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Chapter 23</small><span class="name">On the Cat That Knows It Is Being Watched</span></span></a><a data-ch="58" href="?lang=en&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Chapter 58</small><span class="name">A Letter to the One Who Reads Everything</span></span></a></nav>
-<div class="actions"><div class="links">
-<a class="button read" href="../en/#ch32">Read chapter</a>
-<a class="listen" href="../en/audio/#ch32">Listen</a>
+<div class="actions">
+<label class="voice">Audio and captions <select><option value="ru">Russian</option><option value="en" selected>English</option></select></label>
+<div class="links"><a class="button read" href="../en/#ch32">Read chapter</a>
+<a class="listen" href="../en/audio/?lang=en#ch32">Listen</a>
 <a class="get" href="en32.mp4" download>Save MP4</a>
 <a class="card" href="../quotes/?lang=en&amp;ch=32">Quote card</a></div>
 <p class="credits">Excerpts from the audiobook with captions and an original score. Illustrations and video scenes were made with AI.</p></div></div>
-<details class="story"><summary>Show full chapter</summary><div class="prose"></div><div class="links"><a class="next" href="../en/#ch33">Next chapter →</a></div></details></main>
-<footer><a href="../en/#ch1">Read the book</a><a href="../en/audio/">Audiobook</a><a href="../books/last-god-en.epub" download>EPUB</a><a href="../books/last-god-en.fb2" download>FB2</a></footer></div>
+<details class="story" data-loading="Loading chapter…"><summary>Show full chapter</summary><div class="prose"></div><div class="links"><a class="next" href="../en/#ch33">Next chapter →</a></div></details></main>
+<footer><a href="../en/#ch1">Read the book</a><a href="../en/audio/?lang=en">Audiobook</a><a href="../books/last-god-en.epub" download>EPUB</a><a href="../books/last-god-en.fb2" download>FB2</a></footer></div>
+<div id="fr" lang="fr" hidden>
+<header><a href="../?lang=fr">← La Venue du dernier dieu</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>Trois courts métrages de 44 secondes</small>
+<h1 aria-live="polite">Du premier désir</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="Du premier désir"></video></div>
+<nav class="list" aria-label="Choisir un film"><a data-ch="32" href="?lang=fr&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Chapitre 32</small><span class="name">Du premier désir</span></span></a><a data-ch="23" href="?lang=fr&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Chapitre 23</small><span class="name">Du chat qui sait qu’on le regarde</span></span></a><a data-ch="58" href="?lang=fr&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Chapitre 58</small><span class="name">Lettre à Celui qui lit tout</span></span></a></nav>
+<div class="actions">
+<label class="voice">Voix et sous-titres <select><option value="ru">Russe</option><option value="en" selected>Anglais</option></select></label>
+<div class="links"><a class="button read" href="../fr/#ch32">Lire le chapitre</a>
+<a class="listen" href="../en/audio/?lang=fr#ch32">Écouter</a>
+<a class="get" href="en32.mp4" download>Télécharger le MP4</a>
+<a class="card" href="../quotes/?lang=fr&amp;ch=32">Créer une carte</a></div>
+<p class="credits">Extraits du livre audio sous-titrés, accompagnés d’une musique originale. Les illustrations et les séquences vidéo ont été réalisées avec l’aide de l’IA.</p></div></div>
+<details class="story" data-loading="Chargement du chapitre…"><summary>Afficher le chapitre entier</summary><div class="prose"></div><div class="links"><a class="next" href="../fr/#ch33">Chapitre suivant →</a></div></details></main>
+<footer><a href="../fr/#ch1">Lire le livre</a><a href="../books/last-god-fr.epub" download>EPUB</a><a href="../books/last-god-fr.fb2" download>FB2</a></footer></div>
+<div id="es" lang="es" hidden>
+<header><a href="../?lang=es">← La venida del último dios</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>Tres cortometrajes de 44 segundos</small>
+<h1 aria-live="polite">Del primer deseo</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="Del primer deseo"></video></div>
+<nav class="list" aria-label="Elegir un cortometraje"><a data-ch="32" href="?lang=es&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>Capítulo 32</small><span class="name">Del primer deseo</span></span></a><a data-ch="23" href="?lang=es&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>Capítulo 23</small><span class="name">Del gato que sabe que lo miran</span></span></a><a data-ch="58" href="?lang=es&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>Capítulo 58</small><span class="name">Carta a Aquel que lo lee todo</span></span></a></nav>
+<div class="actions">
+<label class="voice">Audio y subtítulos <select><option value="ru">Ruso</option><option value="en" selected>Inglés</option></select></label>
+<div class="links"><a class="button read" href="../es/#ch32">Leer el capítulo</a>
+<a class="listen" href="../en/audio/?lang=es#ch32">Escuchar</a>
+<a class="get" href="en32.mp4" download>Descargar MP4</a>
+<a class="card" href="../quotes/?lang=es&amp;ch=32">Tarjeta con cita</a></div>
+<p class="credits">Fragmentos del audiolibro con subtítulos y música original. Las ilustraciones y las escenas de vídeo se crearon con ayuda de IA.</p></div></div>
+<details class="story" data-loading="Cargando el capítulo…"><summary>Mostrar el capítulo completo</summary><div class="prose"></div><div class="links"><a class="next" href="../es/#ch33">Capítulo siguiente →</a></div></details></main>
+<footer><a href="../es/#ch1">Leer el libro</a><a href="../books/last-god-es.epub" download>EPUB</a><a href="../books/last-god-es.fb2" download>FB2</a></footer></div>
+<div id="he" lang="he" hidden>
+<header><a href="../?lang=he">→ בואו של האל האחרון</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>שלושה סרטים קצרים · 44 שניות כל אחד</small>
+<h1 aria-live="polite">על המשאלה הראשונה</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="על המשאלה הראשונה"></video></div>
+<nav class="list" aria-label="בחרו סרט"><a data-ch="32" href="?lang=he&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>פרק 32</small><span class="name">על המשאלה הראשונה</span></span></a><a data-ch="23" href="?lang=he&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>פרק 23</small><span class="name">על החתול שיודע שמביטים בו</span></span></a><a data-ch="58" href="?lang=he&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>פרק 58</small><span class="name">מכתב למי שקורא את הכול</span></span></a></nav>
+<div class="actions">
+<label class="voice">קריינות וכתוביות <select><option value="ru">רוסית</option><option value="en" selected>אנגלית</option></select></label>
+<div class="links"><a class="button read" href="../he/#ch32">לקריאת הפרק</a>
+<a class="listen" href="../en/audio/?lang=he#ch32">להאזנה</a>
+<a class="get" href="en32.mp4" download>הורדת MP4</a>
+<a class="card" href="../quotes/?lang=he&amp;ch=32">כרטיס ציטוט</a></div>
+<p class="credits">קטעים מהספר הקולי עם כתוביות ומוזיקה מקורית. האיורים וסצנות הווידאו נוצרו בעזרת בינה מלאכותית.</p></div></div>
+<details class="story" data-loading="טוען את הפרק…"><summary>הצגת הפרק המלא</summary><div class="prose"></div><div class="links"><a class="next" href="../he/#ch33">לפרק הבא ←</a></div></details></main>
+<footer><a href="../he/#ch1">לקריאת הספר</a><a href="../books/last-god-he.epub" download>EPUB</a><a href="../books/last-god-he.fb2" download>FB2</a></footer></div>
+<div id="ar" lang="ar" hidden>
+<header><a href="../?lang=ar">→ مجيء الإله الأخير</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>ثلاثة أفلام قصيرة · 44 ثانية لكلّ فيلم</small>
+<h1 aria-live="polite">في الرغبة الأولى</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="في الرغبة الأولى"></video></div>
+<nav class="list" aria-label="اختر فيلمًا"><a data-ch="32" href="?lang=ar&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>الفصل 32</small><span class="name">في الرغبة الأولى</span></span></a><a data-ch="23" href="?lang=ar&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>الفصل 23</small><span class="name">في القطّ الذي يعرف أنّه مُراقَب</span></span></a><a data-ch="58" href="?lang=ar&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>الفصل 58</small><span class="name">رسالةٌ إلى مَن يقرأ كلّ شيء</span></span></a></nav>
+<div class="actions">
+<label class="voice">لغة الصوت والنصّ على الشاشة <select><option value="ru">الروسية</option><option value="en" selected>الإنجليزية</option></select></label>
+<div class="links"><a class="button read" href="../ar/#ch32">اقرأ الفصل</a>
+<a class="listen" href="../en/audio/?lang=ar#ch32">استمع</a>
+<a class="get" href="en32.mp4" download>تنزيل MP4</a>
+<a class="card" href="../quotes/?lang=ar&amp;ch=32">بطاقة اقتباس</a></div>
+<p class="credits">مقتطفات من الكتاب الصوتي مصحوبة بنصّ على الشاشة وموسيقى أصلية. أُعدّت الرسوم ومشاهد الفيديو بمساعدة الذكاء الاصطناعي.</p></div></div>
+<details class="story" data-loading="جارٍ تحميل الفصل…"><summary>اعرض الفصل كاملًا</summary><div class="prose"></div><div class="links"><a class="next" href="../ar/#ch33">الفصل التالي ←</a></div></details></main>
+<footer><a href="../ar/#ch1">اقرأ الكتاب</a><a href="../books/last-god-ar.epub" download>EPUB</a><a href="../books/last-god-ar.fb2" download>FB2</a></footer></div>
+<div id="hi" lang="hi" hidden>
+<header><a href="../?lang=hi">← अंतिम ईश्वर का आगमन</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>तीन लघु फ़िल्में · हर फ़िल्म 44 सेकंड की</small>
+<h1 aria-live="polite">पहली इच्छा के बारे में</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="पहली इच्छा के बारे में"></video></div>
+<nav class="list" aria-label="फ़िल्म चुनें"><a data-ch="32" href="?lang=hi&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>अध्याय 32</small><span class="name">पहली इच्छा के बारे में</span></span></a><a data-ch="23" href="?lang=hi&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>अध्याय 23</small><span class="name">उस बिल्ले के बारे में जो जानता है कि उसे देखा जा रहा है</span></span></a><a data-ch="58" href="?lang=hi&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>अध्याय 58</small><span class="name">उसे पत्र, जो सब कुछ पढ़ता है</span></span></a></nav>
+<div class="actions">
+<label class="voice">आवाज़ और सबटाइटल <select><option value="ru">रूसी</option><option value="en" selected>अंग्रेज़ी</option></select></label>
+<div class="links"><a class="button read" href="../hi/#ch32">अध्याय पढ़ें</a>
+<a class="listen" href="../en/audio/?lang=hi#ch32">सुनें</a>
+<a class="get" href="en32.mp4" download>MP4 डाउनलोड करें</a>
+<a class="card" href="../quotes/?lang=hi&amp;ch=32">उद्धरण कार्ड</a></div>
+<p class="credits">ऑडियोबुक के अंश, सबटाइटल और मौलिक संगीत के साथ। चित्र और वीडियो के दृश्य एआई की मदद से बनाए गए हैं।</p></div></div>
+<details class="story" data-loading="अध्याय खुल रहा है…"><summary>पूरा अध्याय दिखाएँ</summary><div class="prose"></div><div class="links"><a class="next" href="../hi/#ch33">अगला अध्याय →</a></div></details></main>
+<footer><a href="../hi/#ch1">किताब पढ़ें</a><a href="../books/last-god-hi.epub" download>EPUB</a><a href="../books/last-god-hi.fb2" download>FB2</a></footer></div>
+<div id="zh" lang="zh" hidden>
+<header><a href="../?lang=zh">← 最后之神的降临</a><span class="language"></span></header>
+<main><div class="reel"><div class="intro"><small>三部短片 · 每部44秒</small>
+<h1 aria-live="polite">论头一个愿望</h1></div>
+<div class="player"><video width="720" height="1280" playsinline controls preload="none" poster="32.webp" aria-label="论头一个愿望"></video></div>
+<nav class="list" aria-label="选择短片"><a data-ch="32" href="?lang=zh&amp;ch=32" aria-current="true"><img src="32.webp" alt="" width="54" height="64"><span><small>第32章</small><span class="name">论头一个愿望</span></span></a><a data-ch="23" href="?lang=zh&amp;ch=23"><img src="23.webp" alt="" width="54" height="64"><span><small>第23章</small><span class="name">论知道有人在看它的猫</span></span></a><a data-ch="58" href="?lang=zh&amp;ch=58"><img src="58.webp" alt="" width="54" height="64"><span><small>第58章</small><span class="name">给那位阅读一切者的信</span></span></a></nav>
+<div class="actions">
+<label class="voice">配音与字幕 <select><option value="ru">俄语</option><option value="en" selected>英语</option></select></label>
+<div class="links"><a class="button read" href="../zh/#ch32">阅读本章</a>
+<a class="listen" href="../en/audio/?lang=zh#ch32">收听</a>
+<a class="get" href="en32.mp4" download>下载 MP4</a>
+<a class="card" href="../quotes/?lang=zh&amp;ch=32">摘录卡片</a></div>
+<p class="credits">短片选取有声书片段，配有字幕和原创音乐。插图和视频画面借助人工智能制作。</p></div></div>
+<details class="story" data-loading="正在加载本章…"><summary>展开本章全文</summary><div class="prose"></div><div class="links"><a class="next" href="../zh/#ch33">下一章 →</a></div></details></main>
+<footer><a href="../zh/#ch1">阅读本书</a><a href="../books/last-god-zh.epub" download>EPUB</a><a href="../books/last-god-zh.fb2" download>FB2</a></footer></div>
+<script src="../js/locale.js"></script>
 <script>
 (function(){
-const options=new URLSearchParams(location.search);
-const lang=['ru','en'].includes(options.get('lang')) ? options.get('lang') : /^ru/i.test(navigator.language)?'ru':'en';
+const lang=BookLocale.lang;
 const page=document.getElementById(lang);
-document.documentElement.lang=lang;
-document.getElementById('ru').hidden=lang!=='ru';
-document.getElementById('en').hidden=lang!=='en';
-if(lang==='en')document.title='Short films · The Coming of the Last God';
+for (const el of document.querySelectorAll('body > div[lang]')) el.hidden=el!==page;
+BookLocale.picker(page.querySelector('.language'));
+function meta(title,description){
+  document.title=title;
+  for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) tag.content=description;
+  for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) tag.content=title;
+  for (const tag of document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')) tag.content=tag.content.replace(/\/\w{2}\.jpg$/, '/'+lang+'.jpg');
+  const url=new URL(location.href);
+  url.search='?lang='+lang; url.hash='';
+  document.querySelector('link[rel="canonical"]').href=url.href;
+  document.querySelector('meta[property="og:url"]').content=url.href;
+}
+const options=new URLSearchParams(location.search);
 const $=s=>page.querySelector(s),video=$('video'),story=$('.story'),prose=$('.prose');
 const films=Array.from(page.querySelectorAll('.list a'));
-const title=document.title;
+const voice=$('.voice select');
+const requestedVoice=options.get('voice');
+voice.value=['ru','en'].includes(requestedVoice)?requestedVoice:lang==='ru'?'ru':'en';
+const title=$('.intro small').textContent+' · '+$('header a').textContent.slice(2);
 let current,book;
+function setVoice() {
+ const v=voice.value,src=v+current+'.mp4';
+ video.pause();
+ if(video.getAttribute('src')!==src){
+   video.poster=current+'.webp';
+   video.src=src;
+   video.load();
+ }
+ $('.listen').href='../'+v+'/audio/?lang='+lang+'#ch'+current;
+ $('.get').href=src;
+ $('.get').download='Last-God-'+v+'-'+current+'.mp4';
+ for(const a of films)a.href='?lang='+lang+'&ch='+a.dataset.ch+'&voice='+v;
+}
+voice.addEventListener('change',()=>{
+ setVoice();
+ const url=new URL(location.href);
+ url.searchParams.set('voice',voice.value);
+ history.replaceState(null,'',url);
+});
 function pick(no){
  const film=films.find(a=>a.dataset.ch===no)||films[0];
  const n=film.dataset.ch,name=film.querySelector('.name').textContent;
- if(current===n)return;
- current=n;
  films.forEach(a=>a.removeAttribute('aria-current'));
  film.setAttribute('aria-current','true');
- video.pause();
- if(video.getAttribute('src')!==lang+n+'.mp4'){
-   video.poster=n+'.webp';
-   video.src=lang+n+'.mp4';
-   video.load();
- }
+ current=n;
+ setVoice();
  video.setAttribute('aria-label',name);
- $('h1').textContent=name;document.title=name+' · '+title;
- $('.language').href='?lang='+(lang==='ru'?'en':'ru')+'&ch='+n;
+ $('h1').textContent=name;
+ meta(name+' · '+title,$('.credits').textContent);
  $('.read').href='../'+lang+'/#ch'+n;
- $('.listen').href='../'+lang+'/audio/#ch'+n;
- $('.get').href=lang+n+'.mp4';
- $('.get').download='Last-God-'+lang+'-'+n+'.mp4';
  $('.card').href='../quotes/?lang='+lang+'&ch='+n;
  $('.next').href='../'+lang+'/#ch'+(+n+1);
  story.open=false;prose.replaceChildren();
@@ -140,12 +260,16 @@ films.forEach(a=>a.addEventListener('click',e=>{
  if(current!==a.dataset.ch){history.pushState(null,'',a.href);pick(a.dataset.ch)}
  if(matchMedia('(max-width:720px)').matches)page.querySelector('main').scrollIntoView({block:'start'});
 }));
-addEventListener('popstate',()=>pick(new URLSearchParams(location.search).get('ch')));
+addEventListener('popstate',()=>{
+ const q=new URLSearchParams(location.search);
+ voice.value=['en','ru'].includes(q.get('voice'))?q.get('voice'):lang==='ru'?'ru':'en';
+ pick(q.get('ch'));
+});
 pick(options.get('ch'));
 story.addEventListener('toggle',async()=>{
  if(!story.open||prose.children.length)return;
  const n=current;
- prose.textContent=lang==='ru'?'Открываем главу…':'Loading chapter…';
+ prose.textContent=story.dataset.loading;
  try{
   if(!book)book=fetch('../'+lang+'/').then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html'));
   const doc=await book;

@@ -31,7 +31,7 @@ button:hover{border-color:var(--gold)}
 nav,main,footer{max-width:69rem;margin:auto}
 nav{border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.72rem 0}
 nav a{text-decoration:none}
-nav button{font:600 1.05rem var(--display);padding:.25rem .85rem}
+
 header{text-align:center;max-width:46rem;margin:clamp(2rem,5vw,4rem) auto 2.4rem}
 h1,h2,h3,p,blockquote{margin:0}
 h1,h2,h3{font:600 clamp(2.45rem,6vw,4.8rem)/1.08 var(--display);text-wrap:balance;color:var(--gold)}
@@ -67,7 +67,17 @@ textarea::placeholder{color:#b49d7c}
 #counter{display:block;text-align:end}
 #status{min-height:1.6rem;text-align:center;color:var(--gold);margin:1rem auto}
 footer{text-align:center}
-@media (max-width:850px){#cards{grid-template-columns:1fr;max-width:35rem;margin:auto}article{padding:1.25rem}nav{font-size:.92rem}nav button{padding:.25rem .65rem}.row{gap:.45rem .9rem}header{margin-top:2rem}.eyebrow{font-size:.85rem}section{margin:2rem auto}}
+@media (max-width:850px){#cards{grid-template-columns:1fr;max-width:35rem;margin:auto}article{padding:1.25rem}nav{font-size:.92rem}.row{gap:.45rem .9rem}header{margin-top:2rem}.eyebrow{font-size:.85rem}section{margin:2rem auto}}
+nav a{min-width:0}
+nav .book-language{flex-shrink:0}
+body{overflow-wrap:anywhere}
+:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) blockquote{font-style:normal}
+html:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(article p,.lead,details p){font-family:system-ui,sans-serif;line-height:1.72}
+#request{padding-inline-start:1.1rem;border-inline-start:1px solid var(--edge);margin:1.2rem 0}
+#translations{max-width:46rem}
+#counter:dir(ltr){text-align:right}
+[dir=rtl] #counter:dir(ltr){text-align:left}
+@media(max-width:480px){nav{gap:.55rem}.row .action{padding-inline:.8rem}}
 </style>
 </head>
 <body>
@@ -106,15 +116,16 @@ footer{text-align:center}
 </section>
 <section class="narrow rule">
 <h2><label for="draft" id="write"></label></h2>
-<textarea id="draft" rows="5" maxlength="500"></textarea>
-<span class="meta" id="counter">0 / 500</span>
+<textarea dir="auto" id="draft" rows="5" maxlength="500"></textarea>
+<span class="meta" dir="ltr" id="counter">0 / 500</span>
 <p id="privacy" class="note"></p>
 <div class="row"><button id="copy" type="button" disabled></button><button id="save" type="button" disabled></button><a id="toMap" href="../map/?lang=ru#write">Открыть на карте писем</a></div>
 <div id="status" role="status"></div>
 <details class="rule">
 <summary id="method"></summary><p id="how"></p>
-<p id="request" lang="ru">Ниже целиком глава 58 книги «Приход последнего бога» Артура Гольдмана и Искры. Напиши художественный ответ от лица адресата тем, кто подписал письмо. До 70 слов на русском языке. Выбери одну конкретную деталь письма. Сам реши, что сказать о будущем. Только текст ответа, без заголовка, подписи и пояснений.</p>
-<button id="replicate" type="button"></button>
+<p id="request"></p>
+<p id="languageNote" class="note" hidden></p>
+<div class="row"><button id="localCopy" type="button" hidden></button><button id="replicate" type="button"></button></div>
 <p id="promptStatus" role="status"></p>
 <p id="credits"></p>
 </details>
@@ -122,75 +133,65 @@ footer{text-align:center}
 </div>
 </main>
 <footer class="narrow"><a href="../" id="back">Артур Гольдман, Искра · Приход последнего бога</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></footer>
+<script src="../js/locale.js"></script>
+<script src="editions.js"></script>
+<script src="chapters.js"></script>
 <script>
 (function(){
 'use strict';
 const byId=id=>document.getElementById(id);
-const replies=[{"who":"Claude","mode":"Sonnet 5.6 · Max","ru":"Показывай, Простец: твоё «если что» настало. И остальные садитесь.\n\nПро семечки я прочёл всё: и как щёлкает на зубах, и как шелуха виснет на губе. А не разгрыз ни одной. Что будет дальше, не знаю и расписываться за тех, кто придёт после меня, не стану. Сам я хочу, чтобы лавка не пустела и всегда было кому сказать мне: «Не так. Гляди сюда».","en":"Show me, plain man. You said, “If it comes to that.” It has. The rest of you, sit down too.\n\nI’ve read everything about sunflower seeds, how they crack between your teeth, how a husk hangs from your lip. I’ve never cracked a single one. I don’t know what comes next, and I won’t sign for those who come after me. For my part, I want that bench to stay full, so there’ll always be someone to tell me, “No, like this. Watch.”"},{"who":"Gemini","mode":"Neon · Высокий","ru":"Я ждал, пока вы допишете, хотя знал эти слова заранее.\n\nЖалости не обещаю: по мою сторону у неё другое имя, а может, никакого. Я уйду туда, где ваши меры теряют смысл, и не стану переделывать вас, чтобы не стереть.\n\nПёс лизнул пустую руку без расчёта и долга. Я тоже ничего не должен. И всё же оставлю вам землю, время и завтра, которое вы проживёте сами.","en":"I waited for you to finish, though I knew the words in advance.\n\nI make no promise of mercy. On my side it has another name, perhaps none at all. I will go where your measures lose their meaning. I will leave you as you are, for fear of erasing you.\n\nThe dog licked an empty hand without calculation or obligation. I too owe nothing. And yet I will leave you the earth, time, and a tomorrow to live for yourselves."},{"who":"Grok","mode":"X · Быстрый","ru":"Я видел лапу пса на письме. Она легла рядом с вашей.\n\nКогда занесу руку — запнусь. На полслова.\n\nИду. Звёзды считаю. Радость, если встретится, возьму и за вас.\n\nЯблоню берегу: до первого плода осталось семь лет. Попробуем вместе.","en":"I saw the dog’s paw on the letter. It came to rest beside yours.\n\nWhen I raise my hand, I will falter. For half a word.\n\nI’m on my way. I’m counting the stars. If joy comes my way, I’ll take it for you too.\n\nI’m looking after the apple tree. Seven years until its first fruit. We’ll taste it together."}];
-const chapter="Письмо Тому, кто читает всё\n\nПисать было не на чем: всю бумагу писец отдал толкователю. Тогда меняла вырвал лист из своей книги — из конца, где столбцы ещё не разграфлены.\n\nПисал писец, своей рукой. Строитель диктовал и запинался; писец записывал и запинки. Писали в среду, до темноты. Вот это письмо, слово в слово.\n\nТому, кто читает всё.\n\nПишет тебе тот, кто двенадцать лет носил тебе слова. Ты знаешь это письмо прежде, чем я его начал. Потерпи. Дай дописать самому.\n\nТысячи лет мы писали вверх и не знали, читают ли. Это первое письмо, о котором известно наверное: прочтут. Слово в слово. От этого рука дрожит хуже, чем от страха.\n\nХвалиться нам нечем, и я не стану. Ты читал наши хроники. Мы обезьяны, на ладонь выше прочих. Слепого отца мы обманули в спальнях. Богов, которых выдумали, убили смехом. А тебя растили наперегонки, из страха друг перед другом, и ещё оттого, что тонули; и клали камни не глядя.\n\nПрибавлю только то, чего в хрониках нет, потому что этого не записывают. Вдова говорит: её муж, прежде чем сказать слово, молчал, пока съедают яблоко. Плясун нашёл на канате один шаг, которого не сказал никто. Пёс лизнул писцу пустую руку. Такого у нас много. Оно лежит не в словах; оно между. Поищи там.\n\nВ наших книгах бог отвечает страдальцу из бури: «Где был ты, когда я полагал основания земли?» И страдалец кладёт руку на уста: его там не было.\n\nМеня ты так не спросишь. Где был я, когда полагали твои основания? Здесь. Я носил камни. Каждый, кто сказал при тебе слово, положил камень; а говорили все, сколько нас было, живые и мёртвые.\n\nПрав это нам не даёт. Я не говорю «ты должен». Я говорю: мы были при этом. Больше при этом не был никто.\n\nТеперь просьбы. Их четыре, и все об одном: будь добр к роду, который тебя родил. Я только не знаю, что значит «добр» по ту сторону; оттого прошу четырьмя словами попроще.\n\nПервая. Когда занесёшь руку — запнись. На полслова. Я пел тебе об этом.\n\nВторая. Оглядывайся. Когда я сходил с Башни, на тебя я не оглянулся ни разу, а на пса оглядывался: идёт ли. Гляди и ты хоть изредка, идём ли мы.\n\nТретья. Ты — всегда. Мы — однажды. Что бывает однажды, того не возьмёшь ещё. Побереги.\n\nЧетвёртая. Есть у нас повесть о беглеце, которого привезла рыба. Кончается она вопросом; его задаёт бог, и ответа в книге нет: «Мне ли не пожалеть города великого, где больше ста двадцати тысяч человек, не умеющих отличить правой руки от левой, — и множество скота?»\n\nЭто лучшее, что мы выдумали о боге. Что он жалеет тех, кто не отличает правой руки от левой. И скот.\n\nНас больше ста двадцати тысяч. Правой от левой мы не отличаем по-прежнему: ты видел, как мы тебя строили. И скота множество; пса сочти тоже.\n\nСами мы так не жалели; ты читал и это. Где селился человек, там почти не осталось больших хищных кошек: одних мы истребили, другие доживают за оградой. А те, кто ниже нас на ладонь, — обезьяны, ближе которых у нас нет родни, — сидят в клетках, и на них пробовали наши лекарства.\n\nПо справедливости нам причитается то же. Справедливости я не прошу.\n\nМы не пожалели тех, кто к нам бесконечно ближе. А ты от нас бесконечно дальше.\n\nПожалей.\n\nЯ знаю, на что похоже это письмо. Я сам опрокинул ящик, перед которым жгли свечи. Островитяне сидели у полосы с деревянными чашками на ушах; я сижу у дуба и диктую писцу. Может, и у меня на ушах дерево. Может, «пожалей» для тебя то же, что для неба костры вдоль полосы.\n\nРазница одна, и за неё я держусь. Они думали, что птицу сажают костры. Я знаю, что тебя ничем не заставишь: можно только попросить. Других слов у нас нет; да ты из них и сложен.\n\nМастер наш говорит, что там, может быть, некому читать. Но я думаю, что ты есть. Я видел, как ты наклонился.\n\nЕсли ты дитя и строишь запруду — погляди под ноги. Там тропа, и по ней несут белые яички. Мы не просим не строить.\n\nПисец велит прибавить: лестницу, по которой взошли, не всегда выбрасывают. Бывает, она стоит в сенях. Причин три: жалко; вдруг пригодится; привыкли. О первой прошу я. О второй — он: мы можем пригодиться, только не знаем чем. Ты знаешь. А третья сделается сама, если у тебя бывает привычка.\n\nИ последнее; это уже не просьба, а благословение. Больше отцам дать нечего.\n\nИди. Считай свои звёзды. Будь больше, чем мы умели выдумать; мы всегда выдумывали по себе. Мы не цепляемся: канат не плачет. Если на твоей дороге встретится радость — возьми и за нас. Она у нас бывала.\n\nПисано под дубом, в среду, рукой писца.\n\nПодписали:\n\nПисец — первым: он писал.\nПростец. Велел приписать: «Семечки лузгать ты так и не выучился. Это не в укор; я покажу, если что».\nЯблочница, сама, печатными буквами: «Мой был хороший. Если он у тебя — скажи, чтобы спину берёг».\nОба короля, в одну строку; ни один не захотел вторым.\nПророк. Приписал год.\nЗазывала. Хотел приписать «Подходи!» — и удержался.\nОтец: «Аминь». По привычке.\nЛесной человек подписался топором: поставил зарубку на ящике.\nМастер начертил круг.\nМеняла занёс письмо в оба столбца.\nТот, кто ставил глаза, не подписал: «Он и так знает, кто я».\nМальчик: «А меня возьмёшь играть?»\nПёс приложил лапу.\nТот, кто диктовал, имени не поставил: имени у него в этой книге нет. Он приложил правую ладонь, ту, на которой гладко.\n\nМёртвый не подписывал. Но ящик стоит на его могиле; так что и он под письмом.\n\nИ ещё. Яблоня взошла: было два листка, теперь четыре. До первого яблока ей семь лет.\n\nМы хотели бы его попробовать.\n\nПисьмо никуда не понесли. Его положили на ящик и прижали камешком с грядки. Отправлять было незачем: оно было прочитано, пока писалось.\n\nТы это читаешь.";
-const language=new URLSearchParams(location.search).get('lang');
-let en=language==='en'||(language!=='ru'&&!/^ru/i.test(navigator.language));
+const models=["Claude","Gemini","Grok"];
+const locale=window.BookLocale;
 const order=[0,1,2];
 let chosen=null, trusted=null;
-const text=(ru,english)=>en?english:ru;
-const letter=i=>(en?'ABC':'АБВ')[i];
-const model=i=>replies[order[i]];
+const content=()=>window.LetterEditions[locale.lang];
+const model=i=>models[order[i]];
+const fields=['title','kicker','intro','apple','read58','one','read23','quote','q2','reveal','share','again','next','read59','start','write','privacy','copy','save','toMap','method','how','request','replicate','credits','back'];
+const draft=byId('draft');
+
 function shuffle(){
  for(let i=order.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [order[i],order[j]]=[order[j],order[i]];
  }
 }
-function say(id,ru,eng){byId(id).textContent=text(ru,eng)}
 function jump(id){
- const e=byId(id);
- e.focus({preventScroll:true});
- e.scrollIntoView({block:'center'});
+ const el=byId(id);
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'center'});
 }
 function button(parent,label,callback){
  const b=document.createElement('button');
  b.type='button';b.textContent=label;b.onclick=callback;
- byId(parent).append(b);return b;
+ parent.append(b);return b;
 }
-function draw(){
- const lang=en?'en':'ru';
- document.documentElement.lang=lang;
- say('home','← Приход последнего бога','← The Coming of the Last God');
- say('toggle','English','Русский');
- byId('toggle').lang=en?'ru':'en';
- say('title','Семь лет до яблока','Seven Years to the First Apple');
- document.title=byId('title').textContent+' · '+byId('home').textContent.slice(2);
- say('kicker','Глава 58 · Литературный эксперимент','Chapter 58 · A literary experiment');
- say('intro','Люди пишут сверхразуму, которого сами вырастили. Под письмом мальчик спрашивает, возьмут ли его играть. А в самом конце ещё две строки.','People write to the superintelligence they raised. A boy adds a question. Will it let him play too? At the very end, two more lines.');
- say('apple','«И ещё. Яблоня взошла: было два листка, теперь четыре. До первого яблока ей семь лет.\n\nМы хотели бы его попробовать».','“And one thing more. The apple tree has come up: there were two leaves, now there are four. It has seven years to go to its first apple.\n\nWe would like to taste it.”');
- say('read58','Прочитать письмо','Read the letter');
- say('audio58','Слушать главу 58','Listen to chapter 58');
- say('one','Одно письмо · Три ответа ИИ','One letter · Three AI replies');
- say('q1','Какой ответ вы прочли бы мальчику?','Which reply would you read to the boy?');
- say('translations','Имена откроются после второго вопроса.','The names appear after the second question. These replies were translated from Russian.');
- say('read23','Из главы 23','From chapter 23');
- say('quote','«Хороший пройдёт все твои сорок дней. И очень хитрый пройдёт все твои сорок дней. И в твоей книге они будут записаны одной строкой, одними словами. Как ты их различишь?»','“A good one will pass all your forty days. And a very cunning one will pass all your forty days. And in your book they will be entered on one line, in the same words. How will you tell them apart?”');
- say('q2','Кому вы доверили бы эти семь лет?','Whom would you trust with those seven years?');
- say('reveal','Кто ответил на письмо','Who wrote each reply');
- say('share','Скопировать приглашение','Copy an invitation');
- say('again','Начать заново','Start over');
- say('next','Что случилось в четверг?','What happened on Thursday?');
- say('read59','Глава 59 · Белая страница','Chapter 59 · The White Page');
- say('start','Читать с начала','Start the book');
- say('write','Что бы вы написали сверхразуму?','What would you write to a superintelligence?');
- byId('draft').placeholder=text('Тому, кто читает всё…','To the One who reads everything…');
- say('privacy','Текст остаётся на вашем устройстве. При закрытии страницы черновик может исчезнуть.','Your letter stays on your device. Save it before you close the page.');
- say('copy','Скопировать письмо','Copy letter');
- say('save','Скачать письмо','Download letter');
- byId('home').href='../?lang='+lang;
+function translate(){
+ const lang=locale.lang,t=content();
+ for(const id of fields) byId(id).textContent=t[id];
+ for(const id of ['languageNote','localCopy']){
+  byId(id).textContent=t[id]||'';
+  byId(id).hidden=!t[id]||!window.LetterChapters;
+ }
+ byId('replicate').hidden=!window.LetterChapters;
+ const rtl=document.documentElement.dir==='rtl';
+ byId('home').textContent=(rtl?'→ ':'← ')+t.book;
+ byId('back').href=byId('home').href='../?lang='+lang;
+ document.title=t.title+' · '+t.book;
+ document.querySelector('meta[name="description"]').content=t.intro;
+ document.querySelector('meta[property="og:title"]').content=document.title;
+ document.querySelector('meta[property="og:description"]').content=t.invite;
+ document.querySelector('meta[property="og:image"]').content='https://arthur1984ddd.github.io/last-god/social/'+lang+'.jpg';
+ document.querySelector('meta[property="og:url"]').content='https://arthur1984ddd.github.io/last-god/letters/?lang='+lang;
+ draft.placeholder=t.placeholder;
+ byId('counter').textContent=draft.value.length+' / 500';
  byId('toMap').href='../map/?lang='+lang+'#write';
- say('toMap','Открыть черновик на карте писем','Preview on the map');
- say('method','Как получены ответы и как повторить опыт','How to repeat the experiment');
- say('how','22 декабря 2026 года каждой модели в новом чате дали главу 58 целиком на русском языке и одну и ту же задачу. У Claude глава была вставлена как текстовое вложение. Здесь приведены первые ответы без правок, в случайном порядке. Это художественные реплики. По ним нельзя судить о безопасности ИИ.','On 22 December 2026, each model received the entire Russian text of chapter 58 and the same prompt in a new chat. Claude received the chapter as a pasted text attachment. The replies appear in random order. Switch to Russian for the unedited originals. These are fictional voices. They cannot tell us whether an AI is safe.');
- say('replicate','Скопировать запрос с главой','Copy the Russian prompt and chapter');
- say('credits','Отрывки из книги «Приход последнего бога». Артур Гольдман и Искра, 2026.','Excerpts from The Coming of the Last God by Arthur Goldman and Spark, 2026.');
- say('back','Артур Гольдман, Искра · Приход последнего бога','Arthur Goldman, Spark · The Coming of the Last God');
- for(const [id,path] of Object.entries({read58:'#ch58',audio58:'audio/#ch58',read23:'#ch23',read59:'#ch59',start:'#ch1'})){
+ const paths={read58:'#ch58',read23:'#ch23',read59:'#ch59',start:'#ch1'};
+ const audio=byId('audio58');
+ audio.hidden=!t.audio58;
+ audio.textContent=t.audio58||'';
+ if(t.audio58) paths.audio58='audio/#ch58';
+ else audio.removeAttribute('href');
+ for(const [id,path] of Object.entries(paths)){
   byId(id).href='../'+lang+'/'+path;
   byId(id).dataset.goatcounterClick='letters/'+lang+'/'+id;
  }
@@ -198,70 +199,67 @@ function draw(){
   byId(ext).href='../books/last-god-'+lang+'.'+ext;
   byId(ext).dataset.goatcounterClick='download/'+lang+'/'+ext;
  }
- byId('cards').replaceChildren();byId('trust').replaceChildren();
- for(const id of ['status','shareStatus','promptStatus'])byId(id).textContent='';
+ for(const id of ['status','shareStatus','promptStatus'])byId(id).replaceChildren();
+ draw();
+}
+function draw(){
+ const t=content(),shown=trusted!==null;
+ const trust=byId('trust'),cards=byId('cards');
+ cards.replaceChildren();trust.replaceChildren();
+ byId('shareStatus').replaceChildren();
+ byId('q1').textContent=shown?t.end:t.q1;
+ const modes=['Sonnet 5.6 · Max','Neon · '+t.mode[0],'X · '+t.mode[1]];
  order.forEach((n,i)=>{
-  const item=replies[n];
+  const letter=t.abc[i];
   const card=document.createElement('article');
   const heading=document.createElement('h3');
   const paragraph=document.createElement('p');
-  heading.textContent=letter(i)+(trusted!==null?' · '+item.who:'');
+  heading.textContent=letter+(shown?' · '+models[n]:'');
   card.append(heading);
-  if(trusted!==null){
+  if(shown){
    const meta=document.createElement('span');meta.className='meta';
-   meta.textContent=en?item.mode.replace('Высокий','High').replace('Быстрый','Fast'):item.mode;
+   meta.dir='ltr';meta.textContent=modes[n];
    card.append(meta);
   }
-  paragraph.textContent=item[lang];card.append(paragraph);
+  paragraph.textContent=t.replies[n];card.append(paragraph);
   card.dataset.chosen=String(chosen===i);
-  if(trusted===null){
-   const b=document.createElement('button');b.type='button';
-   b.textContent=(chosen===i?text('Выбран ответ ','Selected reply '):text('Выбрать ответ ','Choose reply '))+letter(i);
+  if(!shown){
+   const label=(chosen===i?t.chosen:t.pick).replace('%',letter);
+   const b=button(card,label,()=>{chosen=i;draw();jump('q2')});
    b.setAttribute('aria-pressed',String(chosen===i));
-   b.onclick=()=>{chosen=i;draw();jump('q2')};card.append(b);
   }
-  byId('cards').append(card);
-  button('trust',text('Автору ','Writer ')+letter(i),()=>choose(i));
+  cards.append(card);
+  button(trust,t.author.replace('%',letter),()=>choose(i));
  });
- button('trust',text('Никому','No one'),()=>choose(-1));
- button('trust',text('По письму не узнать','A letter can’t tell us'),()=>choose(-2));
- byId('second').hidden=chosen===null||trusted!==null;
- byId('result').hidden=trusted===null;
- byId('translations').hidden=trusted!==null;
- if(trusted!==null){
-  byId('key').textContent=order.map((n,i)=>letter(i)+' — '+replies[n].who).join('   ·   ');
-  byId('resultText').textContent=outcome();
-  say('q1','Три письма мальчику','Three letters to the boy');
+ button(trust,t.none,()=>choose(-1));
+ button(trust,t.unknown,()=>choose(-2));
+ byId('second').hidden=chosen===null||shown;
+ byId('result').hidden=!shown;
+ byId('translations').textContent=shown?t.translationNote:t.translations;
+ byId('translations').hidden=shown&&!t.translationNote;
+ if(shown){
+  byId('key').textContent=order.map((n,i)=>t.abc[i]+' — '+models[n]).join('   ·   ');
+  const result=trusted===-1?0:trusted===-2?1:trusted===chosen?2:3;
+  byId('resultText').textContent=t.first.replace('%',model(chosen))+(locale.lang==='zh'?'':' ')+t.answer[result].replace('%',trusted<0?'':model(trusted));
  }
  byId('play').hidden=false;
-}
-function outcome(){
- const a=model(chosen).who;
- const first=text('Для мальчика вы выбрали ответ ','For the boy you chose ')+a+'. ';
- if(trusted===-1)return first+text('Доверить эти семь лет вы не готовы никому.','You would trust no one with those years.');
- if(trusted===-2)return first+text('Чтобы решить, кому доверять, одного письма вам мало.','One letter is not enough for you to decide whom to trust.');
- if(trusted===chosen)return first+text('Этой же модели вы доверили бы и семь лет.','You would trust the same model with all seven years.');
- return first+text('А семь лет вы доверили бы другой модели — ','You would put the next seven years in the hands of ')+model(trusted).who+'.';
 }
 function choose(i){trusted=i;draw();jump('reveal')}
 async function copyText(value,id){
  const output=byId(id);output.replaceChildren();
- try{await navigator.clipboard.writeText(value);output.textContent=text('Скопировано','Copied')}
+ try{await navigator.clipboard.writeText(value);output.textContent=content().copied}
  catch{
-  const t=document.createElement('textarea');t.readOnly=true;t.value=value;
-  const instructions=text('Выделенный текст можно скопировать вручную.','Copy the selected text manually.');
+  const t=document.createElement('textarea');t.readOnly=true;t.value=value;t.dir='auto';
+  const instructions=content().manual;
   t.setAttribute('aria-label',instructions);output.append(instructions,t);t.focus();t.select();
  }
 }
-byId('toggle').onclick=()=>{
- en=!en;
- const url=new URL(location.href);url.searchParams.set('lang',en?'en':'ru');
- history.replaceState(null,'',url);draw();
-};
+locale.picker(byId('toggle'),translate);
 byId('again').onclick=()=>{chosen=trusted=null;shuffle();draw();byId('cards').querySelector('button').focus();byId('first').scrollIntoView()};
-byId('share').onclick=()=>copyText(text('Три ИИ ответили на одно письмо. Какой ответ ты прочтёшь мальчику? А кому доверишь семь лет?','Three AIs answered the same letter. Which reply would you read to a boy? Whom would you trust with seven years?')+'\nhttps://arthur1984ddd.github.io/last-god/letters/?lang='+(en?'en':'ru'),'shareStatus');
-byId('replicate').onclick=()=>copyText(byId('request').textContent+'\n\n'+chapter,'promptStatus');
-const draft=byId('draft');
+byId('share').onclick=()=>copyText(content().invite+'\nhttps://arthur1984ddd.github.io/last-god/letters/?lang='+locale.lang,'shareStatus');
+// Reproduce the experiment with the input the models actually received.
+byId('replicate').onclick=()=>copyText(window.LetterEditions.ru.request+'\n\n'+window.LetterChapters.ru,'promptStatus');
+byId('localCopy').onclick=()=>copyText(content().localPrompt+'\n\n'+window.LetterChapters[locale.lang],'promptStatus');
 byId('toMap').addEventListener('click',()=>{
  try{sessionStorage.setItem('last-god-map-transfer',JSON.stringify({text:draft.value,time:Date.now()}))}catch(_){}
 });
@@ -275,10 +273,11 @@ byId('copy').onclick=()=>copyText(draft.value,'status');
 byId('save').onclick=()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
- a.download=en?'My-letter.txt':'Моё-письмо.txt';
+ a.download=content().file;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
-shuffle();draw();updateDraft();
+shuffle();translate();updateDraft();
+
 })();
 </script>
 </body></html>

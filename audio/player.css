@@ -122,3 +122,25 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  #play{margin:0}
  header nav>a+a{margin-left:.7rem}
 }
+
+/* Labels can wrap. Keep time, transport and the scrubber aligned in RTL editions. */
+header{height:auto;min-height:4.5rem;gap:.35rem 1rem;flex-wrap:wrap}
+header nav{gap:1rem;flex-wrap:wrap}
+header nav>a+a{margin:0}
+header a svg,.kicker a svg,.one svg,#whole svg,.auto input{margin:0;margin-inline-end:.55rem}
+.auto input{flex:none}
+.art{height:auto;min-height:clamp(17rem,34vh,21rem);padding-bottom:1.5rem}
+.art,.panel,#contents,footer{overflow-wrap:anywhere}
+.kicker,.options,.toc{gap:.5rem;flex-wrap:wrap}
+#whole{text-align:start;line-height:1.45}
+#whole small{margin:0;margin-inline-start:auto;padding-inline-start:.55rem}
+.chapter{grid-template-columns:2rem minmax(0,1fr) 3rem;min-width:0}
+.get{flex:none}
+#seek,.buttons,.times,time,.no,#speed{direction:ltr}
+html[dir=rtl] time{text-align:left}
+html[dir=rtl] .row.selected{box-shadow:inset -2px 0 0 var(--gold)}
+html:is([dir=rtl],:lang(hi),:lang(zh)) .art p{font-family:var(--ui);line-height:1.55}
+html:is([dir=rtl],:lang(hi),:lang(zh)) .eyebrow{letter-spacing:normal;font-size:.85rem}
+html:is([dir=rtl],:lang(hi),:lang(zh)) .chapter{line-height:1.65}
+@media(max-width:850px){header{min-height:3.6rem}.art{min-height:clamp(14rem,55vw,19rem)}}
+@media(max-width:440px){header nav{gap:.7rem}.art{min-height:14.5rem}}

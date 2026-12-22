@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Цитаты · Приход последнего бога</title>
-<meta name="description" content="Откройте случайную страницу или выберите одну из 59 глав. Сохраните цитату на русском или английском в виде открытки.">
+<meta name="description" content="Выберите одну из 59 глав или откройте книгу наугад и сохраните цитату на любом из восьми языков.">
 <meta name="theme-color" content="#0d0906">
 <link rel="canonical" href="https://arthur1984ddd.github.io/last-god/quotes/">
 <meta property="og:title" content="Приход последнего бога · 59 цитат">
@@ -15,6 +15,7 @@
 <link rel="preload" href="../fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../art/palm.webp" as="image">
 <link rel="stylesheet" href="../fonts/book.css">
+<script src="../js/locale.js"></script>
 <style>
 :root{color-scheme:dark;--gold:#ecc878;--soft:#cbb699;--paper:#f3e8d2;--border:#604928;--base:#0d0906;--display:"Cormorant Garamond",Georgia,serif;--body:"LG Text",Georgia,serif;background:var(--base);color:var(--paper);font:400 1rem/1.52 var(--body)}
 *{box-sizing:border-box}
@@ -28,6 +29,14 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 nav{display:flex;gap:1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:.65rem 0}
 nav a{text-decoration:none}
+nav select{width:auto;flex:none;max-width:43%}
+:root:lang(ar){--display:Amiri,"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;--body:var(--display)}
+:root:lang(he){--display:"Frank Ruhl Libre","David Libre","Noto Serif Hebrew","Times New Roman",serif;--body:var(--display)}
+:root:lang(hi){--display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari",serif;--body:var(--display)}
+:root:lang(zh){--display:"Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif;--body:var(--display)}
+:root:is(:lang(ar),:lang(hi)) :is(button,select,h1){line-height:1.55}
+:root:is(:lang(he),:lang(zh)) h1{line-height:1.23}
+[dir=rtl] :is(#prev,#next) svg{transform:scaleX(-1)}
 nav button{font:600 1.05rem var(--display)}
 main{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);grid-template-rows:auto auto;grid-template-areas:"intro preview" "tools preview";align-content:center;align-items:center;gap:1.6rem clamp(1.8rem,6vw,5rem);padding:clamp(2rem,5vh,4rem) 0}
 header{grid-area:intro;align-self:end}
@@ -40,12 +49,12 @@ header p{max-width:28rem;margin-inline:0;text-wrap:pretty}
 #card{display:block;width:100%;max-width:min(30rem,64svh);height:auto;aspect-ratio:4/5;margin:auto;box-shadow:0 .95rem 3.6rem #000a;border:1px solid #5c4222;background:#120c07;object-fit:contain}
 #card.story{aspect-ratio:9/16;max-width:min(24rem,46svh)}
 figcaption{font-size:.88rem;letter-spacing:.025em;margin-top:.7rem}
-fieldset{border:none;padding:0;margin:0;min-width:0;flex:1}
+fieldset{border:none;padding:0;margin:0;min-width:0;flex:1 1 8.6rem}
 legend{padding:0;margin-bottom:.4rem;font-size:.9rem}
 .formats,.actions,.picker,.links,fieldset div{display:flex;gap:.55rem;align-items:stretch}
 .formats{flex-wrap:wrap;gap:1rem;margin:1.15rem 0}
 fieldset div{gap:0}
-fieldset button{flex:1;white-space:nowrap;font-size:.95rem;padding:.65rem .48rem}
+fieldset button{flex:1;white-space:nowrap;font-size:.95rem;padding:.65rem .38rem}
 fieldset button+button{margin-inline-start:-1px}
 fieldset button[aria-pressed=true]{border-color:var(--gold);background:#342313;color:var(--paper);position:relative;z-index:1}
 .picker{gap:.5rem;flex-wrap:wrap}
@@ -53,7 +62,7 @@ select{width:100%;color:var(--paper);background:var(--base);text-overflow:ellips
 .picker button{font-size:1.05rem;padding:.55rem .75rem;display:flex;justify-content:center;align-items:center}
 .picker .draw{flex:1;gap:.5rem}
 svg{width:1.25em;height:1.25em;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.actions a,.actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem .5rem;font-size:1.05rem;min-height:50px}
+.actions a,.actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem .5rem;font-size:1.05rem;min-height:50px;text-align:center;min-width:0;overflow-wrap:anywhere}
 .actions a{color:#211609;font-weight:400;text-decoration:none;background:var(--gold);border-radius:2px}
 .actions a:hover{background:#ffe0a1}
 .actions a[aria-disabled=true]{pointer-events:none;opacity:.5}
@@ -91,17 +100,17 @@ footer a{display:inline-flex;align-items:center;min-height:42px}
 }
 </style>
 <script src="excerpts.js" defer></script>
-<script src="card.js?v=2" defer></script>
+<script src="card.js?v=3" defer></script>
 </head>
 <body>
 <nav><a id="home" href="../">← Приход последнего бога</a><button type="button" id="toggle" lang="en">English</button></nav>
 <main>
 <header><h1 id="heading">Цитаты из книги</h1><p id="intro">Выберите главу или откройте книгу наугад. Код на карточке ведёт прямо к главе.</p><p id="notice" role="status"></p></header>
-<figure>
+<figure id="preview" hidden>
 <img id="card" alt="" width="1080" height="1350">
 <figcaption id="caption" aria-live="polite">PNG · 1080 × 1350</figcaption>
 </figure>
-<div class="tools">
+<div class="tools" id="tools" hidden>
 <div class="picker">
 <select id="chapter" aria-label="Выбрать главу"></select>
 <button type="button" id="prev" aria-label="Предыдущая глава"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
@@ -114,8 +123,8 @@ footer a{display:inline-flex;align-items:center;min-height:42px}
 <button id="paper" type="button" aria-pressed="false">Бумага</button>
 </div></fieldset>
 <fieldset><legend id="sizeLabel">Формат</legend><div>
-<button type="button" id="portrait" aria-pressed="true">4 × 5</button>
-<button type="button" id="story" aria-pressed="false">9 × 16</button>
+<button type="button" dir="ltr" id="portrait" aria-pressed="true">4 × 5</button>
+<button type="button" dir="ltr" id="story" aria-pressed="false">9 × 16</button>
 </div></fieldset>
 </div>
 <div class="actions">
@@ -124,9 +133,9 @@ footer a{display:inline-flex;align-items:center;min-height:42px}
 </div>
 <div class="links"><a id="open" href="../ru/#ch32">Читать главу 32</a><button id="copy" type="button">Скопировать цитату</button></div>
 <p id="status" role="status"></p><textarea id="manual" readonly hidden></textarea>
-<noscript>Для создания карточки включите JavaScript. <a href="../ru/">Читать книгу</a> · <a href="../en/">Read the book</a></noscript>
 </div>
+<noscript>Для создания карточки включите JavaScript. <a href="../#languages">Все языки · All languages</a></noscript>
 </main>
-<footer><span id="by">Артур Гольдман, Искра · 2026</span><span><a id="listen" href="../ru/audio/#ch32">Слушать главу</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></span></footer>
+<footer><span id="by">Артур Гольдман, Искра · 2026</span><span><span id="audio" hidden><a id="listen" href="../ru/audio/#ch32">Слушать главу</a> · </span><a dir="ltr" href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></span></footer>
 </body>
 </html>

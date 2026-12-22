@@ -680,6 +680,8 @@ body{overflow-wrap:anywhere}
   const page=document.getElementById(lang);
   const selector=page.querySelector('select');
   document.documentElement.lang=lang;
+  try{localStorage.setItem('last-god-lang',lang);}catch(_){}
+  document.querySelector('meta[property="og:image"]').content='https://arthur1984ddd.github.io/last-god/social/'+lang+'.jpg';
   document.documentElement.dir=page.dir;
   for (const div of document.querySelectorAll('.edition')) div.hidden=div!==page;
   document.title=D[lang];
