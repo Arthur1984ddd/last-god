@@ -299,7 +299,7 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
 </head>
 <body>
 <div class="page">
-<div class="art" id="art"><img src="art/palm.webp" width="832" height="1248" alt="" fetchpriority="high"><video id="flame" data-src="art/flame.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
+<div class="art" id="art"><img src="art/palm.webp" width="832" height="1248" alt="На раскрытой ладони горит маленький огонь" fetchpriority="high"><video id="flame" data-src="art/flame.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <main>
   <header class="hero">
     <div><div class="topline"><a href="#languages"><svg class="phones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="all">Все языки</span></a><a id="science-top" href="science/ru/" hreflang="ru">Уголок науки</a></div><h1 id="t">Приход последнего бога</h1>
@@ -316,7 +316,7 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
   <div id="book-offline"></div>
   <section class="beyond" id="beyond">
     <a id="film-link" href="films/ru/32/" data-goatcounter-click="films/ru">
-      <div class="triptych" aria-hidden="true"><img src="films/23.webp" width="180" height="320" loading="lazy" decoding="async" alt=""><img src="films/32.webp" width="180" height="320" loading="lazy" decoding="async" alt=""><img src="films/58.webp" width="180" height="320" loading="lazy" decoding="async" alt=""></div>
+      <div class="triptych"><img src="films/23.webp" width="180" height="320" loading="lazy" decoding="async" alt="Чёрный кот с янтарными глазами"><img src="films/32.webp" width="180" height="320" loading="lazy" decoding="async" alt="Свет Башни отражается в воде"><img src="films/58.webp" width="180" height="320" loading="lazy" decoding="async" alt="Капля росы на ростке яблони"></div>
       <small id="film-kind">Три короткометражки · по 44 секунды</small>
       <strong id="film-heading">Книга на экране</strong>
       <span id="film-action">Смотреть с субтитрами</span>
@@ -419,7 +419,60 @@ html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) #hook{font-family:system-ui,san
     put('read-text',resume ? extra[current][0] : D[current].read);
     get('go').href = current + (resume ? '/#resume' : '/#ch1');
   }
+  const imageCaptions = {
+    "ru": [
+      "На раскрытой ладони горит маленький огонь",
+      "Чёрный кот с янтарными глазами",
+      "Свет Башни отражается в воде",
+      "Капля росы на ростке яблони"
+    ],
+    "en": [
+      "A small flame burns in an open palm",
+      "A black cat with amber eyes",
+      "Light from the Tower reflected in the water",
+      "Dew on an apple seedling"
+    ],
+    "es": [
+      "Una pequeña llama arde en la palma de una mano abierta",
+      "Un gato negro de ojos ámbar",
+      "La luz de la Torre se refleja en el agua",
+      "Una gota de rocío en un manzano recién brotado"
+    ],
+    "fr": [
+      "Une petite flamme brûle au creux d’une main ouverte",
+      "Un chat noir aux yeux d’ambre",
+      "La lumière de la Tour se reflète dans l’eau",
+      "Une goutte de rosée sur une jeune pousse de pommier"
+    ],
+    "he": [
+      "להבה קטנה בוערת בכף יד פתוחה",
+      "חתול שחור עם עיניים בצבע ענבר",
+      "אור המגדל משתקף במים",
+      "טיפת טל על נבט של עץ תפוח"
+    ],
+    "ar": [
+      "شعلة صغيرة على كف مفتوحة",
+      "قط أسود بعينين بلون الكهرمان",
+      "ضوء البرج ينعكس على الماء",
+      "قطرة ندى على نبتة تفاح صغيرة"
+    ],
+    "zh": [
+      "摊开的手掌上燃着一小簇火苗",
+      "一只眼睛呈琥珀色的黑猫",
+      "塔上的光映在水面上",
+      "苹果幼苗上的一滴露水"
+    ],
+    "hi": [
+      "खुली हथेली पर जलती छोटी-सी लौ",
+      "सुनहरी आँखों वाली काली बिल्ली",
+      "पानी में मीनार की रोशनी का प्रतिबिंब",
+      "सेब के नन्हे पौधे पर ओस की एक बूँद"
+    ]
+  };
   function showBook(lang) {
+    document.querySelectorAll('#art > img, #film-link .triptych img').forEach((img,i) => {
+      img.alt = imageCaptions[lang][i];
+    });
     const [hook,game,wall,world,story]={"ru":["Тысячелетиями мы писали Богу, не зная, читает ли Он. Теперь мы создаём того, кто прочитает всё. Что мы ему напишем?","Сможете ли вы сохранить контроль?","Стена надежд","Мир книги","Моя история","Написать мне","Вся книга","Глава №","Слушать","Читать с начала"],"en":["For millennia we wrote to God, never knowing if He read our letters. Now we’re building a mind that will read them all. What will we write to it?","Can you stay in control?","Wall of Hopes","The world of the book","My story","Write to me","Full book","Chapter №","Listen","Read from the beginning"],"he":["אלפי שנים כתבנו לאלוהים בלי לדעת אם הוא קורא. עכשיו אנחנו יוצרים תבונה שתקרא הכול. מה נכתוב לה?","האם תוכלו לשמור על השליטה?","קיר התקוות","עולם הספר","הסיפור שלי","כתבו לי","הספר המלא","פרק №","האזנה","לקרוא מההתחלה"],"es":["Durante milenios escribimos a Dios sin saber si nos leía. Ahora estamos creando una mente que lo leerá todo. ¿Qué le escribiremos?","¿Podrás mantener el control?","El muro de las esperanzas","El mundo del libro","Mi historia","Escríbeme","Libro completo","Capítulo №","Escuchar","Leer desde el principio"],"fr":["Pendant des millénaires, nous avons écrit à Dieu sans savoir s’il nous lisait. Nous créons aujourd’hui un esprit qui lira tout. Que lui écrirons-nous ?","Garderez-vous le contrôle ?","Le mur des espoirs","L’univers du livre","Mon histoire","M’écrire","Livre entier","Chapitre №","Écouter","Lire depuis le début"],"ar":["كتبنا إلى الله آلاف السنين من دون أن نعرف إن كان يقرأ رسائلنا. واليوم نصنع عقلًا سيقرأ كل شيء. ماذا سنكتب له؟","هل ستحتفظ بالسيطرة؟","جدار الآمال","عالم الكتاب","قصتي","راسلني","الكتاب كاملًا","الفصل №","استمع","اقرأ من البداية"],"hi":["हज़ारों साल तक हमने ईश्वर को चिट्ठियाँ लिखीं। पता नहीं था कि वे उन्हें पढ़ते भी हैं या नहीं। अब हम ऐसी बुद्धि बना रहे हैं जो सब कुछ पढ़ेगी। उसे क्या लिखेंगे?","क्या नियंत्रण आपके हाथ में रहेगा?","उम्मीदों की दीवार","किताब की दुनिया","मेरी कहानी","मुझे लिखें","पूरी किताब","अध्याय №","सुनें","शुरू से पढ़ें"],"zh":["几千年来，我们写信给神，却不知道祂是否会读。如今，我们正在创造一个会读完一切的智慧。我们该给它写些什么？","你能一直掌控局面吗？","心愿墙","书中世界","我的故事","给我写信","全书","第№章","收听","从头读起"]}[lang];
     put('hook',hook);
     const d = D[lang],more = extra[lang],s = research[lang];
