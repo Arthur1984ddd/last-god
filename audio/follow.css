@@ -1,0 +1,51 @@
+#readAlong{
+  margin-block:.5rem .85rem;
+  border-block:1px solid var(--line);
+  font:400 .9rem/1.5 var(--ui);
+  color:var(--sand);
+}
+#readAlong summary{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:46px;gap:.8rem;padding-block:.45rem;
+  cursor:pointer;list-style:none;color:var(--gold);font-weight:500;
+}
+#readAlong summary::-webkit-details-marker{display:none}
+#readAlong summary::after{
+  content:"";flex:none;width:.48rem;height:.48rem;
+  margin-inline-end:.4rem;margin-bottom:.25rem;
+  border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);
+}
+#readAlong[open] summary::after{transform:rotate(225deg);margin-bottom:-.25rem}
+#readAlong summary:hover,#readAlong label:hover{color:var(--hi)}
+#readAlong .follow-bar{display:flex;flex-wrap:wrap}
+#readAlong label{display:flex;align-items:center;gap:.5rem;min-height:38px;cursor:pointer}
+#readAlong input{width:17px;height:17px;accent-color:var(--gold);margin:0;flex:none}
+#readAlong p{font-size:.83rem;line-height:1.48;margin-block:0 .9rem}
+#readAlong p:empty{margin:0}
+#readAlong a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.follow-page{
+  position:relative;overflow-y:auto;overscroll-behavior:contain;
+  height:clamp(14rem,35vh,26rem);height:clamp(14rem,35svh,26rem);
+  background:linear-gradient(165deg,#100c08,#0d0906);
+  border-block-start:1px solid var(--line);padding-block:.5rem;
+  scrollbar-width:thin;scrollbar-color:#78623e transparent;
+  font:400 1.075rem/1.63 Georgia,serif;
+}
+.follow-page:is(:lang(ar),:lang(hi),:lang(he),:lang(zh)){font-family:var(--ui);line-height:1.8}
+.follow-page button{
+  display:block;width:100%;text-align:start;white-space:pre-line;
+  color:var(--sand);border-inline-start:2px solid transparent;
+  padding:.55rem clamp(.6rem,2vw,1rem);overflow-wrap:anywhere;
+}
+.follow-page button:first-child{font-weight:600}
+.follow-page button[aria-current]{
+  background:linear-gradient(100deg,#edbd6324,#edbd630e);
+  border-color:var(--gold);color:#ffefc8;
+}
+.follow-page button:focus-visible{outline-offset:-3px}
+@media(min-width:851px) and (min-height:735px){
+  #player.following .art{min-height:0;height:auto;padding:.92rem .65rem .6rem;background:linear-gradient(#21180e,#130e09)}
+  #player.following .art :is(.eyebrow,p){display:none}
+  #player.following .art h1{max-width:none;margin:0;font-size:1.25rem;line-height:1.25}
+  #player.following .follow-page{height:clamp(12rem,calc(100vh - 33rem),24rem)}
+}

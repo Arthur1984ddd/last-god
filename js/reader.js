@@ -25,8 +25,9 @@
   const scienceLabels = {"ru":"Уголок науки","en":"Science Corner","he":"פינת המדע","es":"El rincón de la ciencia","fr":"Le coin des sciences","ar":"ركن العلوم","hi":"विज्ञान का कोना","zh":"科学角"};
   if (scienceLabels[lang]) {
     document.querySelectorAll('header .links, footer .links:first-of-type').forEach(group => {
+      if (group.querySelector?.('[data-science]')) return;
       const link = document.createElement('a');
-      link.href = '../science/?lang=' + lang;
+      link.href = '../science/' + lang + '/';
       link.hreflang = lang;
       link.textContent = scienceLabels[lang];
       link.dataset.goatcounterClick = 'science/' + lang;
@@ -207,7 +208,7 @@
       "Башня у мелеющей реки",
       "Росток яблони",
       "Карточки с цитатами",
-      "История книги и автор",
+      "Моя история",
       "Семь лет до яблока",
       "Карта писем человечества"
     ],
@@ -222,7 +223,7 @@
       "The Tower by a dwindling river",
       "An apple seedling",
       "Quote cards",
-      "The story and the author",
+      "My story",
       "Seven Years to the First Apple",
       "Letters from Earth"
     ],
@@ -237,7 +238,7 @@
       "המגדל ליד הנהר ההולך ומתייבש",
       "נבט של עץ תפוח",
       "כרטיסי ציטוטים",
-      "על הספר ועל המחבר",
+      "הסיפור שלי",
       "שבע שנים עד התפוח הראשון",
       "מפת מכתבי האנושות"
     ],
@@ -252,7 +253,7 @@
       "La Torre junto a un río que se seca",
       "Un manzano recién brotado",
       "Tarjetas con citas",
-      "El autor y la historia del libro",
+      "Mi historia",
       "Siete años hasta la primera manzana",
       "Mapa de las cartas de la humanidad"
     ],
@@ -267,7 +268,7 @@
       "La Tour au bord d’un fleuve qui se tarit",
       "Une jeune pousse de pommier",
       "Citations en images",
-      "L’auteur et la genèse du livre",
+      "Mon histoire",
       "Sept ans avant la première pomme",
       "La carte des lettres de l’humanité"
     ],
@@ -282,7 +283,7 @@
       "البرج بجوار نهر ينحسر ماؤه",
       "برعم شجرة تفّاح",
       "بطاقات الاقتباسات",
-      "قصّة الكتاب ومؤلّفه",
+      "قصّتي",
       "سبع سنوات حتى التفّاحة الأولى",
       "خريطة رسائل البشرية"
     ],
@@ -297,7 +298,7 @@
       "सूखती नदी के किनारे मीनार",
       "सेब का अंकुर",
       "उद्धरण कार्ड",
-      "लेखक और किताब की कहानी",
+      "मेरी कहानी",
       "पहले सेब तक सात साल",
       "मानवता के पत्रों का नक्शा"
     ],
@@ -312,7 +313,7 @@
       "渐渐干涸的河边有一座塔",
       "苹果树幼苗",
       "摘录卡片",
-      "作者与创作缘起",
+      "我的故事",
       "离第一个苹果还有七年",
       "人类来信地图"
     ]
@@ -321,7 +322,7 @@
   if (ui) {
     share.parentNode.classList.add('with-audio');
     document.querySelectorAll('a[href^="../press/"]').forEach(a=>{
-      a.href='../press/?lang='+lang;
+      a.href='../press/'+lang+'/';
       a.hreflang=lang;
     });
     document.querySelectorAll('a[href="../#languages"]').forEach(a=>a.href='../?lang='+lang+'#languages');
@@ -330,7 +331,7 @@
     quote.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7Q3 5 10 4v3q-4 1-4 5h4v7ZM14 19v-7q0-7 7-8v3q-4 1-4 5h4v7Z"/></svg><span></span>';
     quote.lastChild.textContent = ui[0];
     (chapterAudio || share).before(quote);
-    const base = '../quotes/?lang=' + lang;
+    const base = '../quotes/' + lang + '/';
     const hint = ui[1];
     function chapterOf(node) {
       if (!node || !article.contains(node)) return 0;
@@ -346,7 +347,7 @@
       const n = sel && !sel.isCollapsed && chapterOf(sel.anchorNode);
       const selected = n && n === chapterOf(sel.focusNode) ? sel.toString().replace(/\s+/gu,' ').trim() : '';
       const valid = selected && Array.from(selected).length <= 360;
-      quote.href = valid ? base + '#' + new URLSearchParams({ch:n,text:selected}) : base + '&ch=' + chapterNumber.textContent;
+      quote.href = valid ? base + '#' + new URLSearchParams({ch:n,text:selected}) : base + '?ch=' + chapterNumber.textContent;
       quote.title = valid ? ui[2] : hint;
       quote.setAttribute('aria-label',quote.title);
       quote.classList.toggle('picked',Boolean(valid));
@@ -358,7 +359,7 @@
     const authors = document.querySelector('.authors');
     if (authors) {
       const a = document.createElement('a');
-      a.href = '../about/?lang=' + lang;
+      a.href = '../about/' + lang + '/';
       a.textContent = authors.textContent;
       a.title = ui[10];
       authors.replaceChildren(a);
@@ -374,7 +375,7 @@
     const endLinks=document.querySelector('footer .links:first-of-type');
     if(endLinks) for(const [section,label] of [['letters',ui[11]],['map',ui[12]]]){
       const link=document.createElement('a');
-      link.href='../'+section+'/?lang='+lang;
+      link.href='../'+section+'/'+lang+'/';
       link.textContent=label;
       endLinks.append(link);
     }
@@ -392,7 +393,7 @@
       clip.setAttribute('aria-label',descriptions[i]);
       const group = document.createElement('div');
       const see = document.createElement('a');
-      see.href = '../films/?lang=' + lang + '&ch=' + n;
+      see.href = '../films/' + lang + '/' + n + '/';
       see.textContent = ui[3] + ' · 0:44';
       const control = document.createElement('button');
       control.type = 'button';
@@ -421,6 +422,178 @@
       } else prepare();
     });
   }
+  // The reading preferences are shared by all editions. Bookmarks stay per language.
+  function appearance() {
+    const words = {
+      ru: ['Настройки чтения','Закрыть','Тема','Ночная','Пергамент','Светлая','Размер текста','Межстрочный интервал','Уменьшить','Увеличить','Сбросить','Читать без панелей','Коснитесь страницы или нажмите Esc, чтобы вернуть панели.','Показать панели'],
+      en: ['Reading settings','Close','Theme','Night','Parchment','Light','Text size','Line spacing','Decrease','Increase','Reset','Read without controls','Tap the page or press Esc to bring the controls back.','Show controls'],
+      he: ['הגדרות קריאה','סגירה','מראה הדף','לילה','קלף','בהיר','גודל הטקסט','מרווח בין שורות','הקטנה','הגדלה','איפוס','קריאה ללא סרגלים','כדי להחזיר את הסרגלים, הקישו על הדף או לחצו על Esc.','הצגת הסרגלים'],
+      es: ['Ajustes de lectura','Cerrar','Tema','Noche','Pergamino','Claro','Tamaño del texto','Interlineado','Reducir','Aumentar','Restablecer','Leer sin controles','Toca la página o pulsa Esc para volver a mostrar los controles.','Mostrar controles'],
+      fr: ['Réglages de lecture','Fermer','Thème','Nuit','Parchemin','Clair','Taille du texte','Interligne','Réduire','Augmenter','Réinitialiser','Lire sans les commandes','Touchez la page ou appuyez sur Échap pour retrouver les commandes.','Afficher les commandes'],
+      ar: ['إعدادات القراءة','إغلاق','مظهر الصفحة','ليلي','رقّ','فاتح','حجم النصّ','تباعد الأسطر','تقليل','زيادة','إعادة الضبط','القراءة دون أشرطة الأدوات','المس الصفحة أو اضغط على مفتاح Esc لإظهار الأدوات من جديد.','إظهار الأدوات'],
+      hi: ['पढ़ने की सेटिंग','बंद करें','थीम','रात','पुराना काग़ज़','उजली','अक्षरों का आकार','पंक्तियों के बीच की दूरी','घटाएँ','बढ़ाएँ','रीसेट करें','बिना बटन के पढ़ें','बटन फिर से दिखाने के लिए पन्ने पर टैप करें या Esc दबाएँ।','बटन दिखाएँ'],
+      zh: ['阅读设置','关闭','主题','夜间','羊皮纸','明亮','字号','行距','减小','增大','重置','沉浸阅读','轻触页面或按 Esc 键即可恢复工具栏。','显示工具栏']
+    };
+    const [label, close, theme, night, paper, light, size, leading, less, more, reset, focus, tip, exit] = words[lang] || words.en;
+    const root = document.documentElement;
+    const dialog = document.createElement('dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    const storage = 'last-god-reading';
+    const dark = window.matchMedia?.('(prefers-color-scheme: dark)') || {matches:false};
+    const papers = ['night','paper','light'];
+    const sizes = [80,90,100,110,120,130,140,155,170,185,200];
+    const lines = ['ar','hi','zh'].includes(lang) ? [1.55,1.7,1.85,2,2.2,2.4] : [1.35,1.5,1.64,1.8,2,2.2];
+    const defaults = () => ({ paper:null, size:2, leading:2 });
+    let prefs=defaults();
+    try {
+      const data=JSON.parse(localStorage.getItem(storage));
+      if (data && papers.includes(data.paper)) prefs.paper=data.paper;
+      if (data && Number.isInteger(data.size) && sizes[data.size]) prefs.size=data.size;
+      if (data && Number.isInteger(data.leading) && lines[data.leading]) prefs.leading=data.leading;
+    } catch (_) {}
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className=cls;
+      if (text) node.textContent=text;
+      return node;
+    }
+    function button(cls, text, name, onClick) {
+      const node=el('button',cls,text);
+      node.type='button';
+      node.setAttribute('aria-label',name);
+      node.title=name;
+      node.addEventListener('click',onClick);
+      return node;
+    }
+    const launcher=button('reader-open','Aa',label,()=>{
+      message.textContent='';
+      dialog.showModal();
+    });
+    launcher.setAttribute('aria-haspopup','dialog');
+    launcher.setAttribute('aria-controls','reader-preferences');
+    share.before(launcher);
+    dialog.className='reader-prefs';
+    dialog.id='reader-preferences';
+    dialog.setAttribute('aria-labelledby','reader-label');
+    const top=el('div','reader-title');
+    const title=el('h2',null,label);
+    title.id='reader-label';
+    top.append(title,button('reader-close','×',close,()=>dialog.close()));
+    const preview=el('p','reader-preview',article.querySelector('p').textContent);
+    preview.setAttribute('aria-hidden','true');
+    const themes=el('fieldset','reader-themes');
+    const samples=el('div');
+    const swatches=papers.map((value,i)=>{
+      const name=[night,paper,light][i];
+      const picker=button('reader-swatch',name,name,()=>change('paper',value));
+      picker.dataset.swatch=value;
+      samples.append(picker);
+      return picker;
+    });
+    themes.append(el('legend',null,theme),samples);
+    dialog.append(top,preview,themes);
+    const number=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+    const percent=new Intl.NumberFormat(lang,{style:'percent'});
+    function stepper(prop,name,values,format) {
+      const row=el('div','reader-setting');
+      row.setAttribute('role','group');
+      row.setAttribute('aria-label',name);
+      const output=el('output');
+      output.setAttribute('aria-label',name);
+      const steps=[-1,1].map((step,i)=>button('reader-step',i?'+':'−',(i?more:less)+' · '+name,()=>{
+        const next=prefs[prop]+step;
+        if (next>=0 && next<values.length) change(prop,next);
+      }));
+      row.append(el('span',null,name),steps[0],output,steps[1]);
+      dialog.append(row);
+      return () => {
+        output.textContent=format(values[prefs[prop]]);
+        steps[0].setAttribute('aria-disabled',String(prefs[prop]===0));
+        steps[1].setAttribute('aria-disabled',String(prefs[prop]===values.length-1));
+      };
+    }
+    const showSize=stepper('size',size,sizes,n=>percent.format(n/100));
+    const showLeading=stepper('leading',leading,lines,n=>number.format(n));
+    const actions=el('div','reader-actions');
+    const enter=button('reader-enter',focus,focus,()=>{
+      dialog.close();
+      setFocus(true);
+    });
+    const hint=el('p','reader-hint',tip);
+    hint.id='reader-hint';
+    enter.setAttribute('aria-describedby',hint.id);
+    actions.append(button('reader-reset',reset,reset,()=>change()),enter);
+    dialog.append(actions,hint);
+    dialog.addEventListener('click',event=>{
+      if (event.target!==dialog) return;
+      const box=dialog.getBoundingClientRect();
+      if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close();
+    });
+    const leave=button('reader-leave',exit,exit,()=>setFocus(false));
+    leave.hidden=true;
+    document.body.append(dialog,leave);
+
+    // Remember the visible paragraph and the fraction read within it during reflow.
+    function keepPlace(apply) {
+      const y=bar.offsetHeight+24;
+      const block=blocks[Math.max(0,seek(blocks,y))];
+      const before=block.getBoundingClientRect();
+      const ratio=before.height ? Math.max(0,Math.min(1,(y-before.top)/before.height)) : 0;
+      const delta=before.top+ratio*before.height-y;
+      apply();
+      const after=block.getBoundingClientRect();
+      const shift=after.top+ratio*after.height-bar.offsetHeight-24-delta;
+      if (Math.abs(shift)>.5) window.scrollBy(0,shift);
+      schedule();
+    }
+    function render() {
+      if (prefs.paper) root.dataset.paper=prefs.paper;
+      else delete root.dataset.paper;
+      const value=prefs.paper || (dark.matches?'night':'paper');
+      swatches.forEach((node,i)=>node.setAttribute('aria-pressed',String(papers[i]===value)));
+      root.style.setProperty('--reading-scale',String(sizes[prefs.size]/100));
+      root.style.setProperty('--reading-leading',String(lines[prefs.leading]));
+      showSize();
+      showLeading();
+    }
+    function change(prop,value) {
+      if (prop) prefs[prop]=value;
+      else prefs=defaults();
+      keepPlace(render);
+      try { localStorage.setItem(storage,JSON.stringify(prefs)); } catch (_) {}
+    }
+    dark.addEventListener?.('change',render);
+    render();
+
+    // Focus mode is transient. A new visit always offers navigation and downloads.
+    let hideTimer;
+    function setFocus(on) {
+      if (on===root.hasAttribute('data-reading-focus')) return;
+      clearTimeout(hideTimer);
+      keepPlace(()=>{
+        root.toggleAttribute('data-reading-focus',on);
+        leave.hidden=!on;
+        leave.classList.remove('quiet');
+      });
+      if (on) {
+        // Let Space and the arrow keys keep scrolling the page. Tab restores the button.
+        leave.blur();
+        hideTimer=setTimeout(()=>leave.classList.add('quiet'),3400);
+      } else launcher.focus({preventScroll:true});
+    }
+    document.addEventListener('keydown',event=>{
+      if (event.key==='Escape' && !event.defaultPrevented && !dialog.open) setFocus(false);
+    });
+    document.addEventListener('click',event=>{
+      if (leave.hidden || dialog.contains(event.target) || event.target.closest('button,a,input,select,textarea,summary')) return;
+      if (window.getSelection()?.isCollapsed===false) return;
+      setFocus(false);
+    });
+    window.addEventListener('hashchange',()=>{
+      if (location.hash==='#contents' || location.hash==='#top') setFocus(false);
+    });
+  }
+  appearance();
   bar.hidden = false;
   showMark();
   addEventListener('scroll', schedule, {passive:true});

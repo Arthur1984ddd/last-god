@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0d0906">
 <meta name="description" content="Герои книги хотят попробовать первое яблоко. До него семь лет. Три ИИ ответили. Какой ответ вы прочли бы мальчику?">
 <link rel="icon" href="../icon.png">
-<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/letters/">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/letters/ru/">
 <meta property="og:title" content="Семь лет до яблока · Seven Years to the First Apple">
 <meta property="og:description" content="Три ИИ ответили на одно письмо. Кому вы доверили бы эти семь лет?">
 <meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
@@ -167,6 +167,7 @@ function button(parent,label,callback){
 }
 function translate(){
  const lang=locale.lang,t=content();
+ document.querySelector('link[rel=canonical]').href='https://arthur1984ddd.github.io/last-god/letters/'+lang+'/';
  for(const id of fields) byId(id).textContent=t[id];
  for(const id of ['languageNote','localCopy']){
   byId(id).textContent=t[id]||'';

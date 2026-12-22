@@ -4,7 +4,7 @@
 <title>Короткометражки · Приход последнего бога</title>
 <meta name="description" content="Три притчи о первом желании, коте и письме. Текст, голоса аудиокниги и короткие фильмы на русском и английском.">
 <meta name="theme-color" content="#0b0805"><link rel="icon" href="../icon.png">
-<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/films/">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/films/ru/32/">
 <meta property="og:title" content="Короткометражки · Short films"><meta property="og:description" content="Три притчи о первом желании, коте и письме. Текст, голоса аудиокниги и короткие фильмы на русском и английском.">
 <meta property="og:url" content="https://arthur1984ddd.github.io/last-god/films/"><meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -208,7 +208,7 @@ function meta(title,description){
   for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) tag.content=title;
   for (const tag of document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')) tag.content=tag.content.replace(/\/\w{2}\.jpg$/, '/'+lang+'.jpg');
   const url=new URL(location.href);
-  url.search='?lang='+lang; url.hash='';
+  url.search='';url.pathname=url.pathname.replace(/index\.html$/,'')+lang+'/'+current+'/';url.hash='';
   document.querySelector('link[rel="canonical"]').href=url.href;
   document.querySelector('meta[property="og:url"]').content=url.href;
 }

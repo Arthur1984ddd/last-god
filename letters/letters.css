@@ -1,0 +1,64 @@
+
+:root{--paper:#f1e5cf;--gold:#ecc878;--soft:#cfb996;--edge:#5c462a;--display:"Cormorant Garamond",Georgia,serif;color-scheme:dark;background:#0d0906;color:var(--paper);font:1rem/1.65 "LG Text",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;padding:0 5vw 4rem;background:radial-gradient(ellipse 64rem 36rem at 50% 6rem,#281a0c55,transparent)}
+[hidden]{display:none!important}
+a,button{color:var(--gold);text-decoration-color:#907145;text-underline-offset:.24em}
+a:hover,button:hover{color:#ffe6a7}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button,textarea{font:inherit;border:1px solid var(--edge);border-radius:2px;background:none}
+button,summary{cursor:pointer}
+button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.52rem 1.1rem;line-height:1.35;text-align:center}
+button:hover{border-color:var(--gold)}
+.action{background:var(--gold);color:#231300;text-decoration:none;border:1px solid var(--gold);font-weight:500}
+.action:hover{background:#ffe19a;color:#140e07}
+nav,main,footer{max-width:69rem;margin:auto}
+nav{border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.72rem 0}
+nav a{text-decoration:none}
+
+header{text-align:center;max-width:46rem;margin:clamp(2rem,5vw,4rem) auto 2.4rem}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{font:600 clamp(2.45rem,6vw,4.8rem)/1.08 var(--display);text-wrap:balance;color:var(--gold)}
+h2{font-size:clamp(1.93rem,3.5vw,2.65rem);margin:.65rem auto 1.65rem}
+h3{font-size:1.65rem}
+.eyebrow{display:block;font:600 .97rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin-bottom:.75rem}
+.lead{max-width:36rem;margin:1.25rem auto 0;text-wrap:pretty}
+blockquote{white-space:pre-line;max-width:35rem;margin:1.55rem auto;font:italic 500 clamp(1.45rem,2.6vw,1.85rem)/1.3 var(--display);text-wrap:balance}
+blockquote::before{content:"";display:block;width:3.5rem;height:1px;margin:1.2rem auto;background:var(--edge)}
+.row{display:flex;justify-content:center;gap:.55rem 1.2rem;align-items:center;flex-wrap:wrap}
+.row a:not(.action){display:inline-flex;min-height:44px;align-items:center}
+section{text-align:center;margin:2.75rem auto;scroll-margin-top:1.6rem}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+article{padding:1.6rem clamp(1.1rem,2.2vw,1.75rem);border:1px solid var(--edge);background:linear-gradient(125deg,#21170e,#150e09 78%);display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:start}
+article h3{text-align:center}
+article p{white-space:pre-line;align-self:stretch;line-height:1.55}
+article button{margin-top:auto;width:100%}
+article[data-chosen="true"]{border-color:var(--gold);box-shadow:inset 0 0 35px #efbd6213}
+article button[aria-pressed=true]{background:#3c2b16;color:#ffdd8e;border-color:var(--gold)}
+.note,.meta,footer{font-size:.92rem;color:var(--soft);line-height:1.6}
+.note{margin:.9rem auto}
+.meta{display:block;letter-spacing:0;font:400 .92rem/1.6 "LG Text",Georgia,serif;text-align:center}
+.narrow{max-width:43rem;margin-inline:auto}
+.rule{border-top:1px solid var(--edge);padding-top:2.1rem}
+#resultText,#key{margin:0 auto 1.2rem}
+#key{color:var(--gold);font:600 1.4rem/1.5 var(--display)}
+#result button{margin-bottom:1rem}
+details{margin:2rem auto;text-align:start}
+summary{color:var(--gold);padding:.75rem 0}
+details p{margin:.8rem 0}
+textarea{display:block;width:100%;padding:1.05rem;color:var(--paper);background:#16100b;resize:vertical;min-height:9rem;line-height:1.5}
+textarea::placeholder{color:#b49d7c}
+#counter{display:block;text-align:end}
+#status{min-height:1.6rem;text-align:center;color:var(--gold);margin:1rem auto}
+footer{text-align:center}
+@media (max-width:850px){#cards{grid-template-columns:1fr;max-width:35rem;margin:auto}article{padding:1.25rem}nav{font-size:.92rem}.row{gap:.45rem .9rem}header{margin-top:2rem}.eyebrow{font-size:.85rem}section{margin:2rem auto}}
+nav a{min-width:0}
+nav .book-language{flex-shrink:0}
+body{overflow-wrap:anywhere}
+:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) blockquote{font-style:normal}
+html:is(:lang(ar),:lang(he),:lang(hi),:lang(zh)) :is(article p,.lead,details p){font-family:system-ui,sans-serif;line-height:1.72}
+#request{padding-inline-start:1.1rem;border-inline-start:1px solid var(--edge);margin:1.2rem 0}
+#translations{max-width:46rem}
+#counter:dir(ltr){text-align:right}
+[dir=rtl] #counter:dir(ltr){text-align:left}
+@media(max-width:480px){nav{gap:.55rem}.row .action{padding-inline:.8rem}}

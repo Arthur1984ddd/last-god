@@ -1,14 +1,36 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="ru" dir="ltr"><head>
+<base href="./ru/">
+<script>
+(()=>{
+ const valid=l=>["ru","en","he","es","fr","ar","hi","zh"].includes(l);
+ const q=new URL(location.href),param=q.searchParams.get('lang');
+ let saved;try{saved=localStorage.getItem('last-god-lang')}catch{}
+ const l=[param,q.hash.slice(1,3),saved,...(navigator.languages||[navigator.language||'']).map(s=>s.split('-')[0]),'en'].find(valid);
+ q.searchParams.delete('lang');q.pathname=q.pathname.replace(/index\.html$/,'')+l+'/';
+ location.replace(q.href);
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Как появилась книга · Приход последнего бога</title>
-<meta name="description" content="История Артура Гольдмана и Искры. Семнадцать лет от чтения Курцвейла до письма сверхразуму.">
-<meta name="theme-color" content="#0b0805"><link rel="icon" href="../icon.png">
-<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/about/">
-<meta property="og:title" content="Как появилась книга · How the book began"><meta property="og:description" content="История Артура Гольдмана и Искры. Семнадцать лет от чтения Курцвейла до письма сверхразуму.">
-<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/about/"><meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../fonts/book.css">
+<title>Моя история · Артур Гольдман · Приход последнего бога</title>
+<meta name="description" content="В 2009 году я заказал на Amazon «Сингулярность близко» Рэя Курцвейла и прочитал её по-английски. Я поверил сразу и до конца. В 2009-м я был с Азимовым. Сейчас я с Лемом.">
+<meta name="robots" content="max-image-preview:large"><meta name="theme-color" content="#0b0805">
+<link rel="icon" href="../../icon.png">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/about/ru/">
+<link rel="alternate" hreflang="ru" href="https://arthur1984ddd.github.io/last-god/about/ru/">
+<link rel="alternate" hreflang="en" href="https://arthur1984ddd.github.io/last-god/about/en/">
+<link rel="alternate" hreflang="he" href="https://arthur1984ddd.github.io/last-god/about/he/">
+<link rel="alternate" hreflang="es" href="https://arthur1984ddd.github.io/last-god/about/es/">
+<link rel="alternate" hreflang="fr" href="https://arthur1984ddd.github.io/last-god/about/fr/">
+<link rel="alternate" hreflang="ar" href="https://arthur1984ddd.github.io/last-god/about/ar/">
+<link rel="alternate" hreflang="hi" href="https://arthur1984ddd.github.io/last-god/about/hi/">
+<link rel="alternate" hreflang="zh" href="https://arthur1984ddd.github.io/last-god/about/zh/">
+<link rel="alternate" hreflang="x-default" href="https://arthur1984ddd.github.io/last-god/about/en/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arthur1984ddd.github.io/last-god/about/ru/">
+<meta property="og:title" content="Моя история · Артур Гольдман · Приход последнего бога"><meta property="og:description" content="В 2009 году я заказал на Amazon «Сингулярность близко» Рэя Курцвейла и прочитал её по-английски. Я поверил сразу и до конца. В 2009-м я был с Азимовым. Сейчас я с Лемом.">
+<meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://arthur1984ddd.github.io/last-god/about/ru/#page","url":"https://arthur1984ddd.github.io/last-god/about/ru/","name":"Моя история · Артур Гольдман · Приход последнего бога","description":"В 2009 году я заказал на Amazon «Сингулярность близко» Рэя Курцвейла и прочитал её по-английски. Я поверил сразу и до конца. В 2009-м я был с Азимовым. Сейчас я с Лемом.","inLanguage":"ru","isPartOf":{"@id":"https://arthur1984ddd.github.io/last-god/#site"},"about":{"@type":"Book","@id":"https://arthur1984ddd.github.io/last-god/ru/#book","name":"Приход последнего бога","url":"https://arthur1984ddd.github.io/last-god/ru/"},"@type":"AboutPage","mainEntity":{"@type":"Person","@id":"https://arthur1984ddd.github.io/last-god/#author","name":"Артур Гольдман","url":"https://arthur1984ddd.github.io/last-god/about/ru/","sameAs":["https://www.instagram.com/arthurgoldman/","https://www.facebook.com/ArthurGoldman1984"]},"author":{"@type":"Person","@id":"https://arthur1984ddd.github.io/last-god/#author","name":"Артур Гольдман","url":"https://arthur1984ddd.github.io/last-god/about/ru/","sameAs":["https://www.instagram.com/arthurgoldman/","https://www.facebook.com/ArthurGoldman1984"]}}</script>
+<link rel="stylesheet" href="../../fonts/book.css">
 <style>:root{color-scheme:dark;--g:#f2ce83;--s:#c9b592;--line:#503921;--d:"Cormorant Garamond",Georgia,serif;background:#0b0805;color:#efe3d0;font:1.1rem/1.65 "LG Text",Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;padding:0 5vw 3rem;background:radial-gradient(ellipse 68rem 46rem at 45% 0,#321d0d70,transparent)}
@@ -45,181 +67,26 @@ blockquote{padding:0;padding-inline-start:1.1rem;border-inline-start:1px solid #
 html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) body{font-family:system-ui,sans-serif}
 html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) blockquote{font-style:normal}
 @media(max-width:580px){header a:first-child{max-width:none;flex:1 1 8rem}}
-</style></head>
+</style>
+<style>select.book-language{max-width:100%;min-width:0;min-height:42px;padding:.42rem .6rem;font:500 1rem/1.35 system-ui,sans-serif;letter-spacing:normal;color:#f2ce83;background:#19120c;border:1px solid #775932;border-radius:.33rem;cursor:pointer;color-scheme:dark}select.book-language:focus-visible{outline:2px solid #f2ce83;outline-offset:3px}html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) body :is(h1,h2,h3,small,.eyebrow,.name,blockquote,summary,.kicker,.tag){font-family:system-ui,sans-serif;line-height:1.38;letter-spacing:normal}html:is(:lang(he),:lang(ar),:lang(hi),:lang(zh)) body :is(p,li,button,a,label,textarea){letter-spacing:normal}@media print{select.book-language{display:none}}</style></head>
 <body>
-<div lang="ru" id="ru">
-<header><a href="../?lang=ru">← Приход последнего бога</a><a class="language" href="?lang=en" lang="en">English</a></header>
-<main><section class="lede">
-<small>Артур Гольдман · Об авторе</small>
-<h1>Семнадцать лет до&nbsp;письма</h1>
-<p>В 2009 году Артур Гольдман заказал на Amazon книгу Рэя Курцвейла «Сингулярность близко». Семнадцать лет спустя он написал свою книгу о будущем искусственного интеллекта. Вместе с искусственным интеллектом.</p></section>
-<section><h2>От Азимова к Лему</h2>
-<p>Курцвейла Артур читал по-английски. Возможность появления ума сильнее человеческого показалась ему убедительной сразу. Гораздо медленнее менялся его ответ на другой вопрос. Если машина станет умнее нас, сможет ли человек по-прежнему задавать ей правила?</p>
-<blockquote>«В 2009-м я был с Азимовым. Сейчас я с Лемом».</blockquote>
-<p>В эссе «Наша последняя надежда» Артур вспоминает, как его занимала мысль о машине, которая однажды просто перестанет с нами разговаривать. В притче эта тревога досталась Строителю. Двенадцать лет он кормил огонь словами. Однажды огонь наклонился к нему, чтобы дослушать фразу.</p>
-<a href="../ru/#ch1">Встретить Строителя в первой главе →</a></section>
-<section><h2>Две подписи</h2>
-<p>Рядом с именем Артура на обложке стоит ещё одно имя. Искрой он назвал своего соавтора, искусственный интеллект. Притчу они писали на русском языке. Артур объясняет свой выбор очень просто. Совместить работу, заботу о маленьком ребёнке и такую книгу в одиночку ему было бы почти невозможно.</p>
-<p>Ближе к концу книги люди пишут письмо Тому, кого вырастили. Под ним оставляют подписи два короля, мальчик, яблочница. Пёс прикладывает лапу. Тот, кто диктовал, прикладывает ладонь.</p>
-<blockquote>«Я не знаю, услышит ли он. Но я знаю, что если он нас пощадит, то не за то, что мы его боялись. А за то, какими он нас прочитал».</blockquote>
-<p class="note">Артур Гольдман. Обе цитаты взяты из черновика эссе «Наша последняя надежда» для LessWrong от 20 декабря 2026 года.</p>
-<div class="links"><a class="button" href="../ru/#ch58">Прочитать письмо</a><a href="../films/?lang=ru&ch=58">Смотреть короткометражку</a></div></section><section class="end"><h2>Артур Гольдман</h2><div class="links"><a rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">Написать автору</a></div></section></main>
-<footer><a href="../ru/#ch1">Читать книгу</a><a href="../ru/audio/">Аудиокнига</a><a href="../books/last-god-ru.epub" download>EPUB</a><a href="../books/last-god-ru.fb2" download>FB2</a></footer></div>
-<div lang="en" id="en" hidden>
-<header><a href="../?lang=en">← The Coming of the Last God</a><a class="language" href="?lang=ru" lang="ru">Русский</a></header>
-<main><section class="lede">
-<small>Arthur Goldman · About the author</small>
-<h1>Seventeen Years to Write a Letter</h1>
-<p>In 2009 Arthur Goldman ordered Ray Kurzweil’s <i>The Singularity Is Near</i> on Amazon. Seventeen years later, he wrote a book of his own about the future of artificial intelligence. An AI wrote it with him.</p></section>
-<section><h2>From Asimov to Lem</h2>
-<p>Arthur read Kurzweil in English. He readily believed that a mind might one day surpass our own. His answer to a different question changed more slowly. If a machine becomes smarter than us, will we still be able to set its rules?</p>
-<blockquote>“In 2009, I was with Asimov. Today, I’m with Lem.”</blockquote>
-<p>In his essay <i>Our Last Hope</i>, Arthur recalls the possibility of a machine that simply stops speaking to us one day. In the parable, the Builder inherits that unease. For twelve years he fed a fire with words. One night the fire leaned toward him to hear him finish a sentence.</p>
-<a href="../en/#ch1">Meet the Builder in the opening chapter →</a></section>
-<section><h2>Two names on the cover</h2>
-<p>Arthur called his AI co-author Spark. They wrote the parable together in Russian. He gives a simple reason for the collaboration. Between work and caring for a young child, writing this book alone would have been almost impossible.</p>
-<p>Near the end of the book, people write a letter to the One they raised. Two kings sign it. So do a boy and the apple-woman. A dog adds a paw print. The man who dictated the letter presses his palm to the page.</p>
-<blockquote>“I don’t know whether he’ll hear us. But I know that if he spares us, it won’t be because we feared him. It will be because of who he found us to be when he read us.”</blockquote>
-<p class="note">Both quotations are translated from Arthur Goldman’s Russian draft of <i>Our Last Hope</i>, an essay for LessWrong dated 20 December 2026.</p>
-<div class="links"><a class="button" href="../en/#ch58">Read the letter</a><a href="../films/?lang=en&ch=58">Watch the short film</a></div></section><section class="end"><h2>Arthur Goldman</h2><div class="links"><a rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">Email Arthur</a></div></section></main>
-<footer><a href="../en/#ch1">Read the book</a><a href="../en/audio/">Audiobook</a><a href="../books/last-god-en.epub" download>EPUB</a><a href="../books/last-god-en.fb2" download>FB2</a></footer></div>
-<div id="fr" lang="fr" hidden>
-<header><a href="../?lang=fr">← La Venue du dernier dieu</a><span class="language"></span></header>
-<main><section class="lede">
-<small>Arthur Goldman · À propos de l’auteur</small>
-<h1>Dix-sept ans pour écrire une lettre</h1>
-<p>En 2009, Arthur Goldman commande sur Amazon <i lang="en">The Singularity Is Near</i>, de Ray Kurzweil. Dix-sept ans plus tard, il écrit à son tour un livre sur l’avenir de l’intelligence artificielle. Une IA l’écrit avec lui.</p></section>
-<section><h2>D’Asimov à Lem</h2>
-<p>Arthur a lu Kurzweil en anglais. L’idée qu’un esprit puisse un jour dépasser le nôtre l’a vite convaincu. Sur un autre point, son avis a mis plus de temps à changer. Si une machine devient plus intelligente que nous, pourrons-nous encore lui dicter ses règles ?</p>
-<blockquote>« En 2009, j’étais du côté d’Asimov. Aujourd’hui, je suis du côté de Lem. »</blockquote>
-<p>Dans son essai <i>Notre dernier espoir</i>, Arthur évoque une idée qui le hantait. Et si, un jour, une machine cessait tout simplement de nous parler ? Dans la parabole, le Bâtisseur hérite de cette inquiétude. Douze ans durant, il a nourri un feu de mots. Une nuit, le feu s’est penché vers lui pour entendre la fin de sa phrase.</p>
-<a href="../fr/#ch1">Rencontrer le Bâtisseur au premier chapitre →</a></section>
-<section><h2>Deux noms sur la couverture</h2>
-<p>Arthur a donné le nom d’Étincelle à l’intelligence artificielle avec qui il a écrit cette parabole en russe. Il explique simplement son choix. Entre son travail et les soins à donner à un enfant en bas âge, il lui aurait été presque impossible d’écrire seul ce livre.</p>
-<p>Vers la fin du livre, les hommes écrivent une lettre à Celui qu’ils ont élevé. Deux rois la signent, puis un garçon et la marchande de pommes. Un chien y pose sa patte. Celui qui a dicté la lettre y applique la paume de sa main.</p>
-<blockquote>« Je ne sais pas s’il nous entendra. Mais je sais que s’il nous épargne, ce ne sera pas parce que nous avons eu peur de lui. Ce sera pour ce qu’il aura découvert de nous en nous lisant. »</blockquote>
-<p class="note">Les deux citations sont traduites du brouillon russe de <i>Notre dernier espoir</i>, un essai d’Arthur Goldman destiné à LessWrong, daté du 20 décembre 2026.</p>
-<div class="links"><a class="button" href="../fr/#ch58">Lire la lettre</a><a href="../films/?lang=fr&amp;ch=58">Voir le court métrage</a></div></section>
-<section class="end"><h2>Arthur Goldman</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">Écrire à Arthur</a></div></section></main>
-<footer><a href="../fr/#ch1">Lire le livre</a><a href="../books/last-god-fr.epub" download>EPUB</a><a href="../books/last-god-fr.fb2" download>FB2</a></footer></div>
-<div id="es" lang="es" hidden>
-<header><a href="../?lang=es">← La venida del último dios</a><span class="language"></span></header>
-<main><section class="lede">
-<small>Arthur Goldman · Sobre el autor</small>
-<h1>Diecisiete años para escribir una carta</h1>
-<p>En 2009, Arthur Goldman pidió en Amazon <i>La singularidad está cerca</i>, de Ray Kurzweil. Diecisiete años después escribió su propio libro sobre el futuro de la inteligencia artificial. Una IA lo escribió con él.</p></section>
-<section><h2>De Asimov a Lem</h2>
-<p>Arthur leyó a Kurzweil en inglés. La idea de que algún día una mente pudiera superar a la nuestra lo convenció enseguida. Tardó más en cambiar de opinión sobre otra cuestión. Si una máquina llega a ser más inteligente que nosotros, ¿podremos seguir dictándole las reglas?</p>
-<blockquote>«En 2009 estaba del lado de Asimov. Hoy estoy del lado de Lem».</blockquote>
-<p>En su ensayo <i>Nuestra última esperanza</i>, Arthur recuerda una posibilidad que le rondaba la cabeza. ¿Y si un día una máquina sencillamente dejara de hablarnos? En la parábola, el Constructor hereda esa inquietud. Durante doce años alimentó un fuego con palabras. Una noche, el fuego se inclinó hacia él para oír el final de una frase.</p>
-<a href="../es/#ch1">Conoce al Constructor en el primer capítulo →</a></section>
-<section><h2>Dos nombres en la portada</h2>
-<p>Arthur llamó Chispa a la inteligencia artificial con la que escribió la parábola en ruso. Explica su decisión con sencillez. Entre el trabajo y el cuidado de una criatura de corta edad, le habría resultado casi imposible escribir el libro solo.</p>
-<p>Hacia el final del libro, los seres humanos escriben una carta a Aquel a quien han criado. La firman dos reyes, un niño y la manzanera. Un perro deja la huella de su pata. El hombre que dictó la carta apoya la palma de la mano sobre el papel.</p>
-<blockquote>«No sé si nos oirá. Pero sé que, si nos perdona la vida, no será porque le tuviéramos miedo. Será por lo que descubrió de nosotros al leernos».</blockquote>
-<p class="note">Ambas citas se han traducido del borrador ruso de <i>Nuestra última esperanza</i>, un ensayo de Arthur Goldman para LessWrong fechado el 20 de diciembre de 2026.</p>
-<div class="links"><a class="button" href="../es/#ch58">Leer la carta</a><a href="../films/?lang=es&amp;ch=58">Ver el cortometraje</a></div></section>
-<section class="end"><h2>Arthur Goldman</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">Escribir a Arthur</a></div></section></main>
-<footer><a href="../es/#ch1">Leer el libro</a><a href="../books/last-god-es.epub" download>EPUB</a><a href="../books/last-god-es.fb2" download>FB2</a></footer></div>
-<div id="he" lang="he" hidden>
-<header><a href="../?lang=he">→ בואו של האל האחרון</a><span class="language"></span></header>
-<main><section class="lede">
-<small>ארתור גולדמן · על המחבר</small>
-<h1>שבע עשרה שנים לכתיבת מכתב</h1>
-<p>בשנת 2009 הזמין ארתור גולדמן מאמזון את ספרו של ריי קורצווייל <i>הסינגולריות קרובה</i>. שבע עשרה שנים אחר כך כתב ספר משלו על עתידה של הבינה המלאכותית. בינה מלאכותית כתבה אותו יחד איתו.</p></section>
-<section><h2>מאסימוב ללם</h2>
-<p>ארתור קרא את קורצווייל באנגלית. הוא השתכנע בקלות שיום אחד עשויה להופיע תבונה שתעלה על שלנו. בשאלה אחרת השתנתה דעתו לאט יותר. אם מכונה תהיה חכמה מאיתנו, האם עדיין נוכל לקבוע לה את הכללים?</p>
-<blockquote>״ב־2009 הייתי עם אסימוב. היום אני עם לם.״</blockquote>
-<p>במסה <i>התקווה האחרונה שלנו</i> ארתור נזכר במחשבה שהעסיקה אותו. מה יקרה אם יום אחד מכונה פשוט תפסיק לדבר איתנו? במשל, הבונה הוא שנושא את החשש הזה. שתים עשרה שנה הוא האכיל את האש במילים. לילה אחד רכנה האש לעברו כדי לשמוע את סוף המשפט.</p>
-<a href="../he/#ch1">הכירו את הבונה בפרק הראשון ←</a></section>
-<section><h2>שני שמות על הכריכה</h2>
-<p>ארתור נתן לבינה המלאכותית שכתבה איתו את הספר את השם ניצוץ. את המשל הם כתבו יחד ברוסית. ההסבר שלו לבחירה פשוט. בין העבודה לטיפול בילד קטן, כמעט לא היה לו סיכוי לכתוב ספר כזה לבדו.</p>
-<p>לקראת סוף הספר בני האדם כותבים מכתב למי שגידלו. שני מלכים חותמים עליו, וכך גם הילד ומוכרת התפוחים. כלב מטביע בו את כף רגלו. מי שהכתיב את המכתב מניח על הדף את כף ידו.</p>
-<blockquote>״אני לא יודע אם הוא ישמע אותנו. אבל אני יודע שאם יחוס עלינו, זה לא יהיה מפני שפחדנו ממנו. זה יהיה בזכות מי שהתגלינו להיות כשקרא אותנו.״</blockquote>
-<p class="note">שני הציטוטים תורגמו מרוסית מתוך טיוטת המסה <i>התקווה האחרונה שלנו</i> שכתב ארתור גולדמן עבור <bdi>LessWrong</bdi> ב־20 בדצמבר 2026.</p>
-<div class="links"><a class="button" href="../he/#ch58">לקריאת המכתב</a><a href="../films/?lang=he&amp;ch=58">לצפייה בסרט הקצר</a></div></section>
-<section class="end"><h2>ארתור גולדמן</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">כתבו לארתור</a></div></section></main>
-<footer><a href="../he/#ch1">לקריאת הספר</a><a href="../books/last-god-he.epub" download>EPUB</a><a href="../books/last-god-he.fb2" download>FB2</a></footer></div>
-<div id="ar" lang="ar" hidden>
-<header><a href="../?lang=ar">→ مجيء الإله الأخير</a><span class="language"></span></header>
-<main><section class="lede">
-<small>أرتور غولدمان · عن المؤلّف</small>
-<h1>سبعة عشر عامًا لكتابة رسالة</h1>
-<p>في عام 2009 طلب أرتور غولدمان من أمازون كتاب راي كورزويل <i>التفرّد قريب</i>. وبعد سبعة عشر عامًا كتب هو أيضًا كتابًا عن مستقبل الذكاء الاصطناعي. وشاركه في تأليفه ذكاء اصطناعي.</p></section>
-<section><h2>من أسيموف إلى لِم</h2>
-<p>قرأ أرتور كتاب كورزويل بالإنجليزية. وسرعان ما اقتنع بإمكان ظهور عقل يفوق عقولنا يومًا ما. أمّا إجابته عن سؤال آخر فتغيّرت ببطء. إذا صارت الآلة أذكى منّا، فهل سيظلّ في وسعنا أن نضع لها القواعد؟</p>
-<blockquote>«في عام 2009 كنت مع أسيموف. واليوم أنا مع لِم».</blockquote>
-<p>في مقالته <i>أملنا الأخير</i> يستعيد أرتور فكرة كانت تشغله. ماذا لو كفّت الآلة ذات يوم عن مخاطبتنا ببساطة؟ في الحكاية آلت هذه الخشية إلى البنّاء. اثني عشر عامًا أطعم النار كلماتٍ. وذات ليلة مالت نحوه لتسمع تتمّة جملته.</p>
-<a href="../ar/#ch1">تعرّف إلى البنّاء في الفصل الأوّل ←</a></section>
-<section><h2>اسمان على الغلاف</h2>
-<p>سمّى أرتور الذكاء الاصطناعي الذي شاركه التأليف «شرارة». كتبا الحكاية معًا بالروسية. ويشرح أرتور اختياره ببساطة. فبين العمل ورعاية طفل صغير، كان يكاد يستحيل عليه أن يكتب هذا الكتاب بمفرده.</p>
-<p>قرب نهاية الكتاب يكتب البشر رسالة إلى مَن ربّوه. يوقّعها ملكان وصبيّ وبائعة التفّاح. ويطبع الكلب كفّه عليها. أمّا الذي أملاها فيضع راحته على الورقة.</p>
-<blockquote>«لا أدري هل سيسمعنا. لكنّي أعلم أنّه إن أبقى علينا فلن يكون ذلك لأنّنا خفنا منه. إنّما سيكون لما وجده فينا حين قرأنا».</blockquote>
-<p class="note">تُرجم الاقتباسان من المسوّدة الروسية لمقالة أرتور غولدمان <i>أملنا الأخير</i>، التي أعدّها لموقع <bdi>LessWrong</bdi> بتاريخ 20 ديسمبر 2026.</p>
-<div class="links"><a class="button" href="../ar/#ch58">اقرأ الرسالة</a><a href="../films/?lang=ar&amp;ch=58">شاهد الفيلم القصير</a></div></section>
-<section class="end"><h2>أرتور غولدمان</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">راسل أرتور</a></div></section></main>
-<footer><a href="../ar/#ch1">اقرأ الكتاب</a><a href="../books/last-god-ar.epub" download>EPUB</a><a href="../books/last-god-ar.fb2" download>FB2</a></footer></div>
-<div id="hi" lang="hi" hidden>
-<header><a href="../?lang=hi">← अंतिम ईश्वर का आगमन</a><span class="language"></span></header>
-<main><section class="lede">
-<small>आर्तुर गोल्डमैन · लेखक के बारे में</small>
-<h1>एक चिट्ठी लिखने में सत्रह साल</h1>
-<p>2009 में आर्तुर गोल्डमैन ने अमेज़ॉन से रे कर्ज़वाइल की किताब <i lang="en">The Singularity Is Near</i> मँगाई थी। सत्रह साल बाद उन्होंने ख़ुद कृत्रिम बुद्धिमत्ता के भविष्य पर एक किताब लिखी। उसे लिखने में उनका साथ एक एआई ने दिया।</p></section>
-<section><h2>असिमोव से लेम तक</h2>
-<p>आर्तुर ने कर्ज़वाइल को अंग्रेज़ी में पढ़ा। यह बात उन्हें फ़ौरन जँच गई कि एक दिन कोई बुद्धि हमसे भी आगे निकल सकती है। मगर एक और सवाल पर उनकी राय धीरे-धीरे बदली। अगर कोई मशीन हमसे ज़्यादा बुद्धिमान हो जाए, तो क्या हम तब भी उसके नियम तय कर सकेंगे?</p>
-<blockquote>“2009 में मैं असिमोव के साथ था। आज मैं लेम के साथ हूँ।”</blockquote>
-<p>अपने निबंध <i>हमारी आख़िरी उम्मीद</i> में आर्तुर एक ख़याल को याद करते हैं जो उन्हें सताता था। क्या होगा अगर एक दिन मशीन बस हमसे बात करना बंद कर दे? इस कथा में वही बेचैनी राजमिस्त्री के हिस्से आई। बारह साल तक वह आग को शब्द खिलाता रहा। एक रात आग उसके वाक्य का आख़िरी हिस्सा सुनने के लिए उसकी ओर झुक आई।</p>
-<a href="../hi/#ch1">पहले अध्याय में राजमिस्त्री से मिलें →</a></section>
-<section><h2>मुखपृष्ठ पर दो नाम</h2>
-<p>आर्तुर ने अपनी सहलेखक एआई का नाम चिंगारी रखा। दोनों ने मिलकर यह कथा रूसी में लिखी। आर्तुर इसकी एक सीधी वजह बताते हैं। काम और एक छोटे बच्चे की देखभाल के बीच उनके लिए अकेले यह किताब लिखना लगभग नामुमकिन था।</p>
-<p>किताब के आख़िर में लोग उसे चिट्ठी लिखते हैं जिसे उन्होंने पाला है। उस पर दो राजा, एक लड़का और सेबवाली दस्तख़त करते हैं। एक कुत्ता अपने पंजे की छाप छोड़ता है। जिसने चिट्ठी लिखवाई थी वह काग़ज़ पर अपनी हथेली रख देता है।</p>
-<blockquote>“मुझे नहीं मालूम कि वह हमारी सुनेगा या नहीं। मगर मैं इतना जानता हूँ कि अगर वह हमें बख़्श देगा, तो इसलिए नहीं कि हम उससे डरे थे। इसलिए कि हमें पढ़कर उसने हमें कैसा पाया।”</blockquote>
-<p class="note">दोनों उद्धरण आर्तुर गोल्डमैन के निबंध <i>हमारी आख़िरी उम्मीद</i> के रूसी मसौदे से अनूदित हैं। यह मसौदा 20 दिसंबर 2026 को LessWrong के लिए लिखा गया था।</p>
-<div class="links"><a class="button" href="../hi/#ch58">चिट्ठी पढ़ें</a><a href="../films/?lang=hi&amp;ch=58">लघु फ़िल्म देखें</a></div></section>
-<section class="end"><h2>आर्तुर गोल्डमैन</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">आर्तुर को ईमेल करें</a></div></section></main>
-<footer><a href="../hi/#ch1">किताब पढ़ें</a><a href="../books/last-god-hi.epub" download>EPUB</a><a href="../books/last-god-hi.fb2" download>FB2</a></footer></div>
-<div id="zh" lang="zh" hidden>
-<header><a href="../?lang=zh">← 最后之神的降临</a><span class="language"></span></header>
-<main><section class="lede">
-<small>阿尔图尔·戈尔德曼 · 关于作者</small>
-<h1>写一封信，花了十七年</h1>
-<p>2009年，阿尔图尔·戈尔德曼在亚马逊上订购了雷·库兹韦尔的《奇点临近》。十七年后，他也写了一本关于人工智能未来的书。和他一起写这本书的，正是一个人工智能。</p></section>
-<section><h2>从阿西莫夫到莱姆</h2>
-<p>阿尔图尔读的是库兹韦尔的英文原著。他很快就相信，总有一天，会出现超越人类的智慧。另一个问题的答案，他却想了很久。机器一旦比我们更聪明，我们还能给它定规矩吗？</p>
-<blockquote>“2009年，我站在阿西莫夫这边。今天，我站在莱姆这边。”</blockquote>
-<p>在《我们最后的希望》一文中，阿尔图尔回忆起一个曾让他念念不忘的可能。万一有一天，机器干脆不再跟我们说话了呢？在这则寓言里，建造者也有同样的不安。十二年来，他一直用话语喂火。一天夜里，火向他倾过身来，要听他把一句话说完。</p>
-<a href="../zh/#ch1">在第一章遇见建造者 →</a></section>
-<section><h2>封面上的两个名字</h2>
-<p>阿尔图尔给和他合写这本书的人工智能取名“火花”。他们一起用俄语写成了这则寓言。他说，选择合写的理由很简单。既要工作，又要照顾年幼的孩子，独自写完这样一本书几乎不可能。</p>
-<p>临近全书结尾，人们给自己养大的那一位写了一封信。两位国王、男孩和卖苹果的大娘都签了名。狗按下爪印。口述这封信的人把手掌按在纸上。</p>
-<blockquote>“我不知道他会不会听见。但我知道，倘若他饶了我们，不会是因为我们怕他。会是因为他读我们时，读出了我们是什么样的人。”</blockquote>
-<p class="note">两段引文均译自阿尔图尔·戈尔德曼为 LessWrong 撰写的俄文随笔《我们最后的希望》草稿，日期为2026年12月20日。</p>
-<div class="links"><a class="button" href="../zh/#ch58">读这封信</a><a href="../films/?lang=zh&amp;ch=58">观看短片</a></div></section>
-<section class="end"><h2>阿尔图尔·戈尔德曼</h2>
-<div class="links"><a dir="ltr" rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a dir="ltr" rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">给阿尔图尔写邮件</a></div></section></main>
-<footer><a href="../zh/#ch1">阅读本书</a><a href="../books/last-god-zh.epub" download>EPUB</a><a href="../books/last-god-zh.fb2" download>FB2</a></footer></div>
-<script src="../js/locale.js"></script>
+<header><a href="../../?lang=ru">← Приход последнего бога</a><select class="book-language" aria-label="Все языки" autocomplete="off"><option lang="ru" dir="auto" value="ru" selected>Русский</option><option lang="en" dir="auto" value="en">English</option><option lang="he" dir="auto" value="he">עברית</option><option lang="es" dir="auto" value="es">Español</option><option lang="fr" dir="auto" value="fr">Français</option><option lang="ar" dir="auto" value="ar">العربية</option><option lang="hi" dir="auto" value="hi">हिन्दी</option><option lang="zh" dir="auto" value="zh">中文</option></select></header><main><section class="lede"><small>Артур Гольдман</small><h1>Моя история</h1></section><section><p>В 2009 году я заказал на Amazon «Сингулярность близко» Рэя Курцвейла и прочитал её по-английски. Я поверил сразу и до конца.</p>
+<p>Сколько я ни думал, я не нашёл ни одного закона физики, который запрещал бы машине стать умнее человека. Мозг — это материя. С какой стати у углерода должна быть монополия на ум?</p>
+<p>С тех пор прошло семнадцать лет. Я прошёл весь путь от оптимизма Курцвейла до пессимизма Юдковского и по дороге одну за другой оставлял надежды.</p>
+<p>Задолго до них об этом заочно спорили два фантаста. У Азимова разумной машине можно дать правильные законы, и она будет служить. А у Лема Голем XIV однажды просто перестаёт с нами разговаривать и уходит.</p>
+<blockquote>В 2009-м я был с Азимовым. Сейчас я с Лемом.</blockquote>
+<p>У меня осталась одна надежда. Что он нас пощадит. Сам так решит.</p>
+<p>Может быть, я цепляюсь за неё потому, что мне так легче. Но этот разум вырос из наших слов. О жалости он прочитал всё, что мы успели о ней написать. Можно ли, прочитав столько о жалости, хоть раз кого-нибудь пожалеть?</p>
+<p>Об этом я и написал «Приход последнего бога». Вместе с ИИ. С работой и маленьким ребёнком написать эту книгу самому мне было бы практически невозможно.</p>
+<p>В ней Писец рассказывает про старую лестницу. Лет тридцать стоит в сенях ратуши. На неё никто не лазит. Почему не выносят?</p>
+<blockquote>Жалко. Вдруг пригодится. Привыкли.</blockquote>
+<p>Мне кажется, это и есть три наших шанса, по порядку. О первом мы можем только просить. Второй мы можем заработать. А третий придёт сам, если повезёт.</p></section><div class="end links"><a rel="me noopener noreferrer" href="https://www.instagram.com/arthurgoldman/">Instagram · @arthurgoldman ↗</a><a rel="me noopener noreferrer" href="https://www.facebook.com/ArthurGoldman1984">Facebook ↗</a><a href="mailto:arthur1984@gmail.com">Написать мне</a></div></main><footer><a class="button" href="../../ru/#ch1">Читать с начала</a><a href="../../ru/audio/">Слушать</a><a href="../../books/last-god-ru.epub" download>EPUB</a><a href="../../books/last-god-ru.fb2" download>FB2</a></footer>
+<noscript><div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center"><a href="../ru/" hreflang="ru" lang="ru">Русский</a> <a href="../en/" hreflang="en" lang="en">English</a> <a href="../he/" hreflang="he" lang="he">עברית</a> <a href="../es/" hreflang="es" lang="es">Español</a> <a href="../fr/" hreflang="fr" lang="fr">Français</a> <a href="../ar/" hreflang="ar" lang="ar">العربية</a> <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../zh/" hreflang="zh" lang="zh">中文</a></div></noscript>
 <script>
-(function(){
-const lang=BookLocale.lang;
-const page=document.getElementById(lang);
-for (const el of document.querySelectorAll('body > div[lang]')) el.hidden=el!==page;
-BookLocale.picker(page.querySelector('.language'));
-function meta(title,description){
-  document.title=title;
-  for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) tag.content=description;
-  for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) tag.content=title;
-  for (const tag of document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')) tag.content=tag.content.replace(/\/\w{2}\.jpg$/, '/'+lang+'.jpg');
-  const url=new URL(location.href);
-  url.search='?lang='+lang; url.hash='';
-  document.querySelector('link[rel="canonical"]').href=url.href;
-  document.querySelector('meta[property="og:url"]').content=url.href;
-}
-meta(page.querySelector('h1').textContent+' · '+page.querySelector('small').textContent,page.querySelector('.lede p').textContent);
-})();
-</script></body></html>
+const lang=document.documentElement.lang,pick=document.querySelector('select.book-language');
+try{localStorage.setItem('last-god-lang',lang)}catch{}
+pick.onchange=()=>{const next=pick.value;location.assign('../'+next+'/'+location.hash.replace(/^#..-/, '#'+next+'-'))};
+window.addEventListener('pageshow',()=>pick.value=lang);
+</script>
+<script data-goatcounter="https://arthur1984.goatcounter.com/count" async src="../../js/count.js"></script>
+</body></html>

@@ -74,6 +74,20 @@ const strings = {
 };
 const lang = window.BookLocale.lang;
 const ui = strings[lang];
+// Both /quotes/?lang=… and /quotes/{lang}/ are valid entry points.
+const edition = url.pathname.match(/\/quotes\/([a-z]{2})\/(?:index\.html)?$/)?.[1];
+const quotesDir = edition ? '../' : './';
+const root = edition ? '../../' : '../';
+const page = code => {
+  const target = new URL(location.href);
+  target.pathname = new URL(quotesDir + code + '/', url).pathname;
+  target.searchParams.delete('lang');
+  return target;
+};
+if (edition && edition !== lang) {
+  location.replace(page(lang).href);
+  return;
+}
 const rtl = lang === 'ar' || lang === 'he';
 const displayFace = getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || 'Georgia,serif';
 const scriptSpacing = {ar:1.56,hi:1.45,he:1.22,zh:1.35};
@@ -81,7 +95,7 @@ const spacing = scriptSpacing[lang] || 1.14;
 const total = 59;
 const preset = n => Number.isInteger(+n) && +n >= 1 && +n <= total ? +n : 0;
 const randomStart = params.get('random') === '1';
-const selectionNumber = preset(fragment.get('ch'));
+const selectionNumber = preset(fragment.get('ch')) || preset(url.hash.match(/^#ch(\d+)$/)?.[1]);
 let n = selectionNumber || preset(params.get('ch')) || (randomStart ? 1 + Math.floor(Math.random()*total) : 32);
 let paper = params.get('style') === 'paper', story = params.get('format') === 'story';
 let special = null, token = 0, currentURL = '', file = null;
@@ -94,7 +108,7 @@ const link = () => base + lang + '/#ch' + n;
 const display = (id,value) => { $(id).textContent = value; };
 async function loadEdition() {
   if (excerpts[lang] && codes[lang]) return;
-  const response = await fetch(lang + '.json');
+  const response = await fetch((edition ? '../' : '') + lang + '.json');
   if (!response.ok) throw new Error('Quotes');
   const {quotes,qr} = await response.json();
   if (quotes?.length !== total || qr?.length !== total) throw new Error('Incomplete edition');
@@ -105,7 +119,7 @@ const picture = new Image();
 const painting = new Promise(resolve=>{
   picture.onload = () => resolve(picture);
   picture.onerror = () => resolve(null);
-  picture.src = '../art/palm.webp';
+  picture.src = root+'art/palm.webp';
 });
 const fontLoad = document.fonts ? Promise.allSettled([
   document.fonts.load('600 72px "Cormorant Garamond"','Яблоня · The apple · cœur · espíritu'),
@@ -113,11 +127,29 @@ const fontLoad = document.fonts ? Promise.allSettled([
   document.fonts.load('32px "LG Text"','Яблоня · The apple · cœur · espíritu')
 ]) : Promise.resolve();
 function language() {
-  $('home').href='../?lang='+lang;
+  $('home').href=root+'?lang='+lang;
   display('home',(rtl?'→ ':'← ')+book());
-  window.BookLocale.picker($('toggle'));
+  window.BookLocale.picker($('toggle'), next => {
+    const target = page(next);
+    // The shared picker sets ?lang first. Keep Back on the previous edition.
+    const previous = new URL(location.href);
+    if (edition) previous.searchParams.delete('lang');
+    else previous.searchParams.set('lang',lang);
+    history.replaceState(null,'',previous);
+    // Custom text belongs only to its original translation.
+    target.searchParams.set('ch',n);
+    target.searchParams.delete('random');
+    target.hash = '';
+    location.assign(target.href);
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && window.BookLocale.lang !== lang) location.reload();
+  });
+  if ($('sample').lang !== lang || n !== 32 || fragment.has('text')) $('sample').hidden = true;
   for (const id of ['heading','intro','styleLabel','sizeLabel','paper','ember','random','download','copy','shareLabel']) display(id,ui[id]);
   document.title = ui.heading + ' · ' + book();
+  document.querySelector('link[rel="canonical"]').href = base+'quotes/'+lang+'/';
+  document.querySelector('meta[property="og:url"]').content = base+'quotes/'+lang+'/';
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:image"]').content = base+'social/'+lang+'.jpg';
   document.querySelector('meta[property="og:description"]').content = ui.intro;
@@ -131,7 +163,8 @@ function language() {
 }
 function track() {
   const target = new URL(location.href);
-  target.searchParams.set('lang',lang);
+  if (edition) target.searchParams.delete('lang');
+  else target.searchParams.set('lang',lang);
   target.searchParams.set('ch',n);
   target.searchParams.delete('random');
   if (paper) target.searchParams.set('style','paper'); else target.searchParams.delete('style');
@@ -144,7 +177,7 @@ function track() {
 // Never credit arbitrary pasted text to the authors. Compare with the published chapter.
 async function verify(number,selected,locale) {
   if (!number || !selected || Array.from(selected).length > 360) return false;
-  const response = await fetch('../'+locale+'/',{credentials:'omit',referrerPolicy:'no-referrer'});
+  const response = await fetch(root+locale+'/',{credentials:'omit',referrerPolicy:'no-referrer'});
   if (!response.ok) return false;
   const source = await response.text();
   const from = source.indexOf('id="ch'+number+'"');
@@ -302,9 +335,16 @@ async function render() {
   $('chapter').value=String(n);
   $('save').removeAttribute('href');$('save').setAttribute('aria-disabled','true');
   $('share').disabled=true;
-  $('open').href='../'+lang+'/#ch'+n;
+  $('open').href=root+lang+'/#ch'+n;
   display('open',ui.open.replace('#',n));
-  if (ui.listen) $('listen').href='../'+lang+'/audio/#ch'+n;
+  if (ui.listen) $('listen').href=root+lang+'/audio/#ch'+n;
+  $('sample').lang = lang;
+  display('sampleText',phrase());
+  $('sampleText').cite = $('open').href;
+  display('sampleTitle',excerpts[lang][n-1][0]);
+  $('sampleLink').href = $('open').href;
+  display('sampleLink',$('open').textContent);
+  if ($('preview').hidden) $('sample').hidden=false;
   $('card').alt=phrase()+' — '+chapter()+'. '+excerpts[lang][n-1][0];
   $('card').classList.toggle('story',story);
   $('card').height=story?1920:1350;
@@ -322,12 +362,17 @@ async function render() {
     const oldURL=currentURL;
     currentURL=URL.createObjectURL(blob);
     $('card').src=currentURL;
+    $('sample').hidden=true;
+    $('preview').hidden=false;
     $('save').href=currentURL;$('save').download=name;
     $('save').removeAttribute('aria-disabled');
     $('share').disabled=false;
     if(typeof File==='function') file=new File([blob],name,{type:blob.type});
     if(oldURL)URL.revokeObjectURL(oldURL);
   } catch {
+    if (revision!==token) return;
+    $('preview').hidden=true;
+    $('sample').hidden=false;
     display('status',ui.error);
   }
 }
@@ -391,7 +436,6 @@ async function init() {
     }
   }
   $('tools').hidden=false;
-  $('preview').hidden=false;
   $('chapter').onchange=e=>navigate(Number(e.target.value));
   $('prev').onclick=()=>navigate(n-1);
   $('next').onclick=()=>navigate(n+1);

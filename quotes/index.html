@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Цитаты · Приход последнего бога</title>
-<meta name="description" content="Выберите одну из 59 глав или откройте книгу наугад и сохраните цитату на любом из восьми языков.">
+<title>Цитаты из книги · Приход последнего бога</title>
+<meta name="description" content="QR-код ведёт к главе. Для своей карточки выделите в книге до 360 знаков и нажмите «Цитата».">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0d0906">
-<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/quotes/">
-<meta property="og:title" content="Приход последнего бога · 59 цитат">
-<meta property="og:description" content="Одна глава, одна мысль. Откройте книгу на случайной странице.">
+<link rel="canonical" href="https://arthur1984ddd.github.io/last-god/quotes/ru/">
+<link rel="alternate" hreflang="ru" href="https://arthur1984ddd.github.io/last-god/quotes/ru/">
+<link rel="alternate" hreflang="en" href="https://arthur1984ddd.github.io/last-god/quotes/en/">
+<link rel="alternate" hreflang="he" href="https://arthur1984ddd.github.io/last-god/quotes/he/">
+<link rel="alternate" hreflang="es" href="https://arthur1984ddd.github.io/last-god/quotes/es/">
+<link rel="alternate" hreflang="fr" href="https://arthur1984ddd.github.io/last-god/quotes/fr/">
+<link rel="alternate" hreflang="ar" href="https://arthur1984ddd.github.io/last-god/quotes/ar/">
+<link rel="alternate" hreflang="hi" href="https://arthur1984ddd.github.io/last-god/quotes/hi/">
+<link rel="alternate" hreflang="zh" href="https://arthur1984ddd.github.io/last-god/quotes/zh/">
+<link rel="alternate" hreflang="x-default" href="https://arthur1984ddd.github.io/last-god/quotes/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arthur1984ddd.github.io/last-god/quotes/ru/">
+<meta property="og:title" content="Цитаты из книги · Приход последнего бога">
+<meta property="og:description" content="QR-код ведёт к главе. Для своей карточки выделите в книге до 360 знаков и нажмите «Цитата».">
 <meta property="og:image" content="https://arthur1984ddd.github.io/last-god/social/ru.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
@@ -16,6 +28,7 @@
 <link rel="preload" href="../art/palm.webp" as="image">
 <link rel="stylesheet" href="../fonts/book.css">
 <script src="../js/locale.js"></script>
+<noscript><style>header #intro{display:block!important}</style></noscript>
 <style>
 :root{color-scheme:dark;--gold:#ecc878;--soft:#cbb699;--paper:#f3e8d2;--border:#604928;--base:#0d0906;--display:"Cormorant Garamond",Georgia,serif;--body:"LG Text",Georgia,serif;background:var(--base);color:var(--paper);font:400 1rem/1.52 var(--body)}
 *{box-sizing:border-box}
@@ -40,6 +53,9 @@ nav select{width:auto;flex:none;max-width:43%}
 nav button{font:600 1.05rem var(--display)}
 main{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);grid-template-rows:auto auto;grid-template-areas:"intro preview" "tools preview";align-content:center;align-items:center;gap:1.6rem clamp(1.8rem,6vw,5rem);padding:clamp(2rem,5vh,4rem) 0}
 header{grid-area:intro;align-self:end}
+#sample{border:1px solid var(--border);padding:clamp(1rem,4vw,3rem);background:#24191080}
+#sample blockquote{margin:0 auto 1rem;font:500 clamp(1.42rem,2.4vw,1.95rem)/1.45 var(--display);text-wrap:balance}
+#sampleLink{display:inline-block;padding:.75rem .35rem}
 figure{grid-area:preview;margin:0;min-width:0;text-align:center}
 .tools{grid-area:tools;align-self:start;min-width:0}
 h1{margin:0 auto .5rem;font:600 clamp(2.75rem,5.2vw,4.4rem)/1.05 var(--display);color:var(--gold);text-wrap:balance}
@@ -100,12 +116,16 @@ footer a{display:inline-flex;align-items:center;min-height:42px}
 }
 </style>
 <script src="excerpts.js" defer></script>
-<script src="card.js?v=3" defer></script>
+<script src="card.js?v=4" defer></script>
 </head>
 <body>
-<nav><a id="home" href="../">← Приход последнего бога</a><button type="button" id="toggle" lang="en">English</button></nav>
+<nav><a id="home" href="../?lang=ru">← Приход последнего бога</a><a id="toggle" href="../#languages">Все языки</a></nav>
 <main>
-<header><h1 id="heading">Цитаты из книги</h1><p id="intro">Выберите главу или откройте книгу наугад. Код на карточке ведёт прямо к главе.</p><p id="notice" role="status"></p></header>
+<header><h1 id="heading">Цитаты из книги</h1><p id="intro">QR-код ведёт к главе. Для своей карточки выделите в книге до 360 знаков и нажмите «Цитата».</p><p id="notice" role="status"></p></header>
+<figure id="sample" lang="ru">
+<blockquote id="sampleText" cite="../ru/#ch32">Никто эту воду не отнимал. Её просто понадобилось больше.</blockquote>
+<figcaption><span id="sampleTitle">О первом желании</span><br><a id="sampleLink" href="../ru/#ch32">Читать главу 32</a></figcaption>
+</figure>
 <figure id="preview" hidden>
 <img id="card" alt="" width="1080" height="1350">
 <figcaption id="caption" aria-live="polite">PNG · 1080 × 1350</figcaption>
@@ -132,10 +152,10 @@ footer a{display:inline-flex;align-items:center;min-height:42px}
 <button id="share" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H4v9h16v-9h-1"/></svg><span id="shareLabel">Поделиться</span></button>
 </div>
 <div class="links"><a id="open" href="../ru/#ch32">Читать главу 32</a><button id="copy" type="button">Скопировать цитату</button></div>
-<p id="status" role="status"></p><textarea id="manual" readonly hidden></textarea>
+<p id="status" role="status"></p><textarea id="manual" aria-label="Текст для копирования" readonly hidden></textarea>
 </div>
-<noscript>Для создания карточки включите JavaScript. <a href="../#languages">Все языки · All languages</a></noscript>
+<noscript>Чтобы создать карточку с цитатой, включите JavaScript.</noscript>
 </main>
-<footer><span id="by">Артур Гольдман, Искра · 2026</span><span><span id="audio" hidden><a id="listen" href="../ru/audio/#ch32">Слушать главу</a> · </span><a dir="ltr" href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></span></footer>
+<footer><span id="by">Артур Гольдман, Искра · 2026</span><span><span id="audio"><a id="listen" href="../ru/audio/#ch32">Слушать главу</a> · </span><a dir="ltr" href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></span></footer>
 </body>
 </html>
